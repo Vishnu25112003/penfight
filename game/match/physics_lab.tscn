@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://match/physics_lab.gd" id="1_lab"]
 [ext_resource type="PackedScene" path="res://match/desk_body.tscn" id="2_desk"]
+[ext_resource type="Script" path="res://match/flick_aim.gd" id="3_aim"]
 
 [sub_resource type="ProceduralSkyMaterial" id="Sky_mat"]
 sky_top_color = Color(0.55, 0.62, 0.7, 1)
@@ -54,10 +55,9 @@ grow_vertical = 2
 mouse_filter = 2
 theme = SubResource("Theme_lab")
 
-[node name="PullLine" type="Line2D" parent="UI/Root"]
+[node name="FlickAim" type="Node2D" parent="UI/Root"]
 unique_name_in_owner = true
-visible = false
-width = 8.0
+script = ExtResource("3_aim")
 
 [node name="PullLabel" type="Label" parent="UI/Root"]
 unique_name_in_owner = true

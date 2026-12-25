@@ -55,6 +55,8 @@ Back to [[Start Here]]. When a question is answered, write the answer and date h
 | With 3 to 6 players, a shooter whose own pen falls is out (not "loses the round"), and if every pen still in falls on one shot, the round is replayed. Agreed? | Yes. One rule covers 2 to 6 players; see [[Game Rules]] | [[Turn and Round Flow]] |
 | Knocking a pen off does **not** give another flick; the turn always passes, as on the site ("keep the shooting order fixed after each knockout") | Yes | [[Turn and Round Flow]] |
 | Who opens round 1? In the recorded match player 2 opened. MatchRules takes it as a setting | Pick at random and show it on the first-flick card ([[Match Desk]]). Check the live site with more matches | [[Match Desk]] |
+| Full power is now a 3-unit pull (2 pen lengths), not 4, with power = (pull / 3)². The measured short pull gives the same shot as before | Keep | the lead's feel test |
+| How big should the desk be on a phone? For edge pens to reach 90% power in every direction, the desk can fill only about 48% of a 9:16 screen's width. At 61% the weakest edge shot is 30%; at 71% (the lab) it is 12% | Desk about 50% of the width in portrait; accept a little less than full power at the very edges. Decide on [[Camera]], and look at how the site handles it on a phone | [[Camera]] |
 | The physics lab uses Godot's plain UI, not the paper look. It is a tool for the team, not part of the game | Yes | none |
 
 ## Answered

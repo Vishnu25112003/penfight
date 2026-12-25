@@ -102,18 +102,20 @@ For looking at only. Never copy these into the game.
 | `game/main.gd` | opens the first screen | [[Project Structure]] | Claude | 25 Dec 2026 |
 | `game/autoload/app.gd` | App autoload: screen switcher on a layer above the classroom | [[Project Structure]] | Claude | 25 Dec 2026 |
 | `game/screens/empty_screen.tscn` | placeholder first screen | [[Project Structure]] | Claude | 25 Dec 2026 |
-| `game/tests/test_runner.gd` | headless test runner; also runs every `test_*` in `tests/suites/` (200 checks in all); exits 1 when any test fails | [[Project Structure]] | Claude | 25 Dec 2026 |
+| `game/tests/test_runner.gd` | headless test runner; also runs every `test_*` in `tests/suites/` (240 checks in all); exits 1 when any test fails | [[Project Structure]] | Claude | 25 Dec 2026 |
 | `game/*/.gitkeep`, `blender/.gitkeep` | keep empty folders in Git (removed from `match/` and `data/pens/`, which now have files) | [[Project Structure]] | Claude | 25 Dec 2026 |
 | `game/match/pen_data.gd` | PenData resource: one pen's size, shape and physics | [[Pen Physics]] | Claude | 25 Dec 2026 |
 | `game/match/pen.gd`, `pen.tscn` | a pen: builds shapes from PenData; flick, roll damp, settling, limits | [[Pen Physics]] | Claude | 25 Dec 2026 |
 | `game/match/pen_physics.gd` | shared physics numbers: desk, stopped and out limits, flick strength | [[Pen Physics]] | Claude | 25 Dec 2026 |
 | `game/match/pen_watch.gd` | decides when pens have stopped and which are out | [[Pen Physics]] | Claude | 25 Dec 2026 |
 | `game/match/desk_body.tscn` | physics desk (5.5 x 8) and floor, with a plain placeholder look | [[Pen Physics]] | Claude | 25 Dec 2026 |
-| `game/match/physics_lab.gd`, `physics_lab.tscn` | Pen Physics lab: two pens, mouse flick, sliders, save | [[Pen Physics]] | Claude | 25 Dec 2026 |
+| `game/match/physics_lab.gd`, `physics_lab.tscn` | Pen Physics lab: two pens, flick through FlickAim, sliders, save | [[Pen Physics]] | Claude | 25 Dec 2026 |
 | `game/data/pens/*.tres` | one file per pen: first_bench, needle, rubber_raja, top_heavy, gel_gundu, steel_sir, triangle_crown | [[Pen Physics]] | Claude | 25 Dec 2026 |
 | `game/match/game_rules.gd` | the Game Rules as plain code: round end, replay, turn order, match length, rotation, opener setting | [[Game Rules]] | Claude | 25 Dec 2026 |
 | `game/match/match_rules.gd` | MatchRules: match states, turns, rounds, records and saving, with no 3D | [[Turn and Round Flow]] | Claude | 25 Dec 2026 |
 | `game/tests/suites/test_match_rules.gd` | match flow tests, including the recorded 3-2 match with saves (58 checks) | [[Turn and Round Flow]] | Claude | 25 Dec 2026 |
+| `game/match/flick_aim.gd` | FlickAim: pick, pull line, power limit, cancel, vibration, push; reach check for the camera | [[Flick and Aim]] | Claude | 25 Dec 2026 |
+| `game/tests/suites/test_flick_aim.gd` | Flick and Aim tests (40 checks) | [[Flick and Aim]] | Claude | 25 Dec 2026 |
 | `game/tests/suites/test_game_rules.gd` | a test for every rule in Game Rules (56 checks) | [[Game Rules]] | Claude | 25 Dec 2026 |
 | `game/tests/shot_sim.gd` | random shots with pass-through and rest checks | [[Pen Physics]] | Claude | 25 Dec 2026 |
 | `game/tests/pen_stress.gd` | the 1,000-shot test | [[Pen Physics]] | Claude | 25 Dec 2026 |

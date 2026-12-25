@@ -1,12 +1,10 @@
 extends Node3D
 ## Pen Physics test bench: a desk, two pens, a mouse flick and a slider for every value.
 ## Run: godot --path game res://match/physics_lab.tscn
-## Drag from a pen and let go to flick it. Let go near where you started to cancel.
+## Drag from a pen and let go to flick it (FlickAim). Let go near where you started to cancel.
 
 const PEN_SCENE := preload("res://match/pen.tscn")
 const PEN_DIR := "res://data/pens/"
-const PICK_DISTANCE := 0.45                    # generous touch area around a pen, in units
-const CANCEL_DISTANCE := 0.25
 
 const PEN_FIELDS: Array[Array] = [
 	# [property, label, min, max, step]
@@ -31,12 +29,9 @@ var watch: PenWatch
 var shot_time := -1.0
 var rng := RandomNumberGenerator.new()
 
-var _drag_pen: Pen = null
-var _drag_start := Vector3.ZERO
-var _drag_screen := Vector2.ZERO
 
 @onready var camera: Camera3D = $Camera3D
-@onready var pull_line: Line2D = %PullLine
+@onready var aim: FlickAim = %FlickAim
 @onready var pull_label: Label = %PullLabel
 @onready var status: Label = %Status
 @onready var fields_box: VBoxContainer = %Fields
@@ -76,6 +71,13 @@ func _ready() -> void:
 	%Save.pressed.connect(save_pen)
 	_build_sliders()
 	watch = PenWatch.new(pens)
+	aim.camera = camera
+	aim.pens = pens
+	aim.aim_changed.connect(_on_aim_changed)
+	aim.aim_cancelled.connect(func() -> void: pull_label.visible = false)
+	aim.flicked.connect(func(_pen: Pen, _point: Vector3, _dir: Vector3, _pull: float) -> void:
+		pull_label.visible = false
+		_start_watch())
 	reset_positions()
 
 
@@ -90,6 +92,7 @@ func reset_positions() -> void:
 	pens[1].place(Vector2(0.3, -1.2), 0.25)
 	watch.reset()
 	shot_time = -1.0
+	aim.enabled = true
 
 
 func random_shot() -> void:
@@ -98,7 +101,8 @@ func random_shot() -> void:
 	dir.y = 0
 	dir = dir.normalized().rotated(Vector3.UP, rng.randf_range(-0.3, 0.3))
 	var pull := rng.randf_range(1.0, PenPhysics.MAX_PULL)
-	_fire(shooter, shooter.axis_point(rng.randf_range(-0.8, 0.8)), dir, pull)
+	FlickAim.apply_flick(shooter, shooter.axis_point(rng.randf_range(-0.8, 0.8)), dir, pull)
+	_start_watch()
 
 
 func save_pen() -> void:
@@ -108,10 +112,16 @@ func save_pen() -> void:
 	status.text = "Saved %s" % path if err == OK else "Could not save %s (error %d)" % [path, err]
 
 
-func _fire(pen: Pen, point: Vector3, dir: Vector3, pull: float) -> void:
+func _start_watch() -> void:
 	watch.reset()
-	pen.flick(point, dir * PenPhysics.impulse_for_pull(pull, pen.data.mass))
 	shot_time = 0.0
+	aim.enabled = false                         # ignore touches while pens move
+
+
+func _on_aim_changed(_pull: float, power: float, cancelling: bool) -> void:
+	pull_label.text = "let go to cancel" if cancelling else "%d%%" % roundi(power * 100.0)
+	pull_label.position = get_viewport().get_mouse_position() + Vector2(30, -60)
+	pull_label.visible = true
 
 
 func _physics_process(delta: float) -> void:
@@ -122,6 +132,7 @@ func _physics_process(delta: float) -> void:
 	if watch.is_stopped():
 		_show_result()
 		shot_time = -1.0
+		aim.enabled = true
 
 
 func _process(_delta: float) -> void:
@@ -137,82 +148,6 @@ func _show_result() -> void:
 	for i in pens.size():
 		parts.append("%s %s" % ["AB"[i], "OUT" if pens[i] in watch.out_pens else "in"])
 	status.text = "Stopped after %.2f s   %s" % [shot_time, "   ".join(parts)]
-
-
-func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
-		if event.pressed:
-			_start_drag(event.position)
-		elif _drag_pen:
-			_end_drag(event.position)
-	elif event is InputEventMouseMotion and _drag_pen:
-		_update_drag(event.position)
-
-
-func _desk_point(screen: Vector2) -> Variant:
-	var plane := Plane(Vector3.UP, PenPhysics.DESK_TOP_Y + 0.05)
-	return plane.intersects_ray(camera.project_ray_origin(screen), camera.project_ray_normal(screen))
-
-
-func _start_drag(screen: Vector2) -> void:
-	if shot_time >= 0.0:
-		return                                  # ignore touches while pens move
-	var p: Variant = _desk_point(screen)
-	if p == null:
-		return
-	var best: Pen = null
-	var best_d := PICK_DISTANCE
-	for pen in pens:
-		if pen.is_out():
-			continue
-		var a := pen.axis_point(-1.0)
-		var b := pen.axis_point(1.0)
-		var on_pen := Geometry3D.get_closest_point_to_segment(p, a, b)
-		var d := Vector2(on_pen.x - p.x, on_pen.z - p.z).length()
-		if d < best_d:
-			best_d = d
-			best = pen
-	if best:
-		_drag_pen = best
-		var a := best.axis_point(-1.0)
-		var b := best.axis_point(1.0)
-		_drag_start = Geometry3D.get_closest_point_to_segment(p, a, b)
-		_drag_screen = screen
-		_update_drag(screen)
-
-
-func _update_drag(screen: Vector2) -> void:
-	var p: Variant = _desk_point(screen)
-	if p == null:
-		return
-	var pull := _pull_vector(p)
-	pull_line.points = PackedVector2Array([camera.unproject_position(_drag_start), screen])
-	var cancel := pull.length() < CANCEL_DISTANCE
-	pull_line.default_color = Color(0.6, 0.6, 0.6, 0.8) if cancel else Color(0.9, 0.15, 0.1, 0.9)
-	pull_label.text = "let go to cancel" if cancel else "%d%%" % roundi(PenPhysics.power_for_pull(pull.length()) * 100.0)
-	pull_label.position = screen + Vector2(30, -60)
-	pull_line.visible = true
-	pull_label.visible = true
-
-
-func _end_drag(screen: Vector2) -> void:
-	var p: Variant = _desk_point(screen)
-	pull_line.visible = false
-	pull_label.visible = false
-	var pen := _drag_pen
-	_drag_pen = null
-	if p == null:
-		return
-	var pull := _pull_vector(p)
-	if pull.length() < CANCEL_DISTANCE:
-		return
-	_fire(pen, _drag_start, -pull.normalized(), pull.length())
-
-
-func _pull_vector(p: Vector3) -> Vector3:
-	var v := p - _drag_start
-	v.y = 0.0
-	return v
 
 
 func _build_sliders() -> void:

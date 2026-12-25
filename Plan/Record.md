@@ -19,6 +19,14 @@ What was done, newest first. Back to [[Start Here]]. Add one entry each time a p
 
 ## Entries
 
+### Flick and Aim (review), 25 December 2026
+- By: Claude
+- Finished: FlickAim (finger to desk point, generous pick area, dashed pull line with a power limit, cancel zone, push at the touched point, one finger only, mouse support, vibration ticks) and the reach check for edge pens. The physics lab now uses it. Full power changed to a 3-unit pull with a square curve, keeping the measured short-pull shot
+- Files added or changed: `game/match/flick_aim.gd`, `game/match/pen_physics.gd`, `game/match/physics_lab.gd/.tscn`, `game/tests/suites/test_flick_aim.gd`, Flick and Aim, Pen Physics, Camera, Status, Decisions and Doubts, File Register
+- Tested on: this Linux machine. 240 passed. In a window, a mouse drag through Godot's normal input drew the dashed line and flicked pen A, which stopped after 1.06 s
+- Compared with reference: aiming.jpg (white dashed line from the pen towards the finger)
+- Left to do or known problems: first-time players, vibration on a phone, and the camera framing for edge pens (the lab view gives edge pens only 12% power sideways). Questions are in [[Decisions and Doubts]]
+
 ### Turn and Round Flow (review), 25 December 2026
 - By: Claude
 - Finished: MatchRules with the states from this page, turn order that skips players who are out, a first player that moves each round, replays, records for the result pages (flicks, times, reasons, knocked off and went off), and saving through JSON at the start of any turn. Added an `opener` setting to GameRules.first_player, because the recorded match was opened by player 2

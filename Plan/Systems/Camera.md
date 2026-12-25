@@ -18,6 +18,10 @@ A fixed view that sells the 2.5D look.
 
 Start with a field of view of 40 degrees, about 50 degrees down, then adjust until it overlaps the reference image.
 
+## Must fit Flick and Aim
+
+Edge pens must still be aimable: the finger has to stay on screen while pulling up to 3 units. Run `FlickAim.reach_report(camera, screen_size)` for 9:16, 9:19.5, 3:4 and 16:9 screens. On a 9:16 phone, 90% power everywhere needs the desk at about **48% of the screen width** or less. On taller phones, keep the width fixed (Camera3D `keep_aspect = KEEP_WIDTH`) in portrait. Numbers are on [[Flick and Aim]]. Turn off physics interpolation for a camera moved by code, or call `reset_physics_interpolation()` after moving it.
+
 ## To-do
 
 - [ ] Match the reference image using an overlay

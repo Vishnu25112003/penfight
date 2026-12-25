@@ -41,7 +41,7 @@ Tuned with `tests/tools/measure_pens.gd`. The lead's ten rounds may change them.
 
 \* The Needle's **collision** radius is 0.045. At 0.035 a full-power Needle could pass through another pen. Its Blender model can still be drawn at 0.035. All pens are 1.5 long. The desk is 5.5 x 8, with friction 1.0 and bounce 0.
 
-**Flick (in `match/pen_physics.gd`):** power = (pull / 4.0) ^ 1.5; impulse = power x 26 x sqrt(mass); spin from an off-centre push x 0.5. A pull of 0.8 pen lengths slides First Bench **0.41** (target about 0.375). Full power slides it about 7.5, almost the whole desk.
+**Flick (in `match/pen_physics.gd`):** power = (pull / 3.0) ^ 2 (changed on [[Flick and Aim]] from (pull / 4.0) ^ 1.5, with the same power at the measured pull); impulse = power x 26 x sqrt(mass); spin from an off-centre push x 0.5. A pull of 0.8 pen lengths slides First Bench **0.41** (target about 0.375). Full power slides it about 7.5, almost the whole desk.
 
 **What the pens do** (the same push in the middle of the desk):
 

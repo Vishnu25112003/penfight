@@ -35,8 +35,10 @@ const OUT_DEPTH := 0.5
 ## these values give the measured feel: a pull of 0.8 pen lengths slides the
 ## standard pen about a quarter of a pen length.
 ## The three static vars can be changed while running (the physics lab does).
-const MAX_PULL := 4.0                         # units of pull for full power
-static var pull_curve := 1.5                  # power = (pull / MAX_PULL) ^ pull_curve
+## A full pull is 2 pen lengths: long enough for control, short enough that a pen
+## at the far edge of the desk can still be pulled on a small phone (Flick and Aim).
+const MAX_PULL := 3.0                         # units of pull for full power
+static var pull_curve := 2.0                  # power = (pull / MAX_PULL) ^ pull_curve
 static var max_impulse := 26.0
 ## How much a push away from the balance point turns the pen. 1.0 = a true
 ## off-centre impulse, which spins a pen far faster than a real flick.
