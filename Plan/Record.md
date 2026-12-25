@@ -19,6 +19,14 @@ What was done, newest first. Back to [[Start Here]]. Add one entry each time a p
 
 ## Entries
 
+### Classroom (in progress, work stopped), 25 December 2026
+- By: Claude
+- Finished: matched the camera to the reference picture from the four desk corners (camera at 0, 9.36, 5.26; 57° down; 60° tall field of view at 1039 x 914; error under 1 px). Measured from it: back wall at z = -12.24, and the sun comes from the left at about 55° up. Wrote `blender/build_classroom.py`, which builds the floor, wall, chalkboard with tray, chalk and duster, four side desks and two bags (about 4,400 triangles), makes our own textures (tiles, wall, wood, chalkboard, bag cloth) and bakes ambient occlusion
+- Files added or changed: `blender/build_classroom.py`, `game/room/textures/*.png`, Status
+- Tested on: this Linux machine. The script ran up to the occlusion bake; the run was stopped before the props bake and the GLB export
+- Compared with reference: not yet
+- Left to do or known problems: rerun `blender -b --python blender/build_classroom.py` to finish the bake and export `game/room/classroom.glb`. Then add `room/classroom.tscn` (sun, fill light, chalkboard text, camera), put it in `main.tscn`, compare with the reference, and fill in File Register and Decisions. `ao_props.png` does not exist yet
+
 ### Look and Feel (review), 25 December 2026
 - By: Claude
 - Finished: fonts (Anton, Patrick Hand, Archivo) from the Google Fonts repository with their OFL licences; `ui/palette.gd` with every colour and text size; `ui/theme.tres` built by `ui/tools/build_theme.gd`; notebook page, card, main, second, small and link buttons, chit, motion helper with reduce motion, and a gallery scene. Landscape now swaps the 2D base size to 1920 x 1080 (`ui/screen_fit.gd`, called by App), because without it a landscape phone drew buttons at about 27 dp. The test runner now fails a suite that does not load; before, a parse error stopped the later suites and still reported 0 failed
