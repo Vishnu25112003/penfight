@@ -100,10 +100,10 @@ For looking at only. Never copy these into the game.
 | `game/project.godot` | project settings: name, Mobile renderer, Jolt (contact cache off), 240 Hz, gravity 98, layers, stretch | [[Project Structure]] | Claude | 25 Dec 2026 |
 | `game/main.tscn` | start scene: holds the 3D `Room` and opens the first screen | [[Project Structure]] | Claude | 25 Dec 2026 |
 | `game/main.gd` | opens the first screen | [[Project Structure]] | Claude | 25 Dec 2026 |
-| `game/autoload/app.gd` | App autoload: screen switcher on a layer above the classroom | [[Project Structure]] | Claude | 25 Dec 2026 |
+| `game/autoload/app.gd` | App autoload: screen switcher on a layer above the classroom; applies ScreenFit on resize | [[Project Structure]] | Claude | 25 Dec 2026 |
 | `game/screens/empty_screen.tscn` | placeholder first screen | [[Project Structure]] | Claude | 25 Dec 2026 |
-| `game/tests/test_runner.gd` | headless test runner; also runs every `test_*` in `tests/suites/` (240 checks in all); exits 1 when any test fails | [[Project Structure]] | Claude | 25 Dec 2026 |
-| `game/*/.gitkeep`, `blender/.gitkeep` | keep empty folders in Git (removed from `match/` and `data/pens/`, which now have files) | [[Project Structure]] | Claude | 25 Dec 2026 |
+| `game/tests/test_runner.gd` | headless test runner; also runs every `test_*` in `tests/suites/` (349 checks in all); exits 1 when any test fails or a suite does not load | [[Project Structure]] | Claude | 25 Dec 2026 |
+| `game/*/.gitkeep`, `blender/.gitkeep` | keep empty folders in Git (removed from `match/`, `data/pens/`, `fonts/` and `ui/`, which now have files) | [[Project Structure]] | Claude | 25 Dec 2026 |
 | `game/match/pen_data.gd` | PenData resource: one pen's size, shape and physics | [[Pen Physics]] | Claude | 25 Dec 2026 |
 | `game/match/pen.gd`, `pen.tscn` | a pen: builds shapes from PenData; flick, roll damp, settling, limits | [[Pen Physics]] | Claude | 25 Dec 2026 |
 | `game/match/pen_physics.gd` | shared physics numbers: desk, stopped and out limits, flick strength | [[Pen Physics]] | Claude | 25 Dec 2026 |
@@ -121,6 +121,20 @@ For looking at only. Never copy these into the game.
 | `game/tests/pen_stress.gd` | the 1,000-shot test | [[Pen Physics]] | Claude | 25 Dec 2026 |
 | `game/tests/tools/measure_pens.gd` | prints slide, turn and rest time for each pen | [[Pen Physics]] | Claude | 25 Dec 2026 |
 | `game/tests/tools/replay_shot.gd` | replays one stress-test shot frame by frame | [[Pen Physics]] | Claude | 25 Dec 2026 |
+| `game/fonts/anton_regular.ttf`, `patrick_hand_regular.ttf`, `archivo_variable.ttf` | the three fonts, from the Google Fonts repository | [[Look and Feel]] | Claude | 25 Dec 2026 |
+| `game/fonts/*_ofl.txt` | the fonts' licences; they must ship with the game | [[Look and Feel]] | Claude | 25 Dec 2026 |
+| `game/ui/palette.gd` | Palette: every colour and text size in one place | [[Look and Feel]] | Claude | 25 Dec 2026 |
+| `game/ui/theme.tres` | the shared theme (made by `build_theme.gd`; do not edit by hand) | [[Look and Feel]] | Claude | 25 Dec 2026 |
+| `game/ui/tools/build_theme.gd` | builds `theme.tres` from the Palette: `godot --headless --script res://ui/tools/build_theme.gd` | [[Look and Feel]] | Claude | 25 Dec 2026 |
+| `game/ui/double_outline_style.gd` | style box with two outlines, for the second button | [[Look and Feel]] | Claude | 25 Dec 2026 |
+| `game/ui/torn_paper.gd` | draws torn paper edges | [[Look and Feel]] | Claude | 25 Dec 2026 |
+| `game/ui/notebook_page.gd` | NotebookPage: torn lined page that grows to fit its content | [[Look and Feel]] | Claude | 25 Dec 2026 |
+| `game/ui/chit.gd` | Chit: small torn strip for turn messages | [[Look and Feel]] | Claude | 25 Dec 2026 |
+| `game/ui/paper_button.gd` | PaperButton: main, second or small button, 48 dp tall, with press motion | [[Look and Feel]] | Claude | 25 Dec 2026 |
+| `game/ui/motion.gd` | Motion: press, pop, slide, stamp, shake, fade, tilt, and the reduce-motion switch | [[Look and Feel]] | Claude | 25 Dec 2026 |
+| `game/ui/screen_fit.gd` | ScreenFit: 2D base size for portrait and landscape, safe area, 48 dp size | [[Look and Feel]] | Claude | 25 Dec 2026 |
+| `game/ui/gallery.gd`, `gallery.tscn` | gallery of every component: `godot res://ui/gallery.tscn` | [[Look and Feel]] | Claude | 25 Dec 2026 |
+| `game/tests/suites/test_look.gd` | Look and Feel tests (109 checks) | [[Look and Feel]] | Claude | 25 Dec 2026 |
 | `game/.gitignore` | ignores `.godot/` and builds | [[Setup]] | Claude | 25 Dec 2026 |
 | `game/CREDITS.md` | source and licence of outside files | [[Setup]] | Claude | 25 Dec 2026 |
 

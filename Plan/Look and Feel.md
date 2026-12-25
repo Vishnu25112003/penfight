@@ -18,7 +18,7 @@ Our own palette, in the same colour family as the reference. Adjust it by eye.
 | Name | Value | Use |
 |---|---|---|
 | Ink | `#264A94` | text and lines on paper |
-| Ink soft | Ink at 66% | second-level text |
+| Ink soft | Ink at 85% | second-level text (66% failed 4.5:1) |
 | Ink faint | Ink at 32% | dividers |
 | Red | `#C23F30` | main buttons |
 | Red dark | `#8A2C24` | bottom edge of buttons |
@@ -30,7 +30,12 @@ Our own palette, in the same colour family as the reference. Adjust it by eye.
 | Night ink | `#212F62` | headings on cards |
 | Tin | `#C96C22` | pen box |
 | Gold | `#EFBE52` | highlights |
-| Green | `#32985C` | Player 3, success |
+| Green | `#32985C` | success fills and shapes |
+| Red ink | `#AE3729` | red text on paper |
+| Green ink | `#227040` | Player 3, green text, badges with white text |
+| Tin ink | `#9A4F17` | Player 5, tin-coloured text |
+
+All colours live in `game/ui/palette.gd`. Fills and shapes may use any colour; **text** must use a pair that passes 4.5:1, which `tests/suites/test_look.gd` checks.
 
 ## Fonts
 
@@ -40,7 +45,7 @@ Our own palette, in the same colour family as the reference. Adjust it by eye.
 | Patrick Hand | everything handwritten | Google Fonts |
 | Archivo | league pages | Google Fonts |
 
-- [ ] Download all three from Google Fonts, not from the reference site, and record their licences in `game/CREDITS.md`
+- [x] Download all three from Google Fonts, not from the reference site, and record their licences in `game/CREDITS.md`
 
 ## Shapes
 
@@ -62,14 +67,24 @@ Our own palette, in the same colour family as the reference. Adjust it by eye.
 - Phone portrait is the main layout. Landscape and tablet must also work.
 - Base size 1080 x 1920, stretch mode `canvas_items`, aspect `expand`.
 - Keep buttons inside the safe area. Smallest touch target is 48 dp.
+- In landscape the base size swaps to 1920 x 1080 (`ui/screen_fit.gd`), so the short side is always 1080 canvas pixels and 48 dp is never more than 136 of them. Every button and link is at least 136 tall.
+
+## How to use it
+
+- Put `theme = preload("res://ui/theme.tres")` on each screen's root Control.
+- To change a colour or size, edit `ui/palette.gd`, then run `godot --headless --script res://ui/tools/build_theme.gd`. Do not edit `theme.tres` by hand.
+- Components: `NotebookPage` (one child; grows to fit), a PanelContainer with type variation `Card`, `PaperButton` (kind MAIN, SECOND or SMALL), Godot's `LinkButton`, and `Chit` (set `text`).
+- Label variations: `HeadingLabel`, `BigLabel`, `SoftLabel`, `TinyCapsLabel` (set `uppercase = true`), `LeagueLabel`, `ChitLabel`.
+- Motion: `Motion.press`, `pop_in`, `slide_in`, `stamp`, `shake`, `fade_in`, `fade_out`, `tilt`. With `Motion.reduce_motion` on they become a short fade. They use offset transforms, so they work inside containers and never move touch areas.
+- See everything at once: `godot res://ui/gallery.tscn`.
 
 ## To-do
 
-- [ ] Create `ui/theme.tres` with the colours, fonts and text sizes above
-- [ ] Notebook page component that stretches to any height
-- [ ] Card, main button, second button and link button, each with normal, pressed, focus and disabled states
-- [ ] Chit component
-- [ ] Shared motion helper with the reduce-motion switch
-- [ ] A gallery scene showing every component
-- [ ] Check the gallery at 390 x 844, 844 x 390 and 1280 x 800
-- [ ] Check that all text has at least 4.5:1 contrast
+- [x] Create `ui/theme.tres` with the colours, fonts and text sizes above
+- [x] Notebook page component that stretches to any height
+- [x] Card, main button, second button and link button, each with normal, pressed, focus and disabled states
+- [x] Chit component
+- [x] Shared motion helper with the reduce-motion switch
+- [x] A gallery scene showing every component
+- [x] Check the gallery at 390 x 844, 844 x 390 and 1280 x 800
+- [x] Check that all text has at least 4.5:1 contrast

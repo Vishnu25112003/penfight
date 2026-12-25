@@ -19,6 +19,12 @@ func _init() -> void:
 	add_child(_layer)
 
 
+func _ready() -> void:
+	var win := get_window()
+	ScreenFit.apply(win)
+	win.size_changed.connect(func() -> void: ScreenFit.apply(win))
+
+
 ## Shows res://screens/<screen_name>.tscn and frees the previous screen.
 ## Returns false if the screen does not exist.
 func show_screen(screen_name: StringName) -> bool:

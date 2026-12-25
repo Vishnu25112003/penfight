@@ -48,7 +48,12 @@ func _run_suites() -> void:
 	var files := Array(DirAccess.get_files_at(SUITES_DIR)).filter(func(f: String) -> bool: return f.ends_with(".gd"))
 	files.sort()
 	for f: String in files:
-		var suite: Object = load(SUITES_DIR + f).new()
+		var script := load(SUITES_DIR + f) as GDScript
+		if script == null or not script.can_instantiate():
+			failed += 1
+			push_error("FAIL %s: suite does not load (parse error?)" % f)
+			continue
+		var suite: Object = script.new()
 		suite.set("t", self)
 		for m in suite.get_method_list():
 			var name: String = m.name

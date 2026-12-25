@@ -58,6 +58,10 @@ Back to [[Start Here]]. When a question is answered, write the answer and date h
 | Full power is now a 3-unit pull (2 pen lengths), not 4, with power = (pull / 3)². The measured short pull gives the same shot as before | Keep | the lead's feel test |
 | How big should the desk be on a phone? For edge pens to reach 90% power in every direction, the desk can fill only about 48% of a 9:16 screen's width. At 61% the weakest edge shot is 30%; at 71% (the lab) it is 12% | Desk about 50% of the width in portrait; accept a little less than full power at the very edges. Decide on [[Camera]], and look at how the site handles it on a phone | [[Camera]] |
 | The physics lab uses Godot's plain UI, not the paper look. It is a tool for the team, not part of the game | Yes | none |
+| Three colours on [[Look and Feel]] failed 4.5:1 for text. Changed: soft ink is Ink at 85% (not 66%); new Red ink `#AE3729` for red text on paper; new Green ink `#227040` for green text and badges; new Tin ink `#9A4F17` for Player 5's name. The original colours stay for fills and shapes | Keep. Tested in `test_look.gd` | [[Look and Feel]] |
+| In landscape the 2D base size swaps to 1920 x 1080, so the short side is always 1080. Otherwise a phone on its side shows the menus at about a quarter size. The physics lab's bottom panel covers most of a landscape screen; it is only a tool | Keep | [[Look and Feel]] |
+| Text sizes went up a little (small 34, second-level 38, body 44 canvas pixels, from 28, 32 and 40). Patrick Hand is small for its size and 28 was about 10 dp on a phone | Keep; check on a real phone | [[Phone Performance]] |
+| Make `ui/theme.tres` the project-wide theme? Today each screen sets it on its root, so the physics lab keeps Godot's plain look | Set it on each screen root until the lab gets its own theme | [[Home Screen]] |
 
 ## Answered
 

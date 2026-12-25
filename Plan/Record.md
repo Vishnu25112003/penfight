@@ -19,6 +19,14 @@ What was done, newest first. Back to [[Start Here]]. Add one entry each time a p
 
 ## Entries
 
+### Look and Feel (review), 25 December 2026
+- By: Claude
+- Finished: fonts (Anton, Patrick Hand, Archivo) from the Google Fonts repository with their OFL licences; `ui/palette.gd` with every colour and text size; `ui/theme.tres` built by `ui/tools/build_theme.gd`; notebook page, card, main, second, small and link buttons, chit, motion helper with reduce motion, and a gallery scene. Landscape now swaps the 2D base size to 1920 x 1080 (`ui/screen_fit.gd`, called by App), because without it a landscape phone drew buttons at about 27 dp. The test runner now fails a suite that does not load; before, a parse error stopped the later suites and still reported 0 failed
+- Files added or changed: `game/fonts/*`, `game/CREDITS.md`, `game/ui/*` (palette, theme, tools/build_theme, double_outline_style, torn_paper, notebook_page, chit, paper_button, motion, screen_fit, gallery), `game/autoload/app.gd`, `game/tests/test_runner.gd`, `game/tests/suites/test_look.gd`, Look and Feel, Status, File Register, Decisions and Doubts
+- Tested on: this Linux machine. 349 checks pass, 109 of them new (contrast of every text colour on every surface, theme and fonts load, notebook page and chit grow, motion and reduce motion, gallery at 390 x 844, 844 x 390 and 1280 x 800: no sideways overflow, every button at least 48 dp, first button focused, focus moves on). Breaking soft ink back to 66% or making buttons 100 px tall made the tests fail. Windowed screenshots at all three sizes; keyboard focus moves down the buttons with a gold ring
+- Compared with reference: yes, by eye against the reference images. Same family of paper, ink and red; our own shapes and colours. Differences: the soft ink is darker (85%, not 66%) and there are three new text colours, because the plan's colours failed 4.5:1
+- Left to do or known problems: no phone test yet. The gallery background is a plain brown, not the classroom. CheckButton still uses Godot's own switch picture. Disabled buttons can still take keyboard focus (they show it and do nothing)
+
 ### Flick and Aim (review), 25 December 2026
 - By: Claude
 - Finished: FlickAim (finger to desk point, generous pick area, dashed pull line with a power limit, cancel zone, push at the touched point, one finger only, mouse support, vibration ticks) and the reach check for edge pens. The physics lab now uses it. Full power changed to a 3-unit pull with a square curve, keeping the measured short-pull shot
