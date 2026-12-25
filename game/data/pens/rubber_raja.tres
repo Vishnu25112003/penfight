@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="PenData" format=3]
+
+[ext_resource type="Script" path="res://match/pen_data.gd" id="1_pd"]
+
+[resource]
+script = ExtResource("1_pd")
+id = &"rubber_raja"
+display_name = "Rubber Raja"
+kind = "Rubber grip"
+shape = 0
+radius = 0.055
+mass = 1.0
+friction = 0.55
+bounce = 0.12
+balance = -0.05
+linear_damp = 1.5
+angular_damp = 1.0
+roll_damp = 40.0
+body_color = Color(0.85, 0.92, 0.95, 1)
+cap_color = Color(0.15, 0.15, 0.18, 1)

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="PenData" format=3]
+
+[ext_resource type="Script" path="res://match/pen_data.gd" id="1_pd"]
+
+[resource]
+script = ExtResource("1_pd")
+id = &"first_bench"
+display_name = "First Bench"
+kind = "Standard"
+shape = 0
+radius = 0.05
+mass = 1.0
+friction = 0.35
+bounce = 0.2
+balance = 0.05
+linear_damp = 0.5
+angular_damp = 1.0
+roll_damp = 20.0
+body_color = Color(0.96, 0.96, 0.94, 1)
+cap_color = Color(0.15, 0.32, 0.85, 1)

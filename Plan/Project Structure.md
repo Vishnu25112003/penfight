@@ -13,7 +13,7 @@ Back to [[Start Here]].
 | Renderer | Mobile | main target is phones |
 | 3D physics | Jolt | Godot's current default for new 3D projects |
 | World scale | 1 unit = 10 cm | real pen sizes are too small for stable physics |
-| Physics rate | 120 per second | thin, fast pens need small steps |
+| Physics rate | 240 per second (was 120) | thin, fast pens need small steps. 120 let a full-power pen pass through the Needle; see [[Pen Physics]] |
 
 ## Folders
 
@@ -55,7 +55,7 @@ pen_fighters/        project folder
 ## How it was built
 
 - **Screens:** the `App` autoload (`game/autoload/app.gd`) owns a CanvasLayer. `App.show_screen(&"name")` loads `res://screens/name.tscn`, frees the old screen and emits `screen_changed`. `main.tscn` holds the 3D `Room` node, which stays loaded, and opens `empty_screen` first.
-- **Settings:** set in `game/project.godot`. Window override is 540 x 960 on desktop, base 1080 x 1920. Orientation is "sensor", so landscape also works. ETC2/ASTC texture import is on for phones. Up to 12 physics steps per frame are allowed.
+- **Settings:** set in `game/project.godot`. Window override is 540 x 960 on desktop, base 1080 x 1920. Orientation is "sensor", so landscape also works. ETC2/ASTC texture import is on for phones. Up to 12 physics steps per frame are allowed. Jolt settings were added on [[Pen Physics]].
 - **Jolt:** Godot cannot report which physics engine is running. The test checks the setting, and Jolt is also the 4.8 default.
 - **Empty folders** hold a `.gitkeep`, so Git keeps them.
 
@@ -64,7 +64,7 @@ pen_fighters/        project folder
 ```bash
 cd game
 godot --headless --import          # after a fresh checkout
-godot --headless --script res://tests/test_runner.gd ; echo $?   # 0 = all passed
+godot --headless --fixed-fps 240 --script res://tests/test_runner.gd ; echo $?   # 0 = all passed
 ```
 
 The `ERROR: App: no screen at res://screens/no_such_screen.tscn` line is expected. One test asks for a missing screen on purpose.

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="PenData" format=3]
+
+[ext_resource type="Script" path="res://match/pen_data.gd" id="1_pd"]
+
+[resource]
+script = ExtResource("1_pd")
+id = &"steel_sir"
+display_name = "Steel Sir"
+kind = "Metal"
+shape = 0
+radius = 0.05
+mass = 1.6
+friction = 0.3
+bounce = 0.1
+balance = 0.0
+linear_damp = 0.5
+angular_damp = 1.0
+roll_damp = 20.0
+body_color = Color(0.62, 0.64, 0.68, 1)
+cap_color = Color(0.35, 0.36, 0.4, 1)

@@ -97,13 +97,24 @@ For looking at only. Never copy these into the game.
 | File | What it does | Page | Added by | Date |
 |---|---|---|---|---|
 | `.gitattributes` | Git LFS tracking for art, sound and fonts (not the Plan images) | [[Setup]] | Claude | 25 Dec 2026 |
-| `game/project.godot` | project settings: name, Mobile renderer, Jolt, 120 Hz, gravity 98, layers, stretch | [[Project Structure]] | Claude | 25 Dec 2026 |
+| `game/project.godot` | project settings: name, Mobile renderer, Jolt (contact cache off), 240 Hz, gravity 98, layers, stretch | [[Project Structure]] | Claude | 25 Dec 2026 |
 | `game/main.tscn` | start scene: holds the 3D `Room` and opens the first screen | [[Project Structure]] | Claude | 25 Dec 2026 |
 | `game/main.gd` | opens the first screen | [[Project Structure]] | Claude | 25 Dec 2026 |
 | `game/autoload/app.gd` | App autoload: screen switcher on a layer above the classroom | [[Project Structure]] | Claude | 25 Dec 2026 |
 | `game/screens/empty_screen.tscn` | placeholder first screen | [[Project Structure]] | Claude | 25 Dec 2026 |
-| `game/tests/test_runner.gd` | headless test runner; exits 1 when any test fails | [[Project Structure]] | Claude | 25 Dec 2026 |
-| `game/*/.gitkeep`, `blender/.gitkeep` | keep empty folders in Git | [[Project Structure]] | Claude | 25 Dec 2026 |
+| `game/tests/test_runner.gd` | headless test runner (86 checks); exits 1 when any test fails | [[Project Structure]] | Claude | 25 Dec 2026 |
+| `game/*/.gitkeep`, `blender/.gitkeep` | keep empty folders in Git (removed from `match/` and `data/pens/`, which now have files) | [[Project Structure]] | Claude | 25 Dec 2026 |
+| `game/match/pen_data.gd` | PenData resource: one pen's size, shape and physics | [[Pen Physics]] | Claude | 25 Dec 2026 |
+| `game/match/pen.gd`, `pen.tscn` | a pen: builds shapes from PenData; flick, roll damp, settling, limits | [[Pen Physics]] | Claude | 25 Dec 2026 |
+| `game/match/pen_physics.gd` | shared physics numbers: desk, stopped and out limits, flick strength | [[Pen Physics]] | Claude | 25 Dec 2026 |
+| `game/match/pen_watch.gd` | decides when pens have stopped and which are out | [[Pen Physics]] | Claude | 25 Dec 2026 |
+| `game/match/desk_body.tscn` | physics desk (5.5 x 8) and floor, with a plain placeholder look | [[Pen Physics]] | Claude | 25 Dec 2026 |
+| `game/match/physics_lab.gd`, `physics_lab.tscn` | Pen Physics lab: two pens, mouse flick, sliders, save | [[Pen Physics]] | Claude | 25 Dec 2026 |
+| `game/data/pens/*.tres` | one file per pen: first_bench, needle, rubber_raja, top_heavy, gel_gundu, steel_sir, triangle_crown | [[Pen Physics]] | Claude | 25 Dec 2026 |
+| `game/tests/shot_sim.gd` | random shots with pass-through and rest checks | [[Pen Physics]] | Claude | 25 Dec 2026 |
+| `game/tests/pen_stress.gd` | the 1,000-shot test | [[Pen Physics]] | Claude | 25 Dec 2026 |
+| `game/tests/tools/measure_pens.gd` | prints slide, turn and rest time for each pen | [[Pen Physics]] | Claude | 25 Dec 2026 |
+| `game/tests/tools/replay_shot.gd` | replays one stress-test shot frame by frame | [[Pen Physics]] | Claude | 25 Dec 2026 |
 | `game/.gitignore` | ignores `.godot/` and builds | [[Setup]] | Claude | 25 Dec 2026 |
 | `game/CREDITS.md` | source and licence of outside files | [[Setup]] | Claude | 25 Dec 2026 |
 

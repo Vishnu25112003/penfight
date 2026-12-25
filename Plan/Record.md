@@ -19,6 +19,14 @@ What was done, newest first. Back to [[Start Here]]. Add one entry each time a p
 
 ## Entries
 
+### Pen Physics (review), 25 December 2026
+- By: Claude
+- Finished: PenData resource and seven pen files; a pen that builds its shape from its data (capsule, triangle, big cap) with a balance point; desk and floor; the stopped and out checks (plus the 2-second balance rule from Game Rules); the lab scene with a slider for every value, a mouse flick and Save; the stress test, measuring tool and replay tool; first-pass tuning
+- Files added or changed: see [[File Register]]. Also `project.godot` (240 Hz, Jolt contact cache off, smaller slop, higher spin limit), the test runner, Pen Physics, Project Structure, Status, Decisions and Doubts
+- Tested on: this Linux machine. Test runner: 86 passed (with `--fixed-fps 240`, and also in real time). Turning the contact cache back on makes it fail, as it should. 6 x 1,000 random shots: 0 pass-throughs, all at rest within 4 s. The lab ran in a window: a dragged flick slid pen A towards pen B and it stopped after 1.07 s; the pull line follows the mouse
+- Compared with reference: only against the numbers measured on the site (see [[Flick and Aim]]). The live site was not opened for this page
+- Left to do or known problems: the lead's ten-round feel test, testers telling pens apart, a real phone. Jolt sometimes prints "job system exceeded the maximum number of jobs… waiting" once at start; it waits and carries on, and results are unaffected. Physics-rate and Needle changes are listed in [[Decisions and Doubts]]
+
 ### Project Structure, 25 December 2026
 - By: Claude
 - Finished: all to-dos. Created the folders. `project.godot` now sets the Mobile renderer, Jolt, 120 Hz physics, physics interpolation, gravity 98, the physics layers desk/pens/floor/room, and stretch (1080 x 1920, canvas_items, expand). Added the App screen switcher with one empty screen, and a headless test runner (24 checks)

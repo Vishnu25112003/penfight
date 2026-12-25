@@ -1,0 +1,38 @@
+class_name PenData
+extends Resource
+## One pen's size, shape and physics. One .tres per pen in res://data/pens/.
+## Units: 1 unit = 10 cm. The pen's long axis is local X; the cap end is +X.
+
+enum Shape { CAPSULE, TRIANGLE, BIG_CAP }
+
+@export var id: StringName = &""
+@export var display_name: String = ""
+## Type shown in the plan: Standard, Slim, Rubber grip, Big cap, Gel, Metal, Triangle.
+@export var kind: String = ""
+
+@export_group("Shape")
+@export var shape: Shape = Shape.CAPSULE
+@export var length: float = 1.5
+## Barrel radius. For TRIANGLE this is the radius of the circle through the corners.
+@export var radius: float = 0.05
+## BIG_CAP only.
+@export var cap_radius: float = 0.08
+@export var cap_length: float = 0.35
+
+@export_group("Physics")
+@export_range(0.3, 3.0, 0.01) var mass: float = 1.0
+@export_range(0.0, 1.0, 0.01) var friction: float = 0.35
+@export_range(0.0, 1.0, 0.01) var bounce: float = 0.2
+## Balance point as a fraction of the length from the middle. +0.25 = a quarter
+## of the length towards the cap end.
+@export_range(-0.45, 0.45, 0.01) var balance: float = 0.0
+@export_range(0.0, 10.0, 0.01) var linear_damp: float = 0.5
+@export_range(0.0, 20.0, 0.01) var angular_damp: float = 1.0
+## Slows spin around the pen's own long axis only (rolling). Stands in for the
+## clip and the small bumps that stop a real pen rolling, which the engine lacks.
+@export_range(0.0, 60.0, 0.1) var roll_damp: float = 20.0
+
+@export_group("Look")
+## Placeholder colour until the Blender models from the Pens page arrive.
+@export var body_color: Color = Color.WHITE
+@export var cap_color: Color = Color(0.15, 0.3, 0.8)

@@ -1,0 +1,46 @@
+[gd_scene format=3]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_desk"]
+friction = 1.0
+bounce = 0.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_desk"]
+size = Vector3(5.5, 0.3, 8)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_desk"]
+albedo_color = Color(0.45, 0.3, 0.18, 1)
+roughness = 0.7
+
+[sub_resource type="BoxMesh" id="BoxMesh_desk"]
+material = SubResource("StandardMaterial3D_desk")
+size = Vector3(5.5, 0.3, 8)
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_floor"]
+friction = 0.8
+bounce = 0.1
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_floor"]
+size = Vector3(60, 1, 60)
+
+[node name="DeskBody" type="Node3D"]
+
+[node name="Desk" type="StaticBody3D" parent="."]
+collision_mask = 0
+physics_material_override = SubResource("PhysicsMaterial_desk")
+
+[node name="Shape" type="CollisionShape3D" parent="Desk"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15, 0)
+shape = SubResource("BoxShape3D_desk")
+
+[node name="Mesh" type="MeshInstance3D" parent="Desk"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15, 0)
+mesh = SubResource("BoxMesh_desk")
+
+[node name="Floor" type="StaticBody3D" parent="."]
+collision_layer = 4
+collision_mask = 0
+physics_material_override = SubResource("PhysicsMaterial_floor")
+
+[node name="Shape" type="CollisionShape3D" parent="Floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -8, 0)
+shape = SubResource("BoxShape3D_floor")

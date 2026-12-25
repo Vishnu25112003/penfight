@@ -45,6 +45,11 @@ Back to [[Start Here]]. When a question is answered, write the answer and date h
 | Date | Page | Question | Checked on the live site? | Answer |
 |---|---|---|---|---|
 | This machine has no Vulkan driver, so Godot uses OpenGL instead of the Mobile renderer. Install `vulkan-intel` (needs sudo)? | Yes: `sudo pacman -S vulkan-intel vulkan-icd-loader` | [[Look and Feel]] and [[Classroom]], so the look matches phones |
+| Physics rate changed from 120 to 240 steps a second. At 120, about 1 in 1,000 full-power shots let a pen pass through the thin Needle. Only 2 to 6 pens move, so the extra cost is small | Keep 240. Check it on a real phone in [[Phone Performance]] | [[Phone Performance]] |
+| The Needle collides as 0.045 wide (9 mm), not 0.035 (7 mm), so it never gets passed through. The model can stay thinner | Keep it. Players cannot see 1 mm | [[Pens]] |
+| A real off-centre push spun pens unrealistically fast, so end touches give half the spin (spin factor 0.5, and at most 25 rad/s, about 4 turns a second). Does the turning feel right? | Try it in the lab; the "Spin from end hits" slider changes it | the lead's feel test |
+| Light pens get less push (the impulse grows with the square root of the mass), so the Needle goes faster than First Bench but not wildly | Keep it | [[Flick and Aim]] |
+| The physics lab uses Godot's plain UI, not the paper look. It is a tool for the team, not part of the game | Yes | none |
 
 ## Answered
 

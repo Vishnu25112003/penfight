@@ -8,7 +8,7 @@ The one place that shows where the project stands. Back to [[Start Here]].
 Use only these words: **not started**, **in progress**, **blocked**, **review**, **done**.
 
 **Current stage:** Foundation
-**Last updated:** 25 December 2026, Project Structure done. Setup is waiting only on the Android checks on the lead machine. The Vulkan driver question is open
+**Last updated:** 25 December 2026, Pen Physics is in review: it needs the lead's feel test and a phone. Setup is waiting only on the Android checks on the lead machine
 
 ## Foundation
 
@@ -21,7 +21,7 @@ One desk, two pens, and a flick that feels good. **Do not continue until the lea
 | [[Game Rules]] | [[Setup]] | | not started |
 | [[Project Structure]] | [[Setup]] | Claude | done |
 | [[Flick and Aim]] | [[Project Structure]], [[Pen Physics]] | | not started |
-| [[Pen Physics]] | [[Project Structure]] | | not started |
+| [[Pen Physics]] | [[Project Structure]] | Claude | review |
 | [[Turn and Round Flow]] | [[Game Rules]], [[Project Structure]] | | not started |
 | [[Classroom]] | [[Project Structure]], [[Look and Feel]] | | not started |
 | [[Desk]] | [[Classroom]] | | not started |

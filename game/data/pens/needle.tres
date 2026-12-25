@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="PenData" format=3]
+
+[ext_resource type="Script" path="res://match/pen_data.gd" id="1_pd"]
+
+[resource]
+script = ExtResource("1_pd")
+id = &"needle"
+display_name = "Needle"
+kind = "Slim"
+shape = 0
+radius = 0.045
+mass = 0.7
+friction = 0.25
+bounce = 0.2
+balance = 0.0
+linear_damp = 0.5
+angular_damp = 1.0
+roll_damp = 12.0
+body_color = Color(0.2, 0.4, 0.9, 1)
+cap_color = Color(0.75, 0.75, 0.78, 1)
