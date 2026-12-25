@@ -19,6 +19,14 @@ What was done, newest first. Back to [[Start Here]]. Add one entry each time a p
 
 ## Entries
 
+### Turn and Round Flow (review), 25 December 2026
+- By: Claude
+- Finished: MatchRules with the states from this page, turn order that skips players who are out, a first player that moves each round, replays, records for the result pages (flicks, times, reasons, knocked off and went off), and saving through JSON at the start of any turn. Added an `opener` setting to GameRules.first_player, because the recorded match was opened by player 2
+- Files added or changed: `game/match/match_rules.gd`, `game/match/game_rules.gd`, `game/tests/suites/test_match_rules.gd`, Turn and Round Flow, Match Review (one to-do ticked), Status, Decisions and Doubts, File Register
+- Tested on: this Linux machine. 200 passed. Breaking the save (whose turn it is) gave 7 failures. Breaking the first-player rotation gave 8. Both were restored
+- Compared with reference: the Result and Match Review reference images. The recorded match replays to the same totals
+- Left to do or known problems: phone check. Not connected to a 3D desk yet; that is [[Match Desk]]
+
 ### Game Rules (review), 25 December 2026
 - By: Claude
 - Finished: read the site's "How to play pen fight" page in the browser (look only), which settled turn order after a knockout and confirmed the fall rule and the replay. Wrote the rules as plain code (`match/game_rules.gd`), with one rule for 2 to 6 players. Added a test for every rule and every choice. The runner now finds test files in `tests/suites/` by itself

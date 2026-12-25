@@ -25,9 +25,10 @@ static func rounds_to_win(count: int) -> int:
 
 ## The first flick moves to the next player each round. round_number counts
 ## rounds that were decided, from 0. A replayed round keeps its number, so it
-## keeps the same first player.
-static func first_player(round_number: int, count: int) -> int:
-	return posmod(round_number, count)
+## keeps the same first player. first_opener is who opens round 1 (chosen when
+## the match is set up; in the recorded reference match it was player 2).
+static func first_player(round_number: int, count: int, first_opener: int = 0) -> int:
+	return posmod(first_opener + round_number, count)
 
 
 ## Starting positions rotate between rounds: in round r, player p starts at

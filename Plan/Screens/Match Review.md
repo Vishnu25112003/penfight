@@ -22,7 +22,7 @@ Details of the finished match.
 
 ## To-do
 
-- [ ] Record flicks, time and reason for each round in match rules
+- [x] Record flicks, time and reason for each round in match rules (done on [[Turn and Round Flow]]: `MatchRules.history` and `describe()`)
 - [ ] Build both tables
 - [ ] Cut long text neatly, and show the full text on tap
 
