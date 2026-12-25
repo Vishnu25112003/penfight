@@ -1,0 +1,106 @@
+---
+type: status
+---
+# Status
+
+The one place that shows where the project stands. Back to [[Start Here]].
+
+Use only these words: **not started**, **in progress**, **blocked**, **review**, **done**.
+
+**Current stage:** Foundation
+**Last updated:** 25 December 2026, plan written, building not started
+
+## Foundation
+
+One desk, two pens, and a flick that feels good. **Do not continue until the lead approves the feel.**
+
+| Page | Needs first | Owner | Status |
+|---|---|---|---|
+| [[Setup]] | nothing | | not started |
+| [[Look and Feel]] | [[Setup]] | | not started |
+| [[Game Rules]] | [[Setup]] | | not started |
+| [[Project Structure]] | [[Setup]] | | not started |
+| [[Flick and Aim]] | [[Project Structure]], [[Pen Physics]] | | not started |
+| [[Pen Physics]] | [[Project Structure]] | | not started |
+| [[Turn and Round Flow]] | [[Game Rules]], [[Project Structure]] | | not started |
+| [[Classroom]] | [[Project Structure]], [[Look and Feel]] | | not started |
+| [[Desk]] | [[Classroom]] | | not started |
+| [[Pens]] | [[Project Structure]] | | not started |
+| [[Test Plan]] | [[Project Structure]] | | not started |
+
+- [ ] Foundation stage approved by the lead
+
+## Local game
+
+A complete 2 to 6 player game on one phone. This is the first release.
+
+| Page | Needs first | Owner | Status |
+|---|---|---|---|
+| [[Loading Screen]] | [[Look and Feel]], [[Project Structure]] | | not started |
+| [[Home Screen]] | [[Look and Feel]], [[Classroom]], [[Loading Screen]] | | not started |
+| [[Home Menu]] | [[Home Screen]], [[Sound]] | | not started |
+| [[Local Players]] | [[Home Screen]], [[Player Card]] | | not started |
+| [[Player Card]] | [[Look and Feel]], [[Faces]] | | not started |
+| [[Pen Picker]] | [[Local Players]], [[Pens]] | | not started |
+| [[Match Desk]] | [[Flick and Aim]], [[Pen Physics]], [[Turn and Round Flow]], [[Camera]], [[Classroom]], [[Desk]], [[Pens]] | | not started |
+| [[Match Moments]] | [[Match Desk]], [[Sound]] | | not started |
+| [[Pause Menu]] | [[Match Desk]] | | not started |
+| [[Result Screen]] | [[Match Moments]] | | not started |
+| [[Match Review]] | [[Result Screen]] | | not started |
+| [[Info Pages]] | [[Home Screen]] | | not started |
+| [[Camera]] | [[Classroom]], [[Desk]] | | not started |
+| [[Save]] | [[Project Structure]] | | not started |
+| [[Sound]] | [[Project Structure]] | | not started |
+| [[Faces]] | [[Look and Feel]] | | not started |
+| [[Paper and Icons]] | [[Look and Feel]] | | not started |
+| [[Phone Performance]] | [[Match Desk]] | | not started |
+| [[Android Release]] | [[Test Plan]], [[Phone Performance]], [[Info Pages]] | | not started |
+
+- [ ] Local game stage approved by the lead
+
+## Solo game
+
+Eleven rivals, pens at stake and the pen box.
+
+| Page | Needs first | Owner | Status |
+|---|---|---|---|
+| [[Solo Entry]] | [[Home Screen]], [[Save]] | | not started |
+| [[Solo Championship]] | [[Solo Entry]], [[Rivals]], [[Pen Box]] | | not started |
+| [[Pen Box]] | [[Save]], [[Pens]], [[Pen Box Model]] | | not started |
+| [[Corridor Rooms]] | [[Solo Championship]] | | not started |
+| [[Rivals]] | [[Flick and Aim]], [[Turn and Round Flow]] | | not started |
+| [[Pen Box Model]] | [[Look and Feel]] | | not started |
+
+- [ ] Solo game stage approved by the lead
+
+## Online
+
+Friends, instant matches, accounts, ranking and iPhone.
+
+| Page | Needs first | Owner | Status |
+|---|---|---|---|
+| [[Friend Desk]] | [[Online Play]] | | not started |
+| [[Instant Match]] | [[Friend Desk]], [[Backend]] | | not started |
+| [[Class Ranking]] | [[Backend]], [[Sign In]] | | not started |
+| [[Sign In]] | [[Backend]] | | not started |
+| [[Online Play]] | [[Turn and Round Flow]], [[Pen Physics]], [[Backend]] | | not started |
+| [[Backend]] | nothing | | not started |
+| [[iPhone Release]] | [[Android Release]] | | not started |
+
+- [ ] Online stage approved by the lead
+
+## League
+
+Tournaments and seasons.
+
+| Page | Needs first | Owner | Status |
+|---|---|---|---|
+| [[Tournaments]] | [[Class Ranking]] | | not started |
+| [[League Pages]] | [[Tournaments]] | | not started |
+
+- [ ] League stage approved by the lead
+
+## Blocked
+
+| Page | Why | Who can fix it | Since |
+|---|---|---|---|
