@@ -44,3 +44,11 @@ Back to [[Start Here]]. When a question is answered, write the answer and date h
 
 | Date | Page | Question | Checked on the live site? | Answer |
 |---|---|---|---|---|
+| This machine has no Vulkan driver, so Godot uses OpenGL instead of the Mobile renderer. Install `vulkan-intel` (needs sudo)? | Yes: `sudo pacman -S vulkan-intel vulkan-icd-loader` | [[Look and Feel]] and [[Classroom]], so the look matches phones |
+
+## Answered
+
+| Question | Answer | Date |
+|---|---|---|
+| Install Blender 5.3 on the second machine? | Yes. Installed 5.3.1 in `~/.local/opt` | 25 Dec 2026 |
+| Android SDK and export templates on the second machine? | No. Android builds and phone tests happen on the lead machine | 25 Dec 2026 |

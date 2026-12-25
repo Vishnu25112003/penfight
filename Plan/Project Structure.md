@@ -44,10 +44,28 @@ pen_fighters/        project folder
 
 ## To-do
 
-- [ ] Create the folders and `project.godot`, with the project name **Pen Fighters**
-- [ ] Set renderer, physics engine, physics rate, physics interpolation and stretch mode
-- [ ] Set 3D gravity to 98, to match the world scale
-- [ ] Name the physics layers: desk, pens, floor, room
-- [ ] Add the App screen switcher with one empty screen
-- [ ] Add the headless test runner and prove that a broken test makes it fail
-- [ ] Add `.gitignore` for `.godot/` and builds
+- [x] Create the folders and `project.godot`, with the project name **Pen Fighters**
+- [x] Set renderer, physics engine, physics rate, physics interpolation and stretch mode
+- [x] Set 3D gravity to 98, to match the world scale
+- [x] Name the physics layers: desk, pens, floor, room
+- [x] Add the App screen switcher with one empty screen
+- [x] Add the headless test runner and prove that a broken test makes it fail
+- [x] Add `.gitignore` for `.godot/` and builds
+
+## How it was built
+
+- **Screens:** the `App` autoload (`game/autoload/app.gd`) owns a CanvasLayer. `App.show_screen(&"name")` loads `res://screens/name.tscn`, frees the old screen and emits `screen_changed`. `main.tscn` holds the 3D `Room` node, which stays loaded, and opens `empty_screen` first.
+- **Settings:** set in `game/project.godot`. Window override is 540 x 960 on desktop, base 1080 x 1920. Orientation is "sensor", so landscape also works. ETC2/ASTC texture import is on for phones. Up to 12 physics steps per frame are allowed.
+- **Jolt:** Godot cannot report which physics engine is running. The test checks the setting, and Jolt is also the 4.8 default.
+- **Empty folders** hold a `.gitkeep`, so Git keeps them.
+
+## Run the tests
+
+```bash
+cd game
+godot --headless --import          # after a fresh checkout
+godot --headless --script res://tests/test_runner.gd ; echo $?   # 0 = all passed
+```
+
+The `ERROR: App: no screen at res://screens/no_such_screen.tscn` line is expected. One test asks for a missing screen on purpose.
+

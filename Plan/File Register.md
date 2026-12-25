@@ -96,6 +96,16 @@ For looking at only. Never copy these into the game.
 
 | File | What it does | Page | Added by | Date |
 |---|---|---|---|---|
+| `.gitattributes` | Git LFS tracking for art, sound and fonts (not the Plan images) | [[Setup]] | Claude | 25 Dec 2026 |
+| `game/project.godot` | project settings: name, Mobile renderer, Jolt, 120 Hz, gravity 98, layers, stretch | [[Project Structure]] | Claude | 25 Dec 2026 |
+| `game/main.tscn` | start scene: holds the 3D `Room` and opens the first screen | [[Project Structure]] | Claude | 25 Dec 2026 |
+| `game/main.gd` | opens the first screen | [[Project Structure]] | Claude | 25 Dec 2026 |
+| `game/autoload/app.gd` | App autoload: screen switcher on a layer above the classroom | [[Project Structure]] | Claude | 25 Dec 2026 |
+| `game/screens/empty_screen.tscn` | placeholder first screen | [[Project Structure]] | Claude | 25 Dec 2026 |
+| `game/tests/test_runner.gd` | headless test runner; exits 1 when any test fails | [[Project Structure]] | Claude | 25 Dec 2026 |
+| `game/*/.gitkeep`, `blender/.gitkeep` | keep empty folders in Git | [[Project Structure]] | Claude | 25 Dec 2026 |
+| `game/.gitignore` | ignores `.godot/` and builds | [[Setup]] | Claude | 25 Dec 2026 |
+| `game/CREDITS.md` | source and licence of outside files | [[Setup]] | Claude | 25 Dec 2026 |
 
 ## Blender files
 

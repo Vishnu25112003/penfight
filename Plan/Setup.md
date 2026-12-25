@@ -7,6 +7,8 @@ Do this page first, on every machine that will build the game. Back to [[Start H
 
 ## Engine and tools
 
+**Second machine (25 December 2026):** Godot 4.8 (checksum checked), Git LFS 3.8.1 and uv 0.14 were installed into `~/.local/bin` without sudo. OpenJDK 17, Node and ffmpeg were already there. Blender 5.3.1 was installed into `~/.local/opt` (checksum checked), with the MCP for Blender addon enabled. Android builds are done only on the lead machine (lead's decision). There is no Vulkan driver, so Godot falls back to OpenGL here. See [[Decisions and Doubts]].
+
 "Lead machine" is what was found on the lead's computer on 25 December 2026.
 
 | Tool | Version to use | Lead machine | Needed for |
@@ -26,12 +28,12 @@ Do this page first, on every machine that will build the game. Back to [[Start H
 
 The lead machine has Intel UHD 730 graphics and 15 GB of memory. It is fine for this game, but close Blender while profiling Godot.
 
-- [ ] Install Godot 4.8 and run `godot --version`
-- [ ] Install the matching export templates (Editor > Manage Export Templates)
-- [ ] Install Blender 5.3
-- [ ] Install Git LFS and run `git lfs install`
-- [ ] Install OpenJDK 17 and set its path in Godot's Editor Settings > Export > Android
-- [ ] Set the Android SDK path in the same place
+- [x] Install Godot 4.8 and run `godot --version`
+- [ ] Install the matching export templates (Editor > Manage Export Templates). **Lead machine only**
+- [x] Install Blender 5.3
+- [x] Install Git LFS and run `git lfs install`
+- [ ] **Lead machine only:** Install OpenJDK 17 and set its path in Godot's Editor Settings > Export > Android
+- [ ] **Lead machine only:** Set the Android SDK path in the same place
 
 ## MCP servers
 
@@ -39,17 +41,17 @@ These let Claude work inside Godot and Blender. Use Claude agents only.
 
 ```bash
 claude mcp add godot -s user -e GODOT_PATH=/usr/bin/godot -- npx -y @coding-solo/godot-mcp
-claude mcp add blender -s user -- uvx mcp-for-blender
+claude mcp add blender -s user -e DISABLE_TELEMETRY=true -- uvx mcp-for-blender
 claude mcp list
 ```
 
 Change `GODOT_PATH` to the result of `which godot`.
 
-**Blender needs its addon running every time:** open Blender, press N in the 3D view, open the "MCP for Blender" tab and press **Connect to MCP server**. If the tab is missing, install and enable the addon first.
+**Blender needs its addon running every time:** open Blender, press N in the 3D view, open the "MCP for Blender" tab and press **Connect to MCP server**. If the tab is missing, install and enable the addon first. Keep its outside-asset options (Poly Haven, Sketchfab, Hyper3D, Hunyuan3D, Tripo) and telemetry consent **off**: every model is made by us.
 
-- [ ] Godot MCP answers with version 4.8
-- [ ] Blender addon installed and enabled
-- [ ] Blender MCP answers with Blender open and connected (on 25 December it was configured, but Blender was closed, so this is **not yet tested**)
+- [x] Godot MCP answers with version 4.8
+- [x] Blender addon installed and enabled
+- [x] Blender MCP answers with Blender open and connected (tested 25 December on the second machine: the scene query answered)
 
 ## Skills
 
@@ -79,15 +81,15 @@ Do not load the Unity, Unreal, Roblox, Phaser or other engine skills.
 
 **Use `orca-cli` often.** It opens the reference site in a browser so you can look at a screen. It needs the Orca app. Anyone without Orca can use a normal browser. See [[Site Reference Guide]].
 
-- [ ] Game skills installed in the project folder
-- [ ] A new agent session can see `router` and `godot-physics`
-- [ ] `orca-cli` works, or a normal browser is agreed
+- [x] Game skills installed in the project folder
+- [x] A new agent session can see `router` and `godot-physics`
+- [x] `orca-cli` works, or a normal browser is agreed
 
 ## Create the game project
 
-- [ ] Create a Git repository in the project folder
-- [ ] Create the Godot project in `game/`, following [[Project Structure]]
-- [ ] Add LFS tracking for `*.blend *.glb *.png *.jpg *.wav *.ogg *.ttf`
-- [ ] Confirm that an empty scene runs from the editor
-- [ ] Confirm that an empty scene runs on a real Android phone
+- [x] Create a Git repository in the project folder
+- [x] Create the Godot project in `game/`, following [[Project Structure]]
+- [x] Add LFS tracking for `*.blend *.glb *.png *.jpg *.wav *.ogg *.ttf`
+- [x] Confirm that an empty scene runs from the editor
+- [ ] **Lead machine only:** Confirm that an empty scene runs on a real Android phone
 - [ ] Update [[Status]], [[Record]] and [[File Register]]
