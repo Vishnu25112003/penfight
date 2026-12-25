@@ -14,7 +14,7 @@ Run all automatic tests:
 
 ```bash
 godot --headless --path game --import
-godot --headless --path game --script res://tests/test_runner.gd
+godot --headless --path game --fixed-fps 240 --script res://tests/test_runner.gd   # exit 0 = all passed
 ```
 
 **By hand, on a real phone, before every release**

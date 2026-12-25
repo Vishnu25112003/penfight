@@ -19,6 +19,7 @@ const TESTS: Array[String] = [
 	"test_random_shots",
 ]
 
+const SUITES_DIR := "res://tests/suites/"
 const PEN_SCENE := preload("res://match/pen.tscn")
 const PEN_NAMES := {
 	&"first_bench": "First Bench", &"needle": "Needle", &"rubber_raja": "Rubber Raja",
@@ -36,8 +37,26 @@ func _initialize() -> void:
 		if await call(t) != true:
 			failed += 1
 			push_error("FAIL %s: did not finish (runtime error?)" % t)
+	await _run_suites()
 	print("Results: %d passed, %d failed" % [passed, failed])
 	quit(1 if failed > 0 else 0)
+
+
+## Runs every test_* function in every script in res://tests/suites/.
+## Each suite gets this runner as `t`, for t.check() and t.check_eq().
+func _run_suites() -> void:
+	var files := Array(DirAccess.get_files_at(SUITES_DIR)).filter(func(f: String) -> bool: return f.ends_with(".gd"))
+	files.sort()
+	for f: String in files:
+		var suite: Object = load(SUITES_DIR + f).new()
+		suite.set("t", self)
+		for m in suite.get_method_list():
+			var name: String = m.name
+			if not name.begins_with("test_"):
+				continue
+			if await suite.call(name) != true:
+				failed += 1
+				push_error("FAIL %s %s: did not finish (runtime error?)" % [f, name])
 
 
 func check(ok: bool, label: String) -> void:

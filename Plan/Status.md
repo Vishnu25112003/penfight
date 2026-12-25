@@ -8,7 +8,7 @@ The one place that shows where the project stands. Back to [[Start Here]].
 Use only these words: **not started**, **in progress**, **blocked**, **review**, **done**.
 
 **Current stage:** Foundation
-**Last updated:** 25 December 2026, Pen Physics is in review: it needs the lead's feel test and a phone. Setup is waiting only on the Android checks on the lead machine
+**Last updated:** 25 December 2026, Game Rules is in review: the lead needs to confirm the choices. Pen Physics is in review: it needs the lead's feel test and a phone. Setup is waiting only on the Android checks on the lead machine
 
 ## Foundation
 
@@ -18,7 +18,7 @@ One desk, two pens, and a flick that feels good. **Do not continue until the lea
 |---|---|---|---|
 | [[Setup]] | nothing | Claude | in progress |
 | [[Look and Feel]] | [[Setup]] | | not started |
-| [[Game Rules]] | [[Setup]] | | not started |
+| [[Game Rules]] | [[Setup]] | Claude | review |
 | [[Project Structure]] | [[Setup]] | Claude | done |
 | [[Flick and Aim]] | [[Project Structure]], [[Pen Physics]] | | not started |
 | [[Pen Physics]] | [[Project Structure]] | Claude | review |

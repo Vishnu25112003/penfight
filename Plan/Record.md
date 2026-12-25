@@ -19,6 +19,14 @@ What was done, newest first. Back to [[Start Here]]. Add one entry each time a p
 
 ## Entries
 
+### Game Rules (review), 25 December 2026
+- By: Claude
+- Finished: read the site's "How to play pen fight" page in the browser (look only), which settled turn order after a knockout and confirmed the fall rule and the replay. Wrote the rules as plain code (`match/game_rules.gd`), with one rule for 2 to 6 players. Added a test for every rule and every choice. The runner now finds test files in `tests/suites/` by itself
+- Files added or changed: `game/match/game_rules.gd`, `game/tests/suites/test_game_rules.gd`, `game/tests/test_runner.gd`, Game Rules, Decisions and Doubts, Status, File Register, Test Plan
+- Tested on: this Linux machine. 142 passed. Breaking "3 players: first to 3" on purpose made the runner fail with exit 1, then it was restored
+- Compared with reference: the site's rules page, see [[Game Rules]]
+- Left to do or known problems: the lead must confirm the choices in [[Decisions and Doubts]]. The rules are not yet connected to a match; that is [[Turn and Round Flow]]
+
 ### Pen Physics (review), 25 December 2026
 - By: Claude
 - Finished: PenData resource and seven pen files; a pen that builds its shape from its data (capsule, triangle, big cap) with a balance point; desk and floor; the stopped and out checks (plus the 2-second balance rule from Game Rules); the lab scene with a slider for every value, a mouse flick and Save; the stress test, measuring tool and replay tool; first-pass tuning

@@ -49,6 +49,11 @@ Back to [[Start Here]]. When a question is answered, write the answer and date h
 | The Needle collides as 0.045 wide (9 mm), not 0.035 (7 mm), so it never gets passed through. The model can stay thinner | Keep it. Players cannot see 1 mm | [[Pens]] |
 | A real off-centre push spun pens unrealistically fast, so end touches give half the spin (spin factor 0.5, and at most 25 rad/s, about 4 turns a second). Does the turning feel right? | Try it in the lab; the "Spin from end hits" slider changes it | the lead's feel test |
 | Light pens get less push (the impulse grows with the square root of the mass), so the Needle goes faster than First Bench but not wildly | Keep it | [[Flick and Aim]] |
+| Game Rules choice 1: both pens fall on one shot, so replay the round with the same first player. Agreed? The site also says a replay is "the cleanest option" | Yes | [[Turn and Round Flow]] |
+| Game Rules choice 2: a pen balancing forever is in once nothing has moved for 2 seconds (5 mm, about 6°). Agreed? | Yes | [[Turn and Round Flow]] |
+| Game Rules choice 3: no flick limit in the first version. Agreed? | Yes | [[Turn and Round Flow]] |
+| With 3 to 6 players, a shooter whose own pen falls is out (not "loses the round"), and if every pen still in falls on one shot, the round is replayed. Agreed? | Yes. One rule covers 2 to 6 players; see [[Game Rules]] | [[Turn and Round Flow]] |
+| Knocking a pen off does **not** give another flick; the turn always passes, as on the site ("keep the shooting order fixed after each knockout") | Yes | [[Turn and Round Flow]] |
 | The physics lab uses Godot's plain UI, not the paper look. It is a tool for the team, not part of the game | Yes | none |
 
 ## Answered
