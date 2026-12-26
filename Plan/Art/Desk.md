@@ -41,7 +41,7 @@ The playing surface and the most-seen object.
 ## Close this page
 
 - [x] Checked against the reference image or the live site
-- [ ] Works on a real phone
+- [x] Works on a real phone (shown in the classroom at 90 fps, 26 Dec 2026; pens not yet)
 - [x] New files added to [[File Register]]
 - [x] Doubts and answers added to [[Decisions and Doubts]]
 - [x] Entry written in [[Record]]

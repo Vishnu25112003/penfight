@@ -97,9 +97,10 @@ For looking at only. Never copy these into the game.
 | File | What it does | Page | Added by | Date |
 |---|---|---|---|---|
 | `.gitattributes` | Git LFS tracking for art, sound and fonts (not the Plan images) | [[Setup]] | Claude | 25 Dec 2026 |
-| `game/project.godot` | project settings: name, Mobile renderer, Jolt (contact cache off), 240 Hz, gravity 98, layers, stretch | [[Project Structure]] | Claude | 25 Dec 2026 |
+| `game/project.godot` | project settings: name, Mobile renderer, Jolt (contact cache off), 240 Hz, gravity 98, layers, stretch, room shader globals |
+| `game/export_presets.cfg` | Android debug export (arm64, temporary package ID `com.penfighters.dev`, leaves out `tests/`); builds go to `game/builds/` (not in Git) | [[Setup]] | Claude | 26 Dec 2026 | [[Project Structure]] | Claude | 25 Dec 2026 |
 | `game/main.tscn` | start scene: the classroom, the placeholder desk, and the first screen | [[Project Structure]] | Claude | 25 Dec 2026 |
-| `game/main.gd` | opens the first screen | [[Project Structure]] | Claude | 25 Dec 2026 |
+| `game/main.gd` | opens the first screen; in phone debug builds logs fps and frame times every 5 s (`PERF` lines in logcat) | [[Project Structure]] | Claude | 25 Dec 2026 |
 | `game/autoload/app.gd` | App autoload: screen switcher on a layer above the classroom; applies ScreenFit on resize | [[Project Structure]] | Claude | 25 Dec 2026 |
 | `game/screens/empty_screen.tscn` | placeholder first screen | [[Project Structure]] | Claude | 25 Dec 2026 |
 | `game/tests/test_runner.gd` | headless test runner; also runs every `test_*` in `tests/suites/` (349 checks in all); exits 1 when any test fails or a suite does not load | [[Project Structure]] | Claude | 25 Dec 2026 |
@@ -138,8 +139,11 @@ For looking at only. Never copy these into the game.
 | `game/room/classroom.glb` | the classroom model, exported by `blender/build_classroom.py` (do not edit by hand) | [[Classroom]] | Claude | 26 Dec 2026 |
 | `game/room/classroom_*.png` | textures Godot takes out of the GLB on import | [[Classroom]] | Claude | 26 Dec 2026 |
 | `game/room/textures/*.png` | the Blender script's texture output (ignored by Godot through `.gdignore`) | [[Classroom]] | Claude | 26 Dec 2026 |
-| `game/room/classroom_import.gd` | import step: points the baked AO at UV2 | [[Classroom]] | Claude | 26 Dec 2026 |
+| `game/room/classroom_import.gd` | import step: gives every room surface the baked-light shader and its lightmap, and turns off live shadow casting | [[Classroom]] | Claude | 26 Dec 2026 |
 | `game/room/classroom.tscn` | the room: model, sun, fill light, camera, chalkboard | [[Classroom]] | Claude | 26 Dec 2026 |
+| `game/room/classroom.gd` | Classroom: copies the Sun and Environment values into the room shader; swaps the floor lightmap for the wide desk (`wide_desk`) | [[Classroom]] | Claude | 26 Dec 2026 |
+| `game/room/room_baked.gdshader` | unshaded room shader: sun x angle x baked shadow, plus ambient x baked occlusion | [[Classroom]] | Claude | 26 Dec 2026 |
+| `game/room/lightmaps/light_floor.png`, `light_floor_wide.png`, `light_wall.png`, `light_props.png` | baked lightmaps on UV2 (red occlusion, green sun), made by `blender/build_classroom.py`; one floor map per desk size | [[Classroom]] | Claude | 26 Dec 2026 |
 | `game/room/chalkboard.gd`, `chalkboard.tscn` | chalkboard writing: date, thought for the day, homework, score | [[Classroom]] | Claude | 26 Dec 2026 |
 | `game/tests/suites/test_classroom.gd` | Classroom tests (18 checks) | [[Classroom]] | Claude | 26 Dec 2026 |
 | `game/room/desk.gd`, `desk.tscn` | Desk: wooden top with marks, frame, and a collision box the size of the drawn top; standard or wide | [[Desk]] | Claude | 26 Dec 2026 |

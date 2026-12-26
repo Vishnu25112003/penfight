@@ -67,6 +67,9 @@ func test_marks_layer() -> bool:
 	for i in top2.mesh.get_surface_count():
 		others.append(top2.get_surface_override_material(i))
 	t.check(not others.has(m), "each desk has its own top material")
+	var casters := d.find_children("*", "MeshInstance3D", true, false).filter(
+		func(mi): return mi.cast_shadow != GeometryInstance3D.SHADOW_CASTING_SETTING_OFF)
+	t.check(casters.is_empty(), "desk casts no live shadow (its floor shadow is baked)")
 	var img := (load("res://room/desk/marks_standard_1.png") as Texture2D).get_image()
 	t.check(img.get_pixel(0, 0).a < 0.01, "marks image is clear at its corner (used by the sides)")
 	d.free()

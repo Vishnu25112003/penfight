@@ -75,6 +75,9 @@ func _style(model: Node) -> void:
 	_top = null
 	for n in model.find_children("*", "MeshInstance3D", true, false):
 		var mi := n as MeshInstance3D
+		# The desk's shadow on the floor is baked into the room's lightmap, so the desk
+		# casts no live shadow. Its top still receives the pens' shadows.
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		if String(mi.name).ends_with("_top"):
 			_top = mi
 		for i in mi.mesh.get_surface_count():

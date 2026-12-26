@@ -2,17 +2,19 @@
 
 [ext_resource type="PackedScene" path="res://room/classroom.glb" id="1_model"]
 [ext_resource type="PackedScene" path="res://room/chalkboard.tscn" id="2_board"]
+[ext_resource type="Script" path="res://room/classroom.gd" id="3_script"]
 
 [sub_resource type="Environment" id="Environment_room"]
 background_mode = 1
 background_color = Color(0.16, 0.19, 0.14, 1)
 ambient_light_source = 2
 ambient_light_color = Color(0.86, 0.82, 0.72, 1)
-ambient_light_energy = 0.7
+ambient_light_energy = 0.45
 tonemap_mode = 2
-tonemap_exposure = 0.66
+tonemap_exposure = 0.9
 
 [node name="Classroom" type="Node3D"]
+script = ExtResource("3_script")
 
 [node name="Model" parent="." instance=ExtResource("1_model")]
 
@@ -21,11 +23,11 @@ tonemap_exposure = 0.66
 [node name="Sun" type="DirectionalLight3D" parent="."]
 transform = Transform3D(0.3973, 0.7501, -0.5286, 0, 0.576, 0.8174, 0.9177, -0.3248, 0.2289, 0, 8, 0)
 light_color = Color(1, 0.94, 0.85, 1)
-light_energy = 0.12
-shadow_enabled = true
+light_energy = 1.0
+shadow_enabled = false
 shadow_blur = 1.5
 directional_shadow_mode = 0
-directional_shadow_max_distance = 45.0
+directional_shadow_max_distance = 30.0
 
 [node name="Environment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_room")

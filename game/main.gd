@@ -1,9 +1,32 @@
 extends Node3D
-## Root of the game. Holds the 3D classroom (added on the Classroom page)
-## and opens the first screen.
+## Root of the game. Holds the 3D classroom and the desk, and opens the first screen.
 
 const FIRST_SCREEN := &"empty_screen"
+## Debug builds on phones print the frame rate to the log this often (seconds),
+## so `adb logcat -s godot` shows it during phone tests.
+const FPS_LOG_EVERY := 5.0
+
+var _fps_timer := 0.0
+var _log_perf := false
 
 
 func _ready() -> void:
 	App.show_screen(FIRST_SCREEN)
+	_log_perf = OS.is_debug_build() and OS.has_feature("mobile")
+	if _log_perf:
+		RenderingServer.viewport_set_measure_render_time(get_viewport().get_viewport_rid(), true)
+
+
+func _process(delta: float) -> void:
+	if not _log_perf:
+		return
+	_fps_timer += delta
+	if _fps_timer >= FPS_LOG_EVERY:
+		_fps_timer = 0.0
+		var vp := get_viewport().get_viewport_rid()
+		print("PERF fps=%d draw_calls=%d cpu_ms=%.1f gpu_ms=%.1f physics_ms=%.1f" % [
+			Engine.get_frames_per_second(),
+			RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME),
+			RenderingServer.viewport_get_measured_render_time_cpu(vp) + RenderingServer.get_frame_setup_time_cpu(),
+			RenderingServer.viewport_get_measured_render_time_gpu(vp),
+			Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS) * 1000.0])

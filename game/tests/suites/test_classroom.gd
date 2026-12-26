@@ -41,14 +41,28 @@ func test_room_loads_and_budget() -> bool:
 	t.check(tris > 1000 and tris < 60000, "room under 60,000 triangles (%d)" % tris)
 	for name in ["floor", "wall", "chalkboard", "bag_blue", "bag_red", "desk_left_1", "desk_left_2", "desk_right_1", "desk_right_2"]:
 		t.check(room.find_child(name, true, false) != null, "room has %s" % name)
-	# AO is baked on UV2 and was wired up at import.
+	# Light and shadow are baked on UV2 and wired up at import; the room casts no live shadow.
 	var floor := room.find_child("floor", true, false) as MeshInstance3D
-	var fm := floor.mesh.surface_get_material(0) as StandardMaterial3D
-	t.check(fm != null and fm.ao_enabled and fm.ao_on_uv2 and fm.ao_texture != null, "floor uses baked AO on UV2")
-	t.check(fm != null and fm.albedo_texture != null, "floor has its tile texture")
+	var fm := floor.get_active_material(0) as ShaderMaterial
+	t.check(fm != null and fm.shader != null and fm.shader.resource_path.ends_with("room_baked.gdshader"), "floor uses the baked-light shader")
+	t.check(fm != null and fm.get_shader_parameter("albedo_texture") != null, "floor has its tile texture")
+	var lm: Texture2D = fm.get_shader_parameter("lightmap") if fm else null
+	t.check(lm != null and lm.resource_path.ends_with("light_floor.png"), "floor uses the standard-desk lightmap")
+	var casters := 0
+	for n in room.find_children("*", "MeshInstance3D", true, false):
+		if (n as MeshInstance3D).cast_shadow != GeometryInstance3D.SHADOW_CASTING_SETTING_OFF:
+			casters += 1
+	t.check(casters == 0, "no room mesh casts a live shadow (%d do)" % casters)
+	room.wide_desk = true
+	lm = (floor.get_active_material(0) as ShaderMaterial).get_shader_parameter("lightmap")
+	t.check(lm != null and lm.resource_path.ends_with("light_floor_wide.png"), "wide desk swaps the floor lightmap")
+	room.wide_desk = false
 	var sun := room.get_node("Sun") as DirectionalLight3D
-	t.check(sun.shadow_enabled, "sun casts shadows")
+	t.check(not sun.shadow_enabled, "sun has no live shadows (baked; they halve the phone's frame rate)")
 	var dir := -sun.global_transform.basis.z
+	var gdir: Vector3 = room.light_values.get(&"room_sun_dir", Vector3.ZERO)
+	t.check(gdir.is_equal_approx(-dir.normalized()), "room shader gets the Sun's direction")
+	t.check(room.light_values.has(&"room_sun_color") and room.light_values.has(&"room_ambient"), "room shader gets the sun colour and ambient")
 	var want := Vector3(4.85, -7.5, -2.1).normalized()
 	t.check(dir.angle_to(want) < 0.02, "sun comes from the left like the reference (%.3f rad off)" % dir.angle_to(want))
 	vp.free()

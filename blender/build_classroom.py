@@ -408,70 +408,130 @@ def add_uv2(objs, floor, wall):
     return props
 
 
-def bake_ao(groups):
-    sc = bpy.context.scene
-    sc.render.engine = "CYCLES"
-    sc.cycles.device = "CPU"
-    sc.cycles.samples = 96
-    sc.world = bpy.data.worlds.new("bake_world")
-    sc.world.light_settings.distance = 4.0      # AO reach: 40 cm
-    sc.render.bake.margin = 8
-    sc.render.bake.use_selected_to_active = False
-    sc.render.bake.target = "IMAGE_TEXTURES"
-    images = {}
-    for gname, objs, size in groups:
-        img = bpy.data.images.new("ao_" + gname, size, size, alpha=False)
-        img.generated_color = (1, 1, 1, 1)
-        images[gname] = img
-        mats = {m for o in objs for m in o.data.materials}
-        for m in mats:
-            nt = m.node_tree
-            for n in nt.nodes:
-                n.select = False
+# Sun direction (the way the light travels), in Godot axes, measured from the
+# reference picture. room/classroom.tscn uses the same direction for its live sun.
+SUN_TRAVEL = (4.85, -7.5, -2.1)
+SUN_ANGLE = 0.035            # radians; how soft the shadow edges are
+LIGHT_DIR = os.path.join(ROOT, "game", "room", "lightmaps")
+DESK_DIR = os.path.join(ROOT, "game", "room", "desk")
+
+
+def add_sun():
+    data = bpy.data.lights.new("bake_sun", "SUN")
+    data.angle = SUN_ANGLE
+    data.energy = 3.0
+    sun = bpy.data.objects.new("bake_sun", data)
+    bpy.context.scene.collection.objects.link(sun)
+    d = g2b(*SUN_TRAVEL).normalized()
+    sun.rotation_mode = "QUATERNION"
+    sun.rotation_quaternion = d.to_track_quat("-Z", "Y")
+    return sun
+
+
+def import_desk(name):
+    """The play desk only casts shadow and occlusion in the bake. It is not exported:
+    Godot draws it from room/desk.tscn."""
+    before = set(bpy.data.objects)
+    bpy.ops.import_scene.gltf(filepath=os.path.join(DESK_DIR, name + ".glb"))
+    objs = [o for o in bpy.data.objects if o not in before]
+    for o in objs:
+        o.name = "caster_" + o.name
+    return objs
+
+
+def _bake_target(objs, img):
+    for m in {m for o in objs for m in o.data.materials}:
+        nt = m.node_tree
+        node = nt.nodes.get("bake_target")
+        if node is None:
             node = nt.nodes.new("ShaderNodeTexImage")
-            node.name = "ao_target"
-            node.image = img
+            node.name = "bake_target"
             uvn = nt.nodes.new("ShaderNodeUVMap")
             uvn.uv_map = "UV2"
             nt.links.new(uvn.outputs["UV"], node.inputs["Vector"])
-            node.select = True
-            nt.nodes.active = node
-        bpy.ops.object.select_all(action="DESELECT")
+        for n in nt.nodes:
+            n.select = False
+        node.image = img
+        node.select = True
+        nt.nodes.active = node
+
+
+def _bake(kind, objs, size, samples):
+    img = bpy.data.images.new("bake_tmp", size, size, alpha=False, is_data=True)
+    _bake_target(objs, img)
+    bpy.context.scene.cycles.samples = samples
+    bpy.ops.object.select_all(action="DESELECT")
+    for o in objs:
+        o.select_set(True)
+    bpy.context.view_layer.objects.active = objs[0]
+    bpy.ops.object.bake(type=kind, uv_layer="UV2")
+    px = np.array(img.pixels[:], dtype=np.float32).reshape(size, size, 4)[:, :, 0].copy()
+    bpy.data.images.remove(img)
+    return px
+
+
+def _bake_proxy(objs):
+    """Blender bakes selected objects one at a time, and each one costs a full pass over
+    the image, so ~80 loose prop parts took over half an hour. Bake one joined copy
+    instead (the originals are hidden meanwhile so they do not shadow it) and delete it
+    afterwards. Returns the objects to bake and a function that cleans up."""
+    if len(objs) == 1:
+        return objs, lambda: None
+    copies = []
+    for o in objs:
+        c = o.copy()
+        c.data = o.data.copy()
+        bpy.context.scene.collection.objects.link(c)
+        copies.append(c)
+        o.hide_render = True
+    bpy.ops.object.select_all(action="DESELECT")
+    for c in copies:
+        c.select_set(True)
+    bpy.context.view_layer.objects.active = copies[0]
+    bpy.ops.object.join()
+    proxy = copies[0]
+
+    def cleanup():
+        mesh = proxy.data
+        bpy.data.objects.remove(proxy)
+        bpy.data.meshes.remove(mesh)
         for o in objs:
-            o.select_set(True)
-        bpy.context.view_layer.objects.active = objs[0]
-        print("BAKE", gname, len(objs), "objects at", size)
-        bpy.ops.object.bake(type="AO", uv_layer="UV2")
-        # Soften the result a little toward white so the fill light is not too dark.
-        px = np.array(img.pixels[:]).reshape(-1, 4)
-        px[:, :3] = 0.25 + 0.75 * px[:, :3]
-        img.pixels.foreach_set(px.ravel().astype(np.float32))
-        img.filepath_raw = os.path.join(TEX_DIR, "ao_%s.png" % gname)
-        img.file_format = "PNG"
-        img.save()
-        for m in mats:
-            wire_occlusion(m, img)
-    return images
+            o.hide_render = False
+    return [proxy], cleanup
 
 
-def gltf_output_group():
-    name = "glTF Material Output"
-    if name in bpy.data.node_groups:
-        return bpy.data.node_groups[name]
-    g = bpy.data.node_groups.new(name, "ShaderNodeTree")
-    g.interface.new_socket("Occlusion", in_out="INPUT", socket_type="NodeSocketFloat")
-    return g
-
-
-def wire_occlusion(m, img):
-    """Tell the glTF exporter to write the AO image as the occlusion texture on UV2."""
-    nt = m.node_tree
-    node = nt.nodes["ao_target"]
-    sep = nt.nodes.new("ShaderNodeSeparateColor")
-    nt.links.new(node.outputs["Color"], sep.inputs["Color"])
-    grp = nt.nodes.new("ShaderNodeGroup")
-    grp.node_tree = gltf_output_group()
-    nt.links.new(sep.outputs["Red"], grp.inputs["Occlusion"])
+def bake_light(groups, desks):
+    """For each group, bake ambient occlusion and the sun's shadow into one lightmap:
+    red = occlusion (for the fill light), green = sun (1 lit, 0 in shadow).
+    Groups marked per_desk are baked once for each desk (the desk's shadow falls on them)."""
+    sc = bpy.context.scene
+    sc.render.engine = "CYCLES"
+    sc.cycles.device = "CPU"
+    sc.world = bpy.data.worlds.new("bake_world")
+    sc.world.light_settings.distance = 4.0      # occlusion reach: 40 cm
+    sc.render.bake.margin = 8
+    sc.render.bake.use_selected_to_active = False
+    sc.render.bake.target = "IMAGE_TEXTURES"
+    os.makedirs(LIGHT_DIR, exist_ok=True)
+    for gname, objs, size, per_desk in groups:
+        for dname in (desks if per_desk else ["standard"]):
+            for k, casters in desks.items():
+                for o in casters:
+                    o.hide_render = k != dname
+            print("BAKE", gname, dname, len(objs), "objects at", size, flush=True)
+            targets, cleanup = _bake_proxy(objs)
+            ao = _bake("AO", targets, size, 96)
+            shadow = _bake("SHADOW", targets, size, 48)
+            cleanup()
+            rgb = np.ones((size, size, 4), dtype=np.float32)
+            rgb[:, :, 0] = 0.25 + 0.75 * ao           # soften toward white
+            rgb[:, :, 1] = shadow
+            img = bpy.data.images.new("light_" + gname, size, size, alpha=False, is_data=True)
+            img.pixels.foreach_set(rgb.ravel())
+            suffix = "" if (not per_desk or dname == "standard") else "_" + dname
+            img.filepath_raw = os.path.join(LIGHT_DIR, "light_%s%s.png" % (gname, suffix))
+            img.file_format = "PNG"
+            img.save()
 
 
 # ------------------------------------------------------------------- export
@@ -508,7 +568,13 @@ def main():
     props = add_uv2(statics, floor, wall)
     tris = sum(sum(len(p.vertices) - 2 for p in o.data.polygons) for o in statics)
     print("TRIANGLES", tris)
-    bake_ao([("floor", [floor], AO_SIZE), ("wall", [wall], 1024), ("props", props, AO_SIZE)])
+    add_sun()
+    desks = {"standard": import_desk("desk"), "wide": import_desk("desk_wide")}
+    bake_light([("floor", [floor], AO_SIZE, True), ("wall", [wall], 1024, False),
+                ("props", props, AO_SIZE, False)], desks)
+    for casters in desks.values():
+        for o in casters:
+            bpy.data.objects.remove(o)
     join_items(statics)
     for img in bpy.data.images:
         if img.filepath_raw:

@@ -51,3 +51,18 @@ jolt_physics_3d/limits/max_angular_velocity=150.0
 
 renderer/rendering_method="mobile"
 textures/vram_compression/import_etc2_astc=true
+
+[shader_globals]
+
+room_sun_dir={
+"type": "vec3",
+"value": Vector3(-0.5286, 0.8174, 0.2289)
+}
+room_sun_color={
+"type": "vec3",
+"value": Vector3(1, 0.87, 0.69)
+}
+room_ambient={
+"type": "vec3",
+"value": Vector3(0.32, 0.3, 0.23)
+}

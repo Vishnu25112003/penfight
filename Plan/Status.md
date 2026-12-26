@@ -48,7 +48,7 @@ A complete 2 to 6 player game on one phone. This is the first release.
 | [[Result Screen]] | [[Match Moments]] | | not started |
 | [[Match Review]] | [[Result Screen]] | | not started |
 | [[Info Pages]] | [[Home Screen]] | | not started |
-| [[Camera]] | [[Classroom]], [[Desk]] | | not started |
+| [[Camera]] | [[Classroom]], [[Desk]] | Claude | in progress |
 | [[Save]] | [[Project Structure]] | | not started |
 | [[Sound]] | [[Project Structure]] | | not started |
 | [[Faces]] | [[Look and Feel]] | | not started |

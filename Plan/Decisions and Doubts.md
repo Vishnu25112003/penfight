@@ -15,6 +15,7 @@ Back to [[Start Here]]. When a question is answered, write the answer and date h
 | Do we run tournaments? | Decide after the first release | [[Tournaments]] |
 
 | When will the logo be ready? | Use plain text until then | [[Android Release]] |
+| What is the final package ID? Debug builds use `com.penfighters.dev` for now | Choose before the first release build | [[Android Release]] |
 | Are the seven pen names right? | Yes, after a name search | [[Pens]] |
 | Will a lawyer check the finished game? | Yes. A very close copy of the format can still be reported, even when every file is ours | [[Android Release]] |
 
@@ -22,7 +23,6 @@ Back to [[Start Here]]. When a question is answered, write the answer and date h
 
 | Question | Suggested answer | Needed before |
 |---|---|---|
-| Which Android phone is the test phone? | One mid-range phone that somebody on the team has | [[Phone Performance]] |
 | Which Android phones and versions can each person test on? | List them all | [[Test Plan]] |
 | What is the lowest Android version we support? | Decide from that list | [[Android Release]] |
 
@@ -63,8 +63,9 @@ Back to [[Start Here]]. When a question is answered, write the answer and date h
 | Text sizes went up a little (small 34, second-level 38, body 44 canvas pixels, from 28, 32 and 40). Patrick Hand is small for its size and 28 was about 10 dp on a phone | Keep; check on a real phone | [[Phone Performance]] |
 | Make `ui/theme.tres` the project-wide theme? Today each screen sets it on its root, so the physics lab keeps Godot's plain look | Set it on each screen root until the lab gets its own theme | [[Home Screen]] |
 | The classroom is built by a Blender script, not by hand, so anyone can rebuild it and every number is written down. Edit the script, not `classroom.blend` | Keep | [[Classroom]] |
-| Only ambient occlusion is baked; the sun stays a live light, so pens and hands get real shadows. Godot cannot bake lightmaps on this machine (no Vulkan) | Keep. Look again on the lead machine | [[Phone Performance]] |
-| Light levels were tuned on this machine's OpenGL fallback. The phone uses the Mobile renderer, which lights differently | Check the room on the lead machine or a phone and retune `room/classroom.tscn` | [[Phone Performance]] |
+| The room's sun shadows and occlusion are baked in Blender, and live shadows are off. On the test phone live shadows halved the frame rate (45 fps, 90 without), even with nothing casting | Keep. Pens get a cheap flat shadow drawn on the desk along the sun's direction (exact on a flat desk) | [[Pens]] |
+| The room uses our own unshaded shader instead of Godot's lighting, about 1 ms a frame cheaper on the phone. The Sun and Environment nodes still set its light, through `classroom.gd` | Keep | [[Classroom]] |
+| Light levels were retuned on the phone (sun 1.0, ambient 0.45, exposure 0.9). This machine's OpenGL fallback shows the room harsher and the shadows darker than the phone does | Judge the look on the phone, not on this machine | [[Phone Performance]] |
 | The reference camera has a 60° tall field of view, not the 40° the Camera page started with. We keep the width fixed (66.86° wide) so portrait phones show the whole desk at about 48% of the width | Camera page sets the final framing | [[Camera]] |
 | The room's sizes come from the reference picture: desk top 75 cm above the floor, back wall 1.2 m behind the desk, board low on the wall (its tray is about 20 cm above the floor). It looks right from our camera | Keep | [[Classroom]] |
 | The wide desk for 4 to 6 players is 8.5 x 8 (85 x 80 cm), as `PenPhysics.DESK_SIZE_WIDE`. A first guess | Try it when [[Match Desk]] adds 3 to 6 players | [[Match Desk]] |
@@ -77,3 +78,5 @@ Back to [[Start Here]]. When a question is answered, write the answer and date h
 |---|---|---|
 | Install Blender 5.3 on the second machine? | Yes. Installed 5.3.1 in `~/.local/opt` | 25 Dec 2026 |
 | Android SDK and export templates on the second machine? | No. Android builds and phone tests happen on the lead machine | 25 Dec 2026 |
+| Android SDK and export templates on the second machine? (asked again) | Yes, for debug builds and phone tests ("install here"). Release builds, the release key and store upload still need the lead | 26 Dec 2026 |
+| Which Android phone is the test phone? | Samsung Galaxy F17 5G: Exynos 1330, Mali-G68, Android 16, 1080 x 2340, 90 Hz. Connected by wireless debugging | 26 Dec 2026 |

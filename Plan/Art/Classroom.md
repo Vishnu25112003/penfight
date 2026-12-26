@@ -31,18 +31,18 @@ The 3D room behind every screen. Made in Blender.
 - [x] Model desks, legs, bags, board, tray, chalk and duster
 - [x] Textures for wall, tile and wood, made by us or under a free licence
 - [x] One sunlight with long shadows, plus soft fill light
-- [x] Bake lighting for parts that never move (ambient occlusion only; the sun stays live)
+- [x] Bake lighting for parts that never move (sun shadows and ambient occlusion, in Blender; live shadows are off, see [[Decisions and Doubts]])
 - [x] Export GLB and check in Godot
 
 ## Done when
 
 - [ ] Side by side with the reference, shapes, colours and shadows feel the same
-- [ ] The whole room is under 60,000 triangles (yes, about 4,500) and holds 60 fps on the test phone (not tested yet)
+- [x] The whole room is under 60,000 triangles (yes, about 4,500) and holds 60 fps on the test phone (yes: 90 fps, the phone's full refresh rate, 26 Dec 2026)
 
 ## Close this page
 
 - [x] Checked against the reference image or the live site
-- [ ] Works on a real phone
+- [x] Works on a real phone
 - [x] New files added to [[File Register]]
 - [x] Doubts and answers added to [[Decisions and Doubts]]
 - [x] Entry written in [[Record]]

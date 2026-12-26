@@ -43,6 +43,7 @@ These names are suggestions. The lead can change them.
 - [ ] Set the balance point for each design
 - [ ] Picture of each pen for menus, rendered from the model
 - [ ] Simple collision shape for each
+- [ ] A shadow on the desk for each pen: the pen drawn flat on the desk along the sun's direction, darkened and cut to the desk's edges. Live shadows are off because they halve the frame rate on the test phone (see [[Decisions and Doubts]])
 
 ## Done when
 

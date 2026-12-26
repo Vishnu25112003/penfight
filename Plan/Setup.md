@@ -7,7 +7,7 @@ Do this page first, on every machine that will build the game. Back to [[Start H
 
 ## Engine and tools
 
-**Second machine (25 December 2026):** Godot 4.8 (checksum checked), Git LFS 3.8.1 and uv 0.14 were installed into `~/.local/bin` without sudo. OpenJDK 17, Node and ffmpeg were already there. Blender 5.3.1 was installed into `~/.local/opt` (checksum checked), with the MCP for Blender addon enabled. Android builds are done only on the lead machine (lead's decision). There is no Vulkan driver, so Godot falls back to OpenGL here. See [[Decisions and Doubts]].
+**Second machine (25 December 2026):** Godot 4.8 (checksum checked), Git LFS 3.8.1 and uv 0.14 were installed into `~/.local/bin` without sudo. OpenJDK 17, Node and ffmpeg were already there. Blender 5.3.1 was installed into `~/.local/opt` (checksum checked), with the MCP for Blender addon enabled. Android builds were first planned for the lead machine only; on 26 December 2026 debug builds were set up here too: export templates in `~/.local/share/godot/export_templates/4.8.stable/` (checksum checked), the Android SDK in `~/.local/share/godot/android-sdk` (command-line tools, platform-tools, build-tools 36.1.0, platform 36), OpenJDK 17 and a debug key in `~/.local/share/godot/keystores/`. The test phone connects by wireless debugging; use the SDK's `adb`, not `/usr/bin/adb`. There is no Vulkan driver, so Godot falls back to OpenGL here. See [[Decisions and Doubts]].
 
 "Lead machine" is what was found on the lead's computer on 25 December 2026.
 
@@ -29,11 +29,11 @@ Do this page first, on every machine that will build the game. Back to [[Start H
 The lead machine has Intel UHD 730 graphics and 15 GB of memory. It is fine for this game, but close Blender while profiling Godot.
 
 - [x] Install Godot 4.8 and run `godot --version`
-- [ ] Install the matching export templates (Editor > Manage Export Templates). **Lead machine only**
+- [x] Install the matching export templates (Editor > Manage Export Templates). Done on the second machine, 26 Dec 2026
 - [x] Install Blender 5.3
 - [x] Install Git LFS and run `git lfs install`
-- [ ] **Lead machine only:** Install OpenJDK 17 and set its path in Godot's Editor Settings > Export > Android
-- [ ] **Lead machine only:** Set the Android SDK path in the same place
+- [x] Install OpenJDK 17 and set its path in Godot's Editor Settings > Export > Android. Done on the second machine, 26 Dec 2026
+- [x] Set the Android SDK path in the same place. Done on the second machine, 26 Dec 2026
 
 ## MCP servers
 
@@ -91,5 +91,5 @@ Do not load the Unity, Unreal, Roblox, Phaser or other engine skills.
 - [x] Create the Godot project in `game/`, following [[Project Structure]]
 - [x] Add LFS tracking for `*.blend *.glb *.png *.jpg *.wav *.ogg *.ttf`
 - [x] Confirm that an empty scene runs from the editor
-- [ ] **Lead machine only:** Confirm that an empty scene runs on a real Android phone
+- [x] Confirm that an empty scene runs on a real Android phone. The classroom runs at 90 fps on the Galaxy F17 5G, 26 Dec 2026
 - [ ] Update [[Status]], [[Record]] and [[File Register]]
