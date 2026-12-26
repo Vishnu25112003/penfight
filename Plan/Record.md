@@ -19,6 +19,14 @@ What was done, newest first. Back to [[Start Here]]. Add one entry each time a p
 
 ## Entries
 
+### Test Plan (review), 26 December 2026
+- By: Claude
+- Finished: `game/tests/run_tests.sh` runs every automatic test from one command: it imports, runs all suites, and fails on a failed check, a missing results line or any unexpected script error in the log (Godot can print one and still exit 0). `--stress` adds the 1,000-shot test. The page now says how to add a suite, which log lines are fine, and when the by-hand phone checks happen
+- Files added or changed: `game/tests/run_tests.sh`, Test Plan, Status, File Register, Decisions and Doubts
+- Tested on: this Linux machine. 535 checks and 1,000 shots pass (0 pens through pens or the desk, longest rest 4.09 s). The script was checked by breaking one check on purpose (exit 1) and by adding a test with a script error (caught and reported), then both were put back
+- Compared with reference: not needed (our own checks)
+- Left to do or known problems: the by-hand checks (full matches with 2, 3 and 6 players, phone call and screen lock during a shot, screen sizes, reduce motion and sound off, five new players) wait for [[Match Desk]] and the menus. Saving and table tests come with [[Save]] and [[Result Screen]]
+
 ### Pens (review), 26 December 2026
 - By: Claude
 - Finished: all seven pens modelled by `blender/build_pens.py`, our own designs with our own printed patterns (rings, dashes, zigzag, dots, lines, crown), 260 to 1,406 triangles, 1.5 units long and sitting exactly on their collision. Clear barrels show the refill. Each pen has a band that takes the player's colour, and a menu picture rendered from the model. Each pen gets a flat shadow on the desk along the sun's direction (one draw per pen, mesh shared per kind, cut at the desk's edges). "Rubber Raja" was renamed "Rubber Dada" after the name search. Phones are now capped at 60 fps, the plan's target

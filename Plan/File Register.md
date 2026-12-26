@@ -158,6 +158,7 @@ For looking at only. Never copy these into the game.
 | `game/art/pens/<id>.glb`, `<id>_print.png`, `<id>_icon.png` | each pen's model, printed pattern and menu picture (made by `build_pens.py`); `<id>_<id>_print.png` are copies Godot extracts from the models on import | [[Pens]] | Claude | 26 Dec 2026 |
 | `game/match/pen_shadow.gdshader` | a pen's flat shadow: the pen flattened on the desk along the sun, cut at the desk's edges | [[Pens]] | Claude | 26 Dec 2026 |
 | `game/tests/suites/test_pens.gd` | Pens tests (68 checks): names, models fit the physics, band, shadow, phone frame rate | [[Pens]] | Claude | 26 Dec 2026 |
+| `game/tests/run_tests.sh` | one command for all automatic tests: import, every suite, a scan of the log for script errors, and `--stress` for the 1,000-shot test | [[Test Plan]] | Claude | 26 Dec 2026 |
 | `.gitignore` | ignores Blender backup files (`*.blend1`) | [[Classroom]] | Claude | 26 Dec 2026 |
 | `game/.gitignore` | ignores `.godot/` and builds | [[Setup]] | Claude | 25 Dec 2026 |
 | `game/CREDITS.md` | source and licence of outside files | [[Setup]] | Claude | 25 Dec 2026 |

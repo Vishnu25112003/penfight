@@ -8,7 +8,7 @@ The one place that shows where the project stands. Back to [[Start Here]].
 Use only these words: **not started**, **in progress**, **blocked**, **review**, **done**.
 
 **Current stage:** Foundation
-**Last updated:** 26 December 2026, Pens is in review (the lead can still change the designs and names); phones now run at 60 fps. Earlier, 25 December 2026: Flick and Aim is in review (first-time players, phone, camera framing). Turn and Round Flow is in review (phone check only). Game Rules is in review: the lead needs to confirm the choices. Pen Physics is in review: it needs the lead's feel test and a phone. Setup is waiting only on the Android checks on the lead machine
+**Last updated:** 26 December 2026, Test Plan is in review (automatic tests done; the by-hand phone checks run before each release). Pens is in review (the lead can still change the designs and names); phones now run at 60 fps. Earlier, 25 December 2026: Flick and Aim is in review (first-time players, phone, camera framing). Turn and Round Flow is in review (phone check only). Game Rules is in review: the lead needs to confirm the choices. Pen Physics is in review: it needs the lead's feel test and a phone. Setup is waiting only on the Android checks on the lead machine
 
 ## Foundation
 
@@ -26,7 +26,7 @@ One desk, two pens, and a flick that feels good. **Do not continue until the lea
 | [[Classroom]] | [[Project Structure]], [[Look and Feel]] | Claude | review |
 | [[Desk]] | [[Classroom]] | Claude | review |
 | [[Pens]] | [[Project Structure]] | Claude | review |
-| [[Test Plan]] | [[Project Structure]] | | not started |
+| [[Test Plan]] | [[Project Structure]] | Claude | review |
 
 - [ ] Foundation stage approved by the lead
 
