@@ -19,6 +19,14 @@ What was done, newest first. Back to [[Start Here]]. Add one entry each time a p
 
 ## Entries
 
+### Match Moments (done), 26 December 2026
+- By: Claude, with the lead
+- Finished: the lead played a full match on the phone; it ended 3 - 2 with the board circling the winner and the win card
+- Files added or changed: Match Moments, Status, Record
+- Tested on: the test phone, by the lead
+- Compared with reference: see the entry below
+- Left to do or known problems: none
+
 ### Match Moments (in review), 26 December 2026
 - By: Claude
 - Finished: watched a knockout and a match win on the live site (a local match only) and wrote down what happens. Built: knockout slow motion and an OUT stamp on the fallen player's portrait; the round's score in the players' colours landing on the desk with "PLAYER 1 TAKES IT"; the loser struck through on the board; MATCH POINT with the name when a round starts; on a won match the desk clears, the winner's pen floats up big, paper planes fly, the board circles the winner's score, "PLAYER 1 / WON 3-0", then the card. A tap skips any moment; nothing holds up play for more than 2 seconds; reduce motion takes out the slow motion, tilt, slam and paper planes

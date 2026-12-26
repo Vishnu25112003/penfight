@@ -46,8 +46,8 @@ Big moments during a match.
 ## Close this page
 
 - [x] Checked against the reference image or the live site
-- [ ] Works on a real phone (a knockout and the round score shown on the phone at 60 fps; the lead to play a full match)
+- [x] Works on a real phone (the lead played a full match to 3 - 2 on the phone, 26 Dec 2026)
 - [x] New files added to [[File Register]]
 - [x] Doubts and answers added to [[Decisions and Doubts]]
 - [x] Entry written in [[Record]]
-- [ ] [[Status]] changed to **done**
+- [x] [[Status]] changed to **done**
