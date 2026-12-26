@@ -18,7 +18,7 @@ signal aim_allowed_changed(allowed: bool)
 const PEN_SCENE := preload("res://match/pen.tscn")
 const SAVE_VERSION := 1
 ## The wait after a round before the pens are set out again (a tap skips it).
-const NEXT_ROUND_DELAY := 2.5
+const NEXT_ROUND_DELAY := 2.0
 ## A shot that somehow never settles is ended after this long.
 const MAX_SHOT_TIME := 15.0
 ## Players from this many up play on the wide desk.
@@ -170,21 +170,32 @@ func skip_wait() -> void:
 		_wait = 0.0
 
 
-## The chalkboard's one line: "first to 3", "player 1 needs one more", "player 1 wins".
+## The chalkboard's one line: "first to 3", "player 1 needs one more", "player 1 takes the match".
 func score_line() -> String:
 	var needed := GameRules.rounds_to_win(setup.player_count())
 	var winner := rules.match_winner()
 	if winner >= 0:
-		return "%s wins" % setup.names[winner]
+		return "%s takes the match" % setup.names[winner]
 	var close: Array[String] = []
-	for p in setup.player_count():
-		if rules.round_wins[p] == needed - 1:
-			close.append(setup.names[p])
+	for p in match_point_players():
+		close.append(setup.names[p])
 	if close.size() == 1:
 		return "%s needs one more" % close[0]
 	if close.size() > 1:
 		return "%s need one more" % " and ".join(close)
 	return "first to %d" % needed
+
+
+## Players one round away from winning the match (none once it is won).
+func match_point_players() -> Array[int]:
+	var a: Array[int] = []
+	if rules == null or rules.match_winner() >= 0:
+		return a
+	var needed := GameRules.rounds_to_win(setup.player_count())
+	for p in setup.player_count():
+		if rules.round_wins[p] == needed - 1:
+			a.append(p)
+	return a
 
 
 ## True during a round (aiming or pens moving), when "play this round again" makes sense.

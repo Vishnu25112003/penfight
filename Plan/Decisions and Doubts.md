@@ -22,6 +22,10 @@ Back to [[Start Here]]. When a question is answered, write the answer and date h
 
 | Decision | Date |
 |---|---|
+| Knockouts slow time to 0.3 for under half a second, as the plan says, though the site does not seem to; the OUT stamp, round score and struck-through board follow the site | 26 December 2026 |
+| Match point does not stop aiming; it is on screen for 1.4 s while the opener can already pull | 26 December 2026 |
+| The wait between rounds is 2.0 s (was 2.5) so no moment holds up play for more than 2 seconds | 26 December 2026 |
+| The board line for a won match is "player 1 takes the match", as on the site | 26 December 2026 |
 | Sounds are made by our own script (`sound_src/make_sounds.py`) for now; real recordings replace them when somebody records pens on a desk | 26 December 2026 |
 | Sounds are not placed left and right in 3D: a phone speaker is nearly mono, and plain sounds are cheaper. Can change later | 26 December 2026 |
 | The pause menu's "sound off" mutes everything; the three bus switches go in Home Menu | 26 December 2026 |

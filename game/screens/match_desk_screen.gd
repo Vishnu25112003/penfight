@@ -37,9 +37,12 @@ var flick_label: Label
 var card: Control
 ## The take-it-back tip, or null.
 var tip: Control
+## The big moments over the desk (knockout, round won, match point, match won).
+var moments: MatchMoments
 
 var _opens := false
 var _status := ""                  # chit text after a round, instead of the turn
+var _crossed: Array[int] = []      # players struck through on the board after a round
 
 
 func _ready() -> void:
@@ -62,6 +65,11 @@ func _ready() -> void:
 	aim.process_mode = Node.PROCESS_MODE_PAUSABLE
 	add_child(aim)
 	_build_hud()
+	moments = MatchMoments.new()
+	moments.name = "MatchMoments"
+	moments.process_mode = Node.PROCESS_MODE_PAUSABLE
+	add_child(moments)
+	moments.match_won_finished.connect(_show_win_card)
 	desk = MatchDesk.new()
 	desk.name = "MatchDesk"
 	desk.process_mode = Node.PROCESS_MODE_PAUSABLE
@@ -70,6 +78,7 @@ func _ready() -> void:
 	desk.shot_started.connect(func(_p: int) -> void: _refresh())
 	desk.round_over.connect(_on_round_over)
 	desk.match_over.connect(_on_match_over)
+	desk.pen_knocked.connect(_on_pen_knocked)
 	desk.aim_allowed_changed.connect(func(_a: bool) -> void: _refresh())
 	aim.aim_started.connect(_on_aim_started)
 	aim.aim_cancelled.connect(_on_aim_cancelled)
@@ -191,6 +200,8 @@ func _on_turn_started(player: int, opens: bool) -> void:
 	_status = ""
 	for p in portraits.size():
 		portraits[p].active = p == player
+	if opens:
+		_new_round_marks()
 	_update_board()
 	_refresh()
 	_keep()
@@ -208,8 +219,45 @@ func _refresh() -> void:
 		chit.text = line + (" · they open" if _opens else "")
 
 
+## A new round: the OUT stamps and the crossed scores go; MATCH POINT if someone is one away.
+func _new_round_marks() -> void:
+	_crossed.clear()
+	for pt in portraits:
+		pt.out = false
+	var close := desk.match_point_players()
+	if not close.is_empty():
+		var names: Array[String] = []
+		for p in close:
+			names.append(setup.names[p])
+		moments.match_point(names)
+
+
+func _on_pen_knocked(player: int) -> void:
+	portraits[player].out = true
+	moments.knockout()
+
+
+## Where the middle of the desk is on screen, for the moments.
+func _desk_point() -> Vector2:
+	if desk.camera == null:
+		return size * 0.5
+	return desk.camera.unproject_position(Vector3(0, 0, -0.6))
+
+
 func _on_round_over(entry: Dictionary) -> void:
 	_status = MatchRules.describe(entry, Array(setup.names))
+	if not entry.replay:
+		var winner: int = entry.winner
+		_crossed.clear()
+		for p in setup.player_count():
+			if p != winner:
+				_crossed.append(p)
+				portraits[p].out = true
+		if desk.rules.match_winner() < 0:
+			var now: Array[int] = desk.rules.round_wins.duplicate()
+			var before: Array[int] = now.duplicate()
+			before[winner] -= 1
+			moments.round_won(before, now, winner, setup.names, setup.colors, _desk_point())
 	if tip:
 		# A whole round with the tip on screen is enough.
 		mark_seen(CANCEL_TIP)
@@ -225,27 +273,52 @@ func _on_match_over(winner: int) -> void:
 	MatchSave.clear()
 	_update_board()
 	Sound.play(&"stamp")
+	# The desk clears for the winner: no portraits, buttons or chit.
+	for c in [left_column, right_column, chit]:
+		c.visible = false
+	var far := desk.camera.unproject_position(Vector3(0, 0, -desk.desk.size.y * 0.5)) if desk.camera else size * 0.3
+	moments.match_won(setup.names[winner], "-".join(_score_parts(winner)), desk.pens[winner], desk.camera,
+		_desk_point() + Vector2(0, size.y * 0.04), far + Vector2(0, size.y * 0.01))
+
+
+## The winner's score first, then the others: ["3", "0"].
+func _score_parts(winner: int) -> Array[String]:
 	var wins := desk.rules.round_wins
-	var others: Array[String] = []
+	var parts: Array[String] = [str(wins[winner])]
 	for p in wins.size():
 		if p != winner:
-			others.append(str(wins[p]))
-	var score := "%d - %s" % [wins[winner], " - ".join(others)]
-	_show_card("%s wins" % setup.names[winner], score, "new match", _new_match, "", Callable())
+			parts.append(str(wins[p]))
+	return parts
+
+
+## After the match-won moment: the card with the winner (until the Result Screen page).
+func _show_win_card() -> void:
+	var winner := desk.rules.match_winner()
+	if winner < 0 or card != null:
+		return
+	_show_card("%s wins" % setup.names[winner], " - ".join(_score_parts(winner)), "new match", _new_match, "", Callable())
 
 
 func _update_board() -> void:
 	var board := desk.room.get_node_or_null("Chalkboard") as Chalkboard
 	if board:
-		board.show_match(setup.names, desk.rules.round_wins, desk.score_line())
+		board.show_match(setup.names, desk.rules.round_wins, desk.score_line(), _crossed, desk.rules.match_winner())
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	# A tap while waiting between rounds sets out the next round at once.
 	var tap: bool = (event is InputEventScreenTouch and event.pressed) or \
 		(event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT)
-	if tap and desk.is_waiting() and card == null:
+	if not tap or card != null:
+		return
+	# A tap skips the moment on screen (match point does not stop the tap reaching the pen).
+	var was := moments.playing
+	if was != &"":
+		moments.skip()
+	if desk.is_waiting():
 		desk.skip_wait()
+		get_viewport().set_input_as_handled()
+	elif was == &"match_won":
 		get_viewport().set_input_as_handled()
 
 

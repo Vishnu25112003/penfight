@@ -27,6 +27,8 @@ var _parent: Node3D              # where _text and _line add their nodes
 var match_names: PackedStringArray = []
 var match_scores: Array[int] = []
 var match_line := ""
+var match_crossed: Array[int] = []
+var match_circled := -1
 
 
 func _ready() -> void:
@@ -45,13 +47,18 @@ func _ready() -> void:
 
 ## The board during a match: each player's name over a big chalk score, and one line
 ## under them ("first to 3", "player 1 needs one more"). Names and scores sit in columns.
-func show_match(names: PackedStringArray, scores: Array[int], line: String) -> void:
+## crossed: players whose score is struck through and dimmed (they lost the round);
+## circled: the match winner, whose score gets a chalk ring.
+func show_match(names: PackedStringArray, scores: Array[int], line: String,
+		crossed: Array[int] = [], circled := -1) -> void:
 	# A new mark in chalk when a score goes up on the same match.
 	if _match.visible and names == match_names and scores != match_scores:
 		Sound.play(&"chalk")
 	match_names = names.duplicate()
 	match_scores = scores.duplicate()
 	match_line = line
+	match_crossed = crossed.duplicate()
+	match_circled = circled
 	for c in _match.get_children():
 		c.queue_free()
 	_parent = _match
@@ -65,6 +72,14 @@ func show_match(names: PackedStringArray, scores: Array[int], line: String) -> v
 		nl.pixel_size = 0.0105 * k
 		var sl := _text(str(scores[i]), Vector2(x, -1.35), 200, HORIZONTAL_ALIGNMENT_CENTER)
 		sl.pixel_size = 0.0125 * k
+		var mid := Vector2(x, -1.35 - 1.3 * k)       # middle of the score's digits
+		if i in crossed:
+			var dim := Color(CHALK, CHALK.a * 0.45)
+			nl.modulate = dim
+			sl.modulate = dim
+			_line(mid + Vector2(-0.75, -0.45) * k, mid + Vector2(0.75, 0.45) * k, 0.05 * k)
+		if i == circled:
+			_ring(mid, Vector2(0.95, 1.05) * k, 0.045 * k)
 	var ll := _text(line, Vector2(0, -4.2), 56, HORIZONTAL_ALIGNMENT_CENTER)
 	ll.pixel_size = 0.011
 	_parent = _idle
@@ -151,6 +166,19 @@ func _line(a: Vector2, b: Vector2, width: float) -> MeshInstance3D:
 	m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_parent.add_child(m)
 	return m
+
+
+## A hand-drawn chalk ring: an oval that overlaps itself a little where it closes.
+func _ring(center: Vector2, radius: Vector2, width: float) -> void:
+	var steps := 28
+	var prev := Vector2.ZERO
+	for i in steps + 3:
+		var a := -PI * 0.6 + TAU * i / steps
+		var wobble := 1.0 + 0.04 * sin(a * 3.0) + 0.02 * i / steps
+		var p := center + Vector2(cos(a) * radius.x, sin(a) * radius.y) * wobble
+		if i > 0:
+			_line(prev, p, width)
+		prev = p
 
 
 func _box(r: Rect2) -> void:

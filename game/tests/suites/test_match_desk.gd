@@ -186,11 +186,16 @@ func test_full_match_ends_with_card() -> bool:
 	t.check_eq(desk.rules.state, MatchRules.State.MATCH_WON, "first to 3 wins the match")
 	t.check(not MatchSave.exists(), "a finished match is not kept")
 	t.check(winners == [0], "match_over names player 1")
+	t.check(screen.card == null and screen.moments.playing == &"match_won", "the match-won moment plays first")
+	for i in 240 * 3:
+		if screen.card != null:
+			break
+		await t.process_frame
 	t.check(screen.card != null and screen.card.find_child("MainButton", true, false) != null, "a card shows the winner")
 	var heading := screen.card.find_children("*", "Label", true, false)[0] as Label
 	t.check_eq(heading.text, "player 1 wins", "card heading")
 	var board := desk.room.get_node("Chalkboard") as Chalkboard
-	t.check(board.match_scores == [3, 0] and board.match_line == "player 1 wins", "board shows 3 - 0 and the winner")
+	t.check(board.match_scores == [3, 0] and board.match_line == "player 1 takes the match", "board shows 3 - 0 and the winner")
 	m.vp.free()
 	return true
 

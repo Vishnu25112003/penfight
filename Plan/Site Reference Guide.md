@@ -60,4 +60,4 @@ Pages mark these as **not seen**. Check them live before building:
 - [ ] A match with three to six players
 - [ ] Corridor rooms and labs
 - [ ] Sign-in sheet and feedback form
-- [ ] A close look at the knockout moment
+- [x] A close look at the knockout moment (26 Dec 2026, written on [[Match Moments]])

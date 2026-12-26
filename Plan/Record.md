@@ -19,6 +19,14 @@ What was done, newest first. Back to [[Start Here]]. Add one entry each time a p
 
 ## Entries
 
+### Match Moments (in review), 26 December 2026
+- By: Claude
+- Finished: watched a knockout and a match win on the live site (a local match only) and wrote down what happens. Built: knockout slow motion and an OUT stamp on the fallen player's portrait; the round's score in the players' colours landing on the desk with "PLAYER 1 TAKES IT"; the loser struck through on the board; MATCH POINT with the name when a round starts; on a won match the desk clears, the winner's pen floats up big, paper planes fly, the board circles the winner's score, "PLAYER 1 / WON 3-0", then the card. A tap skips any moment; nothing holds up play for more than 2 seconds; reduce motion takes out the slow motion, tilt, slam and paper planes
+- Files added or changed: `game/screens/match_moments.gd`, `game/screens/match_desk_screen.gd`, `game/ui/portrait.gd` (OUT stamp), `game/room/chalkboard.gd` (strike through, circle), `game/match/match_desk.gd` (`match_point_players`, 2 s wait, "takes the match"), `game/tests/suites/test_match_moments.gd`, `test_match_desk.gd`, Match Moments, Site Reference Guide, Status, File Register, Decisions and Doubts
+- Tested on: this Linux machine (802 checks pass, 38 new: timings, slow motion and back, OUT, round score and colours, board marks cleared next round, tap to skip, match point does not stop aiming, match won with pen lift, planes, circle and card, reduce motion) and the phone (a knockout: OUT, "0-1 / PLAYER 2 TAKES IT", struck-through score, 60 fps)
+- Compared with reference: yes, the live site and `match point.jpg`. Ours adds the slow motion and camera push the plan asked for; the site's planes and stamps are drawn our own way
+- Left to do or known problems: the lead to play a full match on the phone to see match point and match won there. One phone frame-time sample during a shot showed 7.9 ms of physics (the others 0.3 to 0.5); watch it on [[Phone Performance]]
+
 ### Sound (done), 26 December 2026
 - By: Claude, with the lead
 - Finished: the lead heard the sounds on the phone ("sound is audible, I hear the sound now")

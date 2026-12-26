@@ -28,6 +28,12 @@ const CORNER := 18.0
 		modulate = Color(1, 1, 1, 1) if v else Color(DIM + 0.2, DIM + 0.2, DIM + 0.2, 0.9)
 		queue_redraw()
 
+## Knocked off this round: a red "OUT" stamp across the card.
+@export var out := false:
+	set(v):
+		out = v
+		queue_redraw()
+
 var _font: Font
 
 
@@ -69,8 +75,32 @@ func _draw() -> void:
 	shoulders.append(Vector2(cx - sw, bottom))
 	draw_colored_polygon(shoulders, tint)
 	draw_circle(head, head_r, tint)
-	if not show_name:
+	if show_name:
+		_draw_name_strip(strip)
+	if out:
+		_draw_out()
+
+
+func _draw_out() -> void:
+	if _font == null:
 		return
+	var fs := int(size.x * 0.3)
+	var text := "OUT"
+	var w := _font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs)
+	var box := Rect2(-w * 0.5 - Vector2(14, 4), w + Vector2(28, 8))
+	draw_set_transform(Vector2(size.x * 0.5, size.y * 0.36), deg_to_rad(-12.0))
+	var stamp := StyleBoxFlat.new()
+	stamp.bg_color = Color(1, 1, 1, 0.85)
+	stamp.border_color = Palette.RED
+	stamp.set_border_width_all(5)
+	stamp.set_corner_radius_all(6)
+	draw_style_box(stamp, box)
+	draw_string(_font, Vector2(-w.x * 0.5, _font.get_ascent(fs) * 0.5 - _font.get_descent(fs) * 0.5), text,
+		HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Palette.RED)
+	draw_set_transform(Vector2.ZERO)
+
+
+func _draw_name_strip(strip: float) -> void:
 	# Name strip.
 	var sr := Rect2(Vector2(5, size.y - strip), Vector2(size.x - 10, strip - 5))
 	var strip_box := StyleBoxFlat.new()
