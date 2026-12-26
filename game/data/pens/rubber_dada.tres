@@ -1,11 +1,13 @@
 [gd_resource type="Resource" script_class="PenData" format=3]
 
 [ext_resource type="Script" path="res://match/pen_data.gd" id="1_pd"]
+[ext_resource type="PackedScene" path="res://art/pens/rubber_dada.glb" id="2_model"]
+[ext_resource type="Texture2D" path="res://art/pens/rubber_dada_icon.png" id="3_icon"]
 
 [resource]
 script = ExtResource("1_pd")
-id = &"rubber_raja"
-display_name = "Rubber Raja"
+id = &"rubber_dada"
+display_name = "Rubber Dada"
 kind = "Rubber grip"
 shape = 0
 radius = 0.055
@@ -16,5 +18,7 @@ balance = -0.05
 linear_damp = 1.5
 angular_damp = 1.0
 roll_damp = 40.0
+model = ExtResource("2_model")
+icon = ExtResource("3_icon")
 body_color = Color(0.85, 0.92, 0.95, 1)
 cap_color = Color(0.15, 0.15, 0.18, 1)

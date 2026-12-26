@@ -33,6 +33,10 @@ enum Shape { CAPSULE, TRIANGLE, BIG_CAP }
 @export_range(0.0, 60.0, 0.1) var roll_damp: float = 20.0
 
 @export_group("Look")
-## Placeholder colour until the Blender models from the Pens page arrive.
+## The pen's model from blender/build_pens.py (res://art/pens/<id>.glb). Without one,
+## the pen is drawn with plain placeholder shapes in body_color and cap_color.
+@export var model: PackedScene
+## Picture for menus (res://art/pens/<id>_icon.png).
+@export var icon: Texture2D
 @export var body_color: Color = Color.WHITE
 @export var cap_color: Color = Color(0.15, 0.3, 0.8)

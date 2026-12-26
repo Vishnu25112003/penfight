@@ -22,6 +22,8 @@ const PHYS := preload("res://match/pen_physics.gd")
 		marks = v
 		_apply_marks()
 
+## The rectangle last sent to the pens' shadow shader: centre x, z and half size x, z.
+var shadow_rect := Vector4.ZERO
 var _top: MeshInstance3D
 var _top_surface := 0
 static var _wood: StandardMaterial3D
@@ -63,11 +65,19 @@ func _rebuild() -> void:
 	body.add_child(shape)
 	add_child(body)
 
+	_publish_rect()
 	var model: Node3D = load(MODELS[wide]).instantiate()
 	model.name = "Model"
 	add_child(model)
 	_style(model)
 	_apply_marks()
+
+
+## Tells the pens' shadow shader where the desk top is, so shadows stop at its edges.
+func _publish_rect() -> void:
+	var c := global_position
+	shadow_rect = Vector4(c.x, c.z, size.x / 2.0, size.y / 2.0)
+	RenderingServer.global_shader_parameter_set(&"desk_rect", shadow_rect)
 
 
 func _style(model: Node) -> void:

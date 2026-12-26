@@ -97,21 +97,21 @@ For looking at only. Never copy these into the game.
 | File | What it does | Page | Added by | Date |
 |---|---|---|---|---|
 | `.gitattributes` | Git LFS tracking for art, sound and fonts (not the Plan images) | [[Setup]] | Claude | 25 Dec 2026 |
-| `game/project.godot` | project settings: name, Mobile renderer, Jolt (contact cache off), 240 Hz, gravity 98, layers, stretch, room shader globals |
-| `game/export_presets.cfg` | Android debug export (arm64, temporary package ID `com.penfighters.dev`, leaves out `tests/`); builds go to `game/builds/` (not in Git) | [[Setup]] | Claude | 26 Dec 2026 | [[Project Structure]] | Claude | 25 Dec 2026 |
+| `game/project.godot` | project settings: name, Mobile renderer, Jolt (contact cache off), 240 Hz, gravity 98, layers, stretch, room shader globals (sun, ambient, desk edges for pen shadows); phones capped at 60 fps with frame pacing mode 0 | [[Project Structure]] | Claude | 25 Dec 2026 |
+| `game/export_presets.cfg` | Android debug export (arm64, temporary package ID `com.penfighters.dev`, leaves out `tests/`); builds go to `game/builds/` (not in Git) | [[Setup]] | Claude | 26 Dec 2026 |
 | `game/main.tscn` | start scene: the classroom, the placeholder desk, and the first screen | [[Project Structure]] | Claude | 25 Dec 2026 |
 | `game/main.gd` | opens the first screen; in phone debug builds logs fps and frame times every 5 s (`PERF` lines in logcat) | [[Project Structure]] | Claude | 25 Dec 2026 |
 | `game/autoload/app.gd` | App autoload: screen switcher on a layer above the classroom; applies ScreenFit on resize | [[Project Structure]] | Claude | 25 Dec 2026 |
 | `game/screens/empty_screen.tscn` | placeholder first screen | [[Project Structure]] | Claude | 25 Dec 2026 |
 | `game/tests/test_runner.gd` | headless test runner; also runs every `test_*` in `tests/suites/` (349 checks in all); exits 1 when any test fails or a suite does not load | [[Project Structure]] | Claude | 25 Dec 2026 |
 | `game/*/.gitkeep`, `blender/.gitkeep` | keep empty folders in Git (removed from `match/`, `data/pens/`, `fonts/`, `ui/`, `room/` and `blender/`, which now have files) | [[Project Structure]] | Claude | 25 Dec 2026 |
-| `game/match/pen_data.gd` | PenData resource: one pen's size, shape and physics | [[Pen Physics]] | Claude | 25 Dec 2026 |
-| `game/match/pen.gd`, `pen.tscn` | a pen: builds shapes from PenData; flick, roll damp, settling, limits | [[Pen Physics]] | Claude | 25 Dec 2026 |
+| `game/match/pen_data.gd` | PenData resource: one pen's size, shape and physics, plus its model and menu picture | [[Pen Physics]] | Claude | 25 Dec 2026 |
+| `game/match/pen.gd`, `pen.tscn` | a pen: builds shapes from PenData; flick, roll damp, settling, limits; shows the pen's model, its band colour and its flat shadow | [[Pen Physics]] | Claude | 25 Dec 2026 |
 | `game/match/pen_physics.gd` | shared physics numbers: desk, stopped and out limits, flick strength | [[Pen Physics]] | Claude | 25 Dec 2026 |
 | `game/match/pen_watch.gd` | decides when pens have stopped and which are out | [[Pen Physics]] | Claude | 25 Dec 2026 |
 | `game/match/desk_body.tscn` | the Desk plus the physics floor; used by the lab, tests and main scene | [[Pen Physics]] | Claude | 25 Dec 2026 |
 | `game/match/physics_lab.gd`, `physics_lab.tscn` | Pen Physics lab: two pens, flick through FlickAim, sliders, save | [[Pen Physics]] | Claude | 25 Dec 2026 |
-| `game/data/pens/*.tres` | one file per pen: first_bench, needle, rubber_raja, top_heavy, gel_gundu, steel_sir, triangle_crown | [[Pen Physics]] | Claude | 25 Dec 2026 |
+| `game/data/pens/*.tres` | one file per pen: first_bench, needle, rubber_dada, top_heavy, gel_gundu, steel_sir, triangle_crown | [[Pen Physics]] | Claude | 25 Dec 2026 |
 | `game/match/game_rules.gd` | the Game Rules as plain code: round end, replay, turn order, match length, rotation, opener setting | [[Game Rules]] | Claude | 25 Dec 2026 |
 | `game/match/match_rules.gd` | MatchRules: match states, turns, rounds, records and saving, with no 3D | [[Turn and Round Flow]] | Claude | 25 Dec 2026 |
 | `game/tests/suites/test_match_rules.gd` | match flow tests, including the recorded 3-2 match with saves (58 checks) | [[Turn and Round Flow]] | Claude | 25 Dec 2026 |
@@ -148,11 +148,16 @@ For looking at only. Never copy these into the game.
 | `game/room/lightmaps/light_floor.png`, `light_floor_wide.png`, `light_wall.png`, `light_props.png`, `light_sides.png` | baked lightmaps on UV2 (red occlusion, green sun), made by `blender/build_classroom.py`; one floor map per desk size | [[Classroom]] | Claude | 26 Dec 2026 |
 | `game/room/chalkboard.gd`, `chalkboard.tscn` | chalkboard writing: date, thought for the day, homework, score | [[Classroom]] | Claude | 26 Dec 2026 |
 | `game/tests/suites/test_classroom.gd` | Classroom tests (24 checks) | [[Classroom]] | Claude | 26 Dec 2026 |
-| `game/room/desk.gd`, `desk.tscn` | Desk: wooden top with marks, frame, and a collision box the size of the drawn top; standard or wide | [[Desk]] | Claude | 26 Dec 2026 |
+| `game/room/desk.gd`, `desk.tscn` | Desk: wooden top with marks, frame, and a collision box the size of the drawn top; standard or wide; tells the pen shadows its edges (`desk_rect`) | [[Desk]] | Claude | 26 Dec 2026 |
 | `game/room/desk/desk.glb`, `desk_wide.glb` | desk models, exported by `blender/build_desk.py` | [[Desk]] | Claude | 26 Dec 2026 |
 | `game/room/desk/wood_albedo.png`, `wood_rough.png`, `wood_normal.png` | desk wood textures (2048) | [[Desk]] | Claude | 26 Dec 2026 |
 | `game/room/desk/marks_standard_1.png`, `marks_standard_2.png`, `marks_wide_1.png` | desk marks layouts (with alpha) | [[Desk]] | Claude | 26 Dec 2026 |
 | `game/tests/suites/test_desk.gd` | Desk tests (29 checks) | [[Desk]] | Claude | 26 Dec 2026 |
+| `blender/build_pens.py` | builds all seven pens (shapes, printed patterns, materials), exports their models and menu pictures; run with `blender -b --python blender/build_pens.py` | [[Pens]] | Claude | 26 Dec 2026 |
+| `blender/pens.blend` | the pens scene saved by the build script (edit the script, not this) | [[Pens]] | Claude | 26 Dec 2026 |
+| `game/art/pens/<id>.glb`, `<id>_print.png`, `<id>_icon.png` | each pen's model, printed pattern and menu picture (made by `build_pens.py`); `<id>_<id>_print.png` are copies Godot extracts from the models on import | [[Pens]] | Claude | 26 Dec 2026 |
+| `game/match/pen_shadow.gdshader` | a pen's flat shadow: the pen flattened on the desk along the sun, cut at the desk's edges | [[Pens]] | Claude | 26 Dec 2026 |
+| `game/tests/suites/test_pens.gd` | Pens tests (68 checks): names, models fit the physics, band, shadow, phone frame rate | [[Pens]] | Claude | 26 Dec 2026 |
 | `.gitignore` | ignores Blender backup files (`*.blend1`) | [[Classroom]] | Claude | 26 Dec 2026 |
 | `game/.gitignore` | ignores `.godot/` and builds | [[Setup]] | Claude | 25 Dec 2026 |
 | `game/CREDITS.md` | source and licence of outside files | [[Setup]] | Claude | 25 Dec 2026 |

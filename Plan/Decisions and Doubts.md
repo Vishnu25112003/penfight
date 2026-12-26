@@ -9,22 +9,14 @@ Back to [[Start Here]]. When a question is answered, write the answer and date h
 
 | Question | Suggested answer | Needed before |
 |---|---|---|
-| Are the three rule choices right? | Yes, as written | [[Game Rules]] |
-| May we enter a public name to study Solo on the site? | Use a made-up name | [[Solo Championship]] |
-| Which backend, and what monthly budget? | Compare first | [[Backend]] |
-| Do we run tournaments? | Decide after the first release | [[Tournaments]] |
+| None open. The questions below were decided on 26 Dec 2026 by taking the suggested answers, on the user's instruction ("don't wait for me, take your suggestion"). The lead can still change any of them | | |
 
-| When will the logo be ready? | Use plain text until then | [[Android Release]] |
-| What is the final package ID? Debug builds use `com.penfighters.dev` for now | Choose before the first release build | [[Android Release]] |
-| Are the seven pen names right? | Yes, after a name search | [[Pens]] |
-| Will a lawyer check the finished game? | Yes. A very close copy of the format can still be reported, even when every file is ours | [[Android Release]] |
 
 ## Waiting for the team
 
 | Question | Suggested answer | Needed before |
 |---|---|---|
 | Which Android phones and versions can each person test on? | List them all | [[Test Plan]] |
-| What is the lowest Android version we support? | Decide from that list | [[Android Release]] |
 
 ## Decided
 
@@ -38,6 +30,15 @@ Back to [[Start Here]]. When a question is answered, write the answer and date h
 | Build with Godot, and Blender for 3D models | 25 December 2026 |
 | 3D world with a fixed camera, for the 2.5D look | 25 December 2026 |
 | The team builds. This vault is the plan | 25 December 2026 |
+| The three rule choices on [[Game Rules]] stand as written (taken as suggested) | 26 December 2026 |
+| To study Solo on the site, use a made-up name, never a real one (taken as suggested). Still no Instant matches against real people without asking | 26 December 2026 |
+| Backend: compare the options first on [[Backend]]. No paid service or account is started without the lead's yes (taken as suggested) | 26 December 2026 |
+| Tournaments are decided after the first release (taken as suggested) | 26 December 2026 |
+| No logo yet: use the name in plain text until the lead supplies it (taken as suggested) | 26 December 2026 |
+| Package ID: `com.penfighters.game` for release, `com.penfighters.dev` for debug builds, so both can sit on one phone. Check it is free on Google Play before the first upload, which still needs the lead's yes | 26 December 2026 |
+| Pen names: First Bench, Needle, Rubber Dada, Top Heavy, Gel Gundu, Steel Sir, Triangle Crown. A web search found no real pen with any of them. "Rubber Raja" became "Rubber Dada", because a promotional "Raajaa Rubber Grip Pen" is sold. "Needle" is also a common word for a tip type, which is fine for a name | 26 December 2026 |
+| A lawyer checks the finished game before release (taken as suggested) | 26 December 2026 |
+| Lowest Android version: Android 7.0 (API 24), Godot 4.8's default. Revisit when the team's phone list is in | 26 December 2026 |
 | Plain file names, without numbers | 25 December 2026 |
 
 ## Doubts during building
@@ -72,6 +73,9 @@ Back to [[Start Here]]. When a question is answered, write the answer and date h
 | The wide desk for 4 to 6 players is 8.5 x 8 (85 x 80 cm), as `PenPhysics.DESK_SIZE_WIDE`. A first guess | Try it when [[Match Desk]] adds 3 to 6 players | [[Match Desk]] |
 | Desk marks are a colour-only layer laid over the wood, so any desk can show any layout at no extra cost. They have no depth of their own, because Godot's detail layer would wipe out the wood's grain normals | Keep. If carved depth is wanted later, bake each layout into its own wood normal map | [[Desk]] |
 | The desk's legs and frame have no collision; only the top does. Pens falling off land on the floor | Keep | [[Desk]] |
+| Phones run at 60 fps (`application/run/max_fps.mobile=60`) with Android frame pacing mode 0, which keeps to that cap. The test phone's screen is 90 Hz and the room alone takes 8.3 of the 11.1 ms a 90 Hz frame allows; with Godot's default pacing mode, any frame past that dropped the game to 45 fps, which happened with the pen shadows once the phone was warm. At 60 the same scene holds a steady 60. The plan's target is 60 fps | Keep. Asking the screen to switch to 60 Hz is a to-do on [[Phone Performance]] | [[Phone Performance]] |
+| Pen shadows are drawn black at partial opacity, not with multiply blending: on the test phone multiply blending doubled the frame time. Back faces stay culled. A stencil keeps overlapping shadows from darkening twice; it made no measurable difference to speed | Keep | [[Pens]] |
+| Pen designs are drawn in the Blender build script (`blender/build_pens.py`), not on paper first. Each pen's look follows the table on [[Pens]] | Taken as suggested; the lead can still change them | [[Pens]] |
 
 ## Answered
 

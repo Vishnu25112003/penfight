@@ -19,6 +19,14 @@ What was done, newest first. Back to [[Start Here]]. Add one entry each time a p
 
 ## Entries
 
+### Pens (review), 26 December 2026
+- By: Claude
+- Finished: all seven pens modelled by `blender/build_pens.py`, our own designs with our own printed patterns (rings, dashes, zigzag, dots, lines, crown), 260 to 1,406 triangles, 1.5 units long and sitting exactly on their collision. Clear barrels show the refill. Each pen has a band that takes the player's colour, and a menu picture rendered from the model. Each pen gets a flat shadow on the desk along the sun's direction (one draw per pen, mesh shared per kind, cut at the desk's edges). "Rubber Raja" was renamed "Rubber Dada" after the name search. Phones are now capped at 60 fps, the plan's target
+- Files added or changed: `blender/build_pens.py`, `blender/pens.blend`, `game/art/pens/*`, `game/match/pen_data.gd`, `game/match/pen.gd`, `game/match/pen_shadow.gdshader`, `game/room/desk.gd`, `game/data/pens/*.tres` (`rubber_raja.tres` became `rubber_dada.tres`), `game/project.godot`, `game/tests/suites/test_pens.gd`, `game/tests/test_runner.gd`, Pens, Pen Physics, Phone Performance, Status, File Register, Decisions and Doubts
+- Tested on: this Linux machine (535 checks pass, 68 new) and the phone. Without pen shadows seven pens hold 90 fps (GPU 8.3 ms). With shadows they held 90 when the phone was cool but dropped to 45 once it was warm: the room alone leaves little room in a 90 Hz frame. Multiply blending doubled the frame time and was replaced. With the 60 fps cap the scene holds a steady 60
+- Compared with reference: yes. Pens read clearly by shape at match distance, like the reference pen picker and aiming pictures
+- Left to do or known problems: the lead can still change the designs and names. The shadows are thin, as a pen lying flat is only 5 mm tall. At 60 fps the test phone's screen stays at 90 Hz, so frames alternate between 1 and 2 refreshes; asking for 60 Hz is a to-do on [[Phone Performance]]
+
 ### Camera (review), 26 December 2026
 - By: Claude
 - Finished: `room/desk_camera.gd` (DeskCamera) on the room's camera. It keeps the reference framing (fitted on [[Classroom]]) and adapts it: screens taller than the reference keep its width (66.86°), wider ones keep its height (60.29°), so no shape cuts off the desk. On touch screens the camera backs off only as far as needed for every edge pen to be pulled to 90% power with the finger on screen (portrait phones need no change; landscape backs off 1.41x). With a mouse it keeps the exact reference framing. Walk-round to the other end in 1.4 s, a small push for knockouts, and a 1.43x pull-back for the wide desk so it fills the same width. Reduce motion turns the walk into a cut and drops the push. The classroom got its other three walls for the walk-round: two windows on the left, a plain right wall, a door and a notice board behind the camera (own lightmap `light_sides.png`; they do not block the baked sun)

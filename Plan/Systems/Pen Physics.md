@@ -33,7 +33,7 @@ Tuned with `tests/tools/measure_pens.gd`. The lead's ten rounds may change them.
 |---|---|---|---|---|---|---|---|---|---|---|
 | First Bench | Standard | capsule | 0.05 | 1.0 | 0.35 | 0.2 | 0.05 | 0.5 | 1.0 | 20 |
 | Needle | Slim | capsule | 0.045* | 0.7 | 0.25 | 0.2 | 0 | 0.5 | 1.0 | 12 |
-| Rubber Raja | Rubber grip | capsule | 0.055 | 1.0 | 0.55 | 0.12 | -0.05 | 1.5 | 1.0 | 40 |
+| Rubber Dada | Rubber grip | capsule | 0.055 | 1.0 | 0.55 | 0.12 | -0.05 | 1.5 | 1.0 | 40 |
 | Top Heavy | Big cap | capsule + cap (r 0.08, 0.35 long) | 0.05 | 1.1 | 0.35 | 0.2 | 0.3 | 0.5 | 1.0 | 20 |
 | Gel Gundu | Gel | capsule | 0.065 | 1.2 | 0.35 | 0.2 | 0 | 0.5 | 1.0 | 20 |
 | Steel Sir | Metal | capsule | 0.05 | 1.6 | 0.3 | 0.1 | 0 | 0.5 | 1.0 | 20 |
@@ -49,7 +49,7 @@ Tuned with `tests/tools/measure_pens.gd`. The lead's ten rounds may change them.
 |---|---|---|---|
 | First Bench | 0.41 | 1.25 | 0.7 to 1.0 s |
 | Needle | 0.71, slides far | 2.30 | 1.1 to 2.0 s |
-| Rubber Raja | 0.23, stops early | 0.73 | 0.3 to 0.6 s |
+| Rubber Dada | 0.23, stops early | 0.73 | 0.3 to 0.6 s |
 | Top Heavy | 0.57, turns 6 to 62° even when hit in the middle | 1.45 | 0.8 to 1.1 s |
 | Gel Gundu | 0.40 | 1.11 | 0.7 to 1.0 s |
 | Steel Sir | 0.33, heavy, hits hardest | 0.96 | 0.7 to 1.1 s |

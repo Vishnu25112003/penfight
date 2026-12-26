@@ -20,7 +20,8 @@ These are our targets, not measurements from the site.
 
 ## To-do
 
-- [ ] Team chooses the Android test phone and writes its model here and in [[Decisions and Doubts]]
+- [x] Team chooses the Android test phone and writes its model here and in [[Decisions and Doubts]] (Samsung Galaxy F17 5G, 90 Hz screen)
+- [ ] Ask Android for the screen's 60 Hz mode while playing. The game is capped at 60 fps, but the test phone keeps its screen at 90 Hz, so frames alternate between 1 and 2 refreshes. Godot has no setting for it; it needs `Surface.setFrameRate` from a small Android plugin. Check whether it judders first
 - [ ] Measure before changing anything
 - [ ] Check shadows, clear materials and texture sizes first
 - [ ] Lower-quality setting for weak phones

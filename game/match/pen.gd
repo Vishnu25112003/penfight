@@ -1,6 +1,10 @@
 class_name Pen
 extends RigidBody3D
-## A pen on the desk. Builds its collision shape and a placeholder mesh from PenData.
+## A pen on the desk. Builds its collision shape from PenData and shows the pen's model
+## (or placeholder shapes when there is none), with a flat shadow on the desk and a band
+## in the player's colour.
+
+const SHADOW_SHADER := preload("res://match/pen_shadow.gdshader")
 
 @export var data: PenData:
 	set(value):
@@ -8,7 +12,17 @@ extends RigidBody3D
 		if is_inside_tree():
 			apply_data()
 
+## The player's colour, shown on the pen's band.
+@export var band_color := Color.WHITE:
+	set(value):
+		band_color = value
+		_apply_band()
+
 var _parts: Array[Node3D] = []
+var _band_material: StandardMaterial3D
+## One merged shadow mesh per pen model, shared by every pen of that kind.
+static var _shadow_meshes := {}
+static var _shadow_material: ShaderMaterial
 var _calm_time := 0.0
 
 
@@ -48,7 +62,9 @@ func apply_data() -> void:
 			_add_capsule(data.radius, barrel, -data.cap_length * 0.5, data.body_color)
 			_add_cylinder(data.cap_radius, data.cap_length,
 				data.length * 0.5 - data.cap_length * 0.5, data.cap_color)
-	if data.shape != PenData.Shape.BIG_CAP:
+	if data.model:
+		_use_model()
+	elif data.shape != PenData.Shape.BIG_CAP:
 		_add_cap_mark()
 	sleeping = false
 
@@ -216,6 +232,85 @@ func _add_cap_mark() -> void:
 		basis = basis * Basis(Vector3.UP, PI / 6.0)
 	mi.transform = Transform3D(basis, Vector3(data.length * 0.39, 0, 0))
 	_add_part(mi)
+
+
+## Replaces the placeholder meshes with the pen's model, then adds its shadow.
+func _use_model() -> void:
+	for p in _parts.duplicate():
+		if p is MeshInstance3D:
+			_parts.erase(p)
+			remove_child(p)
+			p.queue_free()
+	var model: Node3D = data.model.instantiate()
+	model.name = "Model"
+	_add_part(model)
+	_band_material = null
+	for mi: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
+		for i in mi.mesh.get_surface_count():
+			var m := mi.mesh.surface_get_material(i)
+			if m and m.resource_name.begins_with("band_"):
+				_band_material = (m as StandardMaterial3D).duplicate()
+				mi.set_surface_override_material(i, _band_material)
+	_apply_band()
+	var shadow := MeshInstance3D.new()
+	shadow.name = "Shadow"
+	shadow.mesh = _shadow_mesh(model)
+	shadow.material_override = _get_shadow_material()
+	shadow.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	# The flattened shadow reaches beyond the pen's own box.
+	shadow.extra_cull_margin = 2.0
+	_add_part(shadow)
+
+
+func _apply_band() -> void:
+	if _band_material:
+		_band_material.albedo_color = band_color
+
+
+## All of the model's surfaces merged into one mesh, so the shadow is one draw.
+func _shadow_mesh(model: Node3D) -> ArrayMesh:
+	if _shadow_meshes.has(data.id):
+		return _shadow_meshes[data.id]
+	var verts := PackedVector3Array()
+	var idx := PackedInt32Array()
+	for mi: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
+		var xf := _relative_transform(model, mi)
+		for i in mi.mesh.get_surface_count():
+			var arr := mi.mesh.surface_get_arrays(i)
+			var base := verts.size()
+			for v: Vector3 in arr[Mesh.ARRAY_VERTEX]:
+				verts.append(xf * v)
+			var src: PackedInt32Array = arr[Mesh.ARRAY_INDEX]
+			if src.is_empty():
+				for k in (arr[Mesh.ARRAY_VERTEX] as PackedVector3Array).size():
+					idx.append(base + k)
+			else:
+				for k in src:
+					idx.append(base + k)
+	var arrays := []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = verts
+	arrays[Mesh.ARRAY_INDEX] = idx
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	_shadow_meshes[data.id] = mesh
+	return mesh
+
+
+static func _relative_transform(root: Node3D, n: Node3D) -> Transform3D:
+	var xf := Transform3D.IDENTITY
+	var cur: Node = n
+	while cur and cur != root:
+		xf = (cur as Node3D).transform * xf
+		cur = cur.get_parent()
+	return xf
+
+
+static func _get_shadow_material() -> ShaderMaterial:
+	if _shadow_material == null:
+		_shadow_material = ShaderMaterial.new()
+		_shadow_material.shader = SHADOW_SHADER
+	return _shadow_material
 
 
 func _add_part(n: Node3D) -> void:

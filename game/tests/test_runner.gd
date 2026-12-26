@@ -22,7 +22,7 @@ const TESTS: Array[String] = [
 const SUITES_DIR := "res://tests/suites/"
 const PEN_SCENE := preload("res://match/pen.tscn")
 const PEN_NAMES := {
-	&"first_bench": "First Bench", &"needle": "Needle", &"rubber_raja": "Rubber Raja",
+	&"first_bench": "First Bench", &"needle": "Needle", &"rubber_dada": "Rubber Dada",
 	&"top_heavy": "Top Heavy", &"gel_gundu": "Gel Gundu", &"steel_sir": "Steel Sir",
 	&"triangle_crown": "Triangle Crown",
 }
