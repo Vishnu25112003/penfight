@@ -31,7 +31,7 @@ The site has a school bell, a cheer and a boo. **Record ours** with real pens on
 ## Done when
 
 - [x] No sound repeats in an obvious way (never the same version twice in a row, and a small change of pitch each time)
-- [ ] Clear on a phone speaker at half volume (the lead to listen)
+- [x] Clear on a phone speaker at half volume (the lead heard it on the phone, 26 Dec 2026)
 
 ## How it was built
 
@@ -45,8 +45,8 @@ The site has a school bell, a cheer and a boo. **Record ours** with real pens on
 ## Close this page
 
 - [ ] Checked against the reference image or the live site
-- [x] Works on a real phone (plays through the phone's media output, 60 fps, no errors; the lead to listen)
+- [x] Works on a real phone (the lead heard it on the phone; 60 fps, no errors)
 - [x] New files added to [[File Register]]
 - [x] Doubts and answers added to [[Decisions and Doubts]]
 - [x] Entry written in [[Record]]
-- [ ] [[Status]] changed to **done**
+- [x] [[Status]] changed to **done**

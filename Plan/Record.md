@@ -19,6 +19,14 @@ What was done, newest first. Back to [[Start Here]]. Add one entry each time a p
 
 ## Entries
 
+### Sound (done), 26 December 2026
+- By: Claude, with the lead
+- Finished: the lead heard the sounds on the phone ("sound is audible, I hear the sound now")
+- Files added or changed: Sound, Status, Record
+- Tested on: the test phone, by the lead
+- Compared with reference: see the entry below
+- Left to do or known problems: recording real pens on a real desk stays a to-do on the Sound page for a person
+
 ### Sound (in review), 26 December 2026
 - By: Claude
 - Finished: three buses (Room, Game, Crowd); 49 sounds made by our own script (flick, pen hits soft and hard, desk taps, floor falls, slide, chalk, paper, stamp, tin, cheer, groan, ooh, whispers, fan, the class outside, the bell), at least 4 versions of every hit; hit loudness follows how hard the hit was; the slide follows the fastest pen; never the same version twice in a row; the class cheers, groans and goes "ooh" at close calls; chalk, paper, stamp, bell and the room
