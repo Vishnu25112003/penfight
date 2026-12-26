@@ -62,6 +62,11 @@ Back to [[Start Here]]. When a question is answered, write the answer and date h
 | In landscape the 2D base size swaps to 1920 x 1080, so the short side is always 1080. Otherwise a phone on its side shows the menus at about a quarter size. The physics lab's bottom panel covers most of a landscape screen; it is only a tool | Keep | [[Look and Feel]] |
 | Text sizes went up a little (small 34, second-level 38, body 44 canvas pixels, from 28, 32 and 40). Patrick Hand is small for its size and 28 was about 10 dp on a phone | Keep; check on a real phone | [[Phone Performance]] |
 | Make `ui/theme.tres` the project-wide theme? Today each screen sets it on its root, so the physics lab keeps Godot's plain look | Set it on each screen root until the lab gets its own theme | [[Home Screen]] |
+| The classroom is built by a Blender script, not by hand, so anyone can rebuild it and every number is written down. Edit the script, not `classroom.blend` | Keep | [[Classroom]] |
+| Only ambient occlusion is baked; the sun stays a live light, so pens and hands get real shadows. Godot cannot bake lightmaps on this machine (no Vulkan) | Keep. Look again on the lead machine | [[Phone Performance]] |
+| Light levels were tuned on this machine's OpenGL fallback. The phone uses the Mobile renderer, which lights differently | Check the room on the lead machine or a phone and retune `room/classroom.tscn` | [[Phone Performance]] |
+| The reference camera has a 60° tall field of view, not the 40° the Camera page started with. We keep the width fixed (66.86° wide) so portrait phones show the whole desk at about 48% of the width | Camera page sets the final framing | [[Camera]] |
+| The room's sizes come from the reference picture: desk top 75 cm above the floor, back wall 1.2 m behind the desk, board low on the wall (its tray is about 20 cm above the floor). It looks right from our camera | Keep | [[Classroom]] |
 
 ## Answered
 

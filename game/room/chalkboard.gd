@@ -1,0 +1,118 @@
+@tool
+class_name Chalkboard
+extends Node3D
+## The idle chalkboard: class, subject, date, thought for the day, homework and a
+## small score. All text is ours. Sits on the slate made by blender/build_classroom.py
+## (slate x -6.3..6.3, y -5.4..0.2, front face at z -12.14).
+
+const FONT := preload("res://fonts/patrick_hand_regular.ttf")
+const CHALK := Color(0.93, 0.94, 0.9, 0.88)
+const SLATE_Z := -12.13
+const PX := 0.0045            # world units per font pixel
+
+@export var class_name_text := "Class 8 - C"
+@export var subject := "Sub : Science"
+@export var thought := "\"Try again. Try better.\""
+@export var homework: PackedStringArray = ["Ex. 3.2  Q. 1 - 8", "Draw the water cycle", "Spelling test - Mon"]
+@export var monitor := "Monitor : Meena"
+
+var _score_labels: Array[Label3D] = []
+var _date_label: Label3D
+var _best_label: Label3D
+
+
+func _ready() -> void:
+	for c in get_children():
+		c.queue_free()
+	_build()
+
+
+func _build() -> void:
+	_text(class_name_text, Vector2(-5.9, -0.25), 54, HORIZONTAL_ALIGNMENT_LEFT)
+	_text(subject, Vector2(-5.9, -0.6), 54, HORIZONTAL_ALIGNMENT_LEFT)
+	_date_label = _text("", Vector2(3.5, -0.25), 54, HORIZONTAL_ALIGNMENT_LEFT)
+	_text("Thought for the day :", Vector2(-0.6, -0.95), 64, HORIZONTAL_ALIGNMENT_CENTER)
+	_text(thought, Vector2(-0.6, -1.45), 70, HORIZONTAL_ALIGNMENT_CENTER)
+	# Homework column behind a chalk line.
+	_line(Vector2(3.1, -0.5), Vector2(3.1, -5.1), 0.035)
+	_text("H.W.", Vector2(3.5, -0.85), 70, HORIZONTAL_ALIGNMENT_LEFT)
+	_line(Vector2(3.5, -1.15), Vector2(4.6, -1.15), 0.03)
+	for i in homework.size():
+		_text(homework[i], Vector2(3.5, -1.6 - i * 0.5), 52, HORIZONTAL_ALIGNMENT_LEFT)
+	_text(monitor, Vector2(3.5, -4.85), 44, HORIZONTAL_ALIGNMENT_LEFT)
+	# Score corner.
+	_text("PEN FIGHTERS", Vector2(-5.4, -2.6), 66, HORIZONTAL_ALIGNMENT_LEFT)
+	_line(Vector2(-5.4, -2.92), Vector2(-3.3, -2.92), 0.03)
+	_best_label = _text("best of 5", Vector2(-5.3, -3.2), 44, HORIZONTAL_ALIGNMENT_LEFT)
+	_score_labels = [
+		_text("you   0", Vector2(-5.2, -3.7), 62, HORIZONTAL_ALIGNMENT_LEFT),
+		_text("...    0", Vector2(-5.2, -4.3), 62, HORIZONTAL_ALIGNMENT_LEFT),
+	]
+	for i in 5:
+		var x := -3.4 + i * 0.42
+		_box(Rect2(x, -3.85, 0.3, 0.3))
+	update_date()
+
+
+## Writes today's date in the corner, as a teacher would: "Date : 26 / 12".
+func update_date() -> void:
+	var d := Time.get_date_dict_from_system()
+	_date_label.text = "Date : %d / %d" % [d.day, d.month]
+
+
+## Shows a match score on the board.
+func set_score(you: int, them: int, them_name := "...", best_of := 5) -> void:
+	_score_labels[0].text = "you   %d" % you
+	_score_labels[1].text = "%s    %d" % [them_name, them]
+	_best_label.text = "best of %d" % best_of
+
+
+func _text(s: String, at: Vector2, size: int, align: HorizontalAlignment) -> Label3D:
+	var l := Label3D.new()
+	l.text = s
+	l.font = FONT
+	l.font_size = size
+	l.pixel_size = PX
+	l.modulate = CHALK
+	l.outline_size = 0
+	l.horizontal_alignment = align
+	l.vertical_alignment = VERTICAL_ALIGNMENT_TOP
+	l.double_sided = false
+	l.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+	l.position = Vector3(at.x, at.y, SLATE_Z)
+	add_child(l)
+	return l
+
+
+func _line(a: Vector2, b: Vector2, width: float) -> MeshInstance3D:
+	var m := MeshInstance3D.new()
+	var q := QuadMesh.new()
+	var d := b - a
+	q.size = Vector2(d.length(), width)
+	q.material = _chalk_material()
+	m.mesh = q
+	m.position = Vector3((a.x + b.x) / 2, (a.y + b.y) / 2, SLATE_Z)
+	m.rotation.z = d.angle()
+	m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(m)
+	return m
+
+
+func _box(r: Rect2) -> void:
+	var p := r.position
+	var e := r.end
+	_line(Vector2(p.x, p.y), Vector2(e.x, p.y), 0.025)
+	_line(Vector2(p.x, e.y), Vector2(e.x, e.y), 0.025)
+	_line(Vector2(p.x, p.y), Vector2(p.x, e.y), 0.025)
+	_line(Vector2(e.x, p.y), Vector2(e.x, e.y), 0.025)
+
+
+var _mat: StandardMaterial3D
+
+func _chalk_material() -> StandardMaterial3D:
+	if _mat == null:
+		_mat = StandardMaterial3D.new()
+		_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		_mat.albedo_color = CHALK
+	return _mat

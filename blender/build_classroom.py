@@ -89,7 +89,7 @@ def make_tiles():
     # 4 x 4 tiles per texture. Pale cream with dark gaps, each tile a little different.
     size, n = 1024, 4
     cell = size // n
-    base = hex_rgb("#d8ceb3")
+    base = hex_rgb("#a99f87")
     mott = fractal(size, 16, 5, rng)
     out = np.zeros((size, size, 3))
     for ty in range(n):
@@ -101,8 +101,8 @@ def make_tiles():
     # Gaps: dark grout lines, 2% of a tile, soft edge.
     yy, xx = np.mgrid[0:size, 0:size]
     d = np.minimum(np.minimum(xx % cell, cell - 1 - xx % cell), np.minimum(yy % cell, cell - 1 - yy % cell))
-    grout = np.clip(1.0 - (d - 3) / 3.0, 0, 1)[:, :, None]
-    out = out * (1 - grout) + hex_rgb("#4b463c") * grout
+    grout = np.clip(1.0 - (d - 1.5) / 2.0, 0, 1)[:, :, None]
+    out = out * (1 - grout) + hex_rgb("#5b554a") * grout
     # Slight bevel darkening near the edges.
     out *= (1 - 0.06 * np.clip(1 - (d - 5) / 10.0, 0, 1))[:, :, None]
     return save_png("tiles", out)
@@ -110,7 +110,7 @@ def make_tiles():
 
 def make_wall():
     size = 1024
-    base = hex_rgb("#55633f")
+    base = hex_rgb("#6e7c50")
     n = fractal(size, 6, 6, rng)
     fine = fractal(size, 64, 3, rng)
     out = base[None, None, :] * (0.86 + 0.22 * n + 0.06 * fine)[:, :, None]
@@ -120,8 +120,8 @@ def make_wall():
 def make_wood():
     # Grain along the texture's x axis (map it along each desk's length).
     size = 1024
-    base = hex_rgb("#93562a")
-    dark = hex_rgb("#5e3216")
+    base = hex_rgb("#7a4422")
+    dark = hex_rgb("#4a2712")
     yy, xx = np.mgrid[0:size, 0:size] / size
     warp = fractal(size, 4, 4, rng)
     lines = np.sin((yy * 38 + warp * 3.0) * math.pi * 2) * 0.5 + 0.5
@@ -131,7 +131,7 @@ def make_wood():
     out = base * (1 - t[:, :, None] * 0.6) + dark * (t[:, :, None] * 0.6)
     # Lighter worn patches.
     wear = np.clip((fractal(size, 3, 3, rng) - 0.55) * 2.5, 0, 1)
-    out = out * (1 - 0.18 * wear[:, :, None]) + hex_rgb("#c9874c") * (0.18 * wear[:, :, None])
+    out = out * (1 - 0.18 * wear[:, :, None]) + hex_rgb("#a8703f") * (0.18 * wear[:, :, None])
     return save_png("wood", out)
 
 
@@ -300,19 +300,18 @@ def side_desk(name, cx, cz, mats, flip):
     return parts
 
 
-def bag(name, hang_x, top_y, cz, mat, strap_mat, facing):
+def bag(name, hang_x, top_y, cz, mat, pocket_mat, strap_mat, facing):
     """A school bag hanging on the aisle side of a desk. facing = -1 when it hangs on
     the left of its desk (seen from the aisle side on the right of the room)."""
-    w, h, t = 3.2, 4.2, 1.6          # along z, height, thickness along x
+    w, h, t = 2.6, 3.4, 1.3          # along z, height, thickness along x
     x = hang_x + facing * t / 2
     y = top_y - 0.6 - h / 2
-    parts = [add_box(name + "_body", (x, y, cz), (t, h, w), mat, 0.45, 2.0)]
-    parts.append(add_box(name + "_pocket", (x + facing * (t / 2 + 0.25), y - 0.8, cz), (0.6, 1.9, 2.4), mat, 0.25, 2.0))
-    parts.append(add_box(name + "_flap", (x + facing * (t / 2 + 0.3), y + 0.05, cz), (0.5, 0.35, 2.5), strap_mat, 0.1, 2.0))
-    parts.append(add_box(name + "_buckle", (x + facing * (t / 2 + 0.58), y - 0.35, cz), (0.08, 0.3, 0.3), strap_mat, 0.02, 2.0))
-    # Top handle loop over the desk edge hook.
-    parts.append(add_cylinder(name + "_handle", (x, y + h / 2 - 0.1, cz - 0.5), (hang_x, top_y - 0.2, cz), 0.12, strap_mat, 6))
-    parts.append(add_cylinder(name + "_handle2", (x, y + h / 2 - 0.1, cz + 0.5), (hang_x, top_y - 0.2, cz), 0.12, strap_mat, 6))
+    parts = [add_box(name + "_body", (x, y, cz), (t, h, w), mat, 0.32, 2.0)]
+    parts.append(add_box(name + "_pocket", (x + facing * (t / 2 + 0.2), y - 0.6, cz), (0.5, 1.6, 2.0), pocket_mat, 0.18, 2.0))
+    parts.append(add_box(name + "_flap", (x + facing * (t / 2 + 0.24), y + 0.25, cz), (0.45, 0.4, 2.05), mat, 0.1, 2.0))
+    parts.append(add_box(name + "_buckle", (x + facing * (t / 2 + 0.48), y + 0.05, cz), (0.06, 0.25, 0.25), strap_mat, 0.02, 2.0))
+    # Top handle, hooked on the desk edge.
+    parts.append(add_box(name + "_handle", (x - facing * 0.25, top_y - 0.45, cz), (0.14, 0.75, 0.8), strap_mat, 0.05, 2.0))
     # Shoulder straps on the back.
     for dz in (-0.8, 0.8):
         parts.append(add_box(name + "_strap", (x - facing * (t / 2 + 0.08), y + 0.2, cz + dz), (0.16, h * 0.85, 0.45), strap_mat, 0.05, 2.0))
@@ -326,9 +325,9 @@ def build():
     bpy.context.scene.collection.children.link(ROOM)
 
     tiles, wall_img, wood_img, board_img = make_tiles(), make_wall(), make_wood(), make_board()
-    blue_img, red_img = make_fabric("bag_blue", "#2b4384"), make_fabric("bag_red", "#7c2729")
+    blue_img, red_img = make_fabric("bag_blue", "#2a3d73"), make_fabric("bag_red", "#6e2426")
 
-    m_floor = material("floor_tiles", image=tiles, rough=0.55)
+    m_floor = material("floor_tiles", image=tiles, rough=0.82)
     m_wall = material("wall_paint", image=wall_img, rough=0.95)
     m_wood = material("desk_wood", image=wood_img, rough=0.7)
     m_frame = material("board_frame", colour="#4a2c18", rough=0.6)
@@ -340,6 +339,8 @@ def build():
     m_blue = material("bag_blue", image=blue_img, rough=0.9)
     m_red = material("bag_red", image=red_img, rough=0.9)
     m_strap = material("bag_strap", colour="#1c1d24", rough=0.85)
+    m_blue_dark = material("bag_blue_pocket", colour="#1d2c58", rough=0.9)
+    m_red_dark = material("bag_red_pocket", colour="#561a1c", rough=0.9)
 
     statics = []
     # Floor and back wall. The floor is subdivided a little so it can be planar mapped.
@@ -368,11 +369,11 @@ def build():
 
     # Side desks: two rows on each side of the aisle.
     for side, sx in (("left", -1), ("right", 1)):
-        for row, cz in ((1, -9.6), (2, -0.9)):
-            statics += side_desk("desk_%s_%d" % (side, row), sx * 12.9, cz, (m_wood, m_metal), sx < 0)
+        for row, cz in ((1, -9.6), (2, -3.8)):
+            statics += side_desk("desk_%s_%d" % (side, row), sx * 12.3, cz, (m_wood, m_metal), sx < 0)
     # Bags hang on the aisle side of the right-hand desks.
-    statics += bag("bag_blue", 9.4, 0.0, -9.2, m_blue, m_strap, -1)
-    statics += bag("bag_red", 9.4, 0.0, -0.6, m_red, m_strap, -1)
+    statics += bag("bag_blue", 8.8, 0.0, -9.0, m_blue, m_blue_dark, m_strap, -1)
+    statics += bag("bag_red", 8.8, 0.0, -3.3, m_red, m_red_dark, m_strap, -1)
 
     bpy.context.view_layer.update()
     return statics, floor, wall
@@ -475,12 +476,40 @@ def wire_occlusion(m, img):
 
 # ------------------------------------------------------------------- export
 
+def join_items(objs):
+    """After the bake, join the parts of each item (a desk, a bag, the board) into one
+    object, so the phone draws a handful of objects instead of about 80."""
+    groups = {}
+    for o in objs:
+        n = o.name
+        if n.startswith("desk_"):
+            key = "_".join(n.split("_")[:3])          # desk_left_1
+        elif n.startswith("bag_"):
+            key = "_".join(n.split("_")[:2])          # bag_blue
+        elif n.startswith(("board_", "chalk_", "duster_")):
+            key = "chalkboard"
+        else:
+            continue
+        groups.setdefault(key, []).append(o)
+    for key, parts in groups.items():
+        bpy.ops.object.select_all(action="DESELECT")
+        for o in parts:
+            o.select_set(True)
+        bpy.context.view_layer.objects.active = parts[0]
+        bpy.ops.object.join()
+        joined = bpy.context.view_layer.objects.active
+        joined.name = key
+        joined.data.name = key
+    print("JOINED", len(groups), "items")
+
+
 def main():
     statics, floor, wall = build()
     props = add_uv2(statics, floor, wall)
     tris = sum(sum(len(p.vertices) - 2 for p in o.data.polygons) for o in statics)
     print("TRIANGLES", tris)
     bake_ao([("floor", [floor], AO_SIZE), ("wall", [wall], 1024), ("props", props, AO_SIZE)])
+    join_items(statics)
     for img in bpy.data.images:
         if img.filepath_raw:
             img.filepath = img.filepath_raw

@@ -18,25 +18,32 @@ The 3D room behind every screen. Made in Blender.
 
 **Idle chalkboard:** class and subject, date, thought for the day, homework list, a small score. Write our own text.
 
+## How it is built
+
+- Run `blender -b --python blender/build_classroom.py` (about 5 minutes). It writes `blender/classroom.blend`, the textures in `game/room/textures/` and `game/room/classroom.glb`. Edit the script, not the .blend.
+- `game/room/classroom.tscn` holds the model, the sun, the fill light, the camera and the chalkboard. Chalkboard text lives in `game/room/chalkboard.gd`; `set_score()` writes a match score on the board.
+- Camera matched to the reference picture: position (0, 9.36, 5.26), 57.25° down, 66.86° wide. Sun from the left, 55° up.
+- About 4,500 triangles.
+
 ## To-do
 
-- [ ] Block out the room with simple boxes and match the camera first
-- [ ] Model desks, legs, bags, board, tray, chalk and duster
-- [ ] Textures for wall, tile and wood, made by us or under a free licence
-- [ ] One sunlight with long shadows, plus soft fill light
-- [ ] Bake lighting for parts that never move
-- [ ] Export GLB and check in Godot
+- [x] Block out the room with simple boxes and match the camera first
+- [x] Model desks, legs, bags, board, tray, chalk and duster
+- [x] Textures for wall, tile and wood, made by us or under a free licence
+- [x] One sunlight with long shadows, plus soft fill light
+- [x] Bake lighting for parts that never move (ambient occlusion only; the sun stays live)
+- [x] Export GLB and check in Godot
 
 ## Done when
 
 - [ ] Side by side with the reference, shapes, colours and shadows feel the same
-- [ ] The whole room is under 60,000 triangles and holds 60 fps on the test phone
+- [ ] The whole room is under 60,000 triangles (yes, about 4,500) and holds 60 fps on the test phone (not tested yet)
 
 ## Close this page
 
-- [ ] Checked against the reference image or the live site
+- [x] Checked against the reference image or the live site
 - [ ] Works on a real phone
-- [ ] New files added to [[File Register]]
-- [ ] Doubts and answers added to [[Decisions and Doubts]]
-- [ ] Entry written in [[Record]]
+- [x] New files added to [[File Register]]
+- [x] Doubts and answers added to [[Decisions and Doubts]]
+- [x] Entry written in [[Record]]
 - [ ] [[Status]] changed to **done**

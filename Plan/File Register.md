@@ -98,12 +98,12 @@ For looking at only. Never copy these into the game.
 |---|---|---|---|---|
 | `.gitattributes` | Git LFS tracking for art, sound and fonts (not the Plan images) | [[Setup]] | Claude | 25 Dec 2026 |
 | `game/project.godot` | project settings: name, Mobile renderer, Jolt (contact cache off), 240 Hz, gravity 98, layers, stretch | [[Project Structure]] | Claude | 25 Dec 2026 |
-| `game/main.tscn` | start scene: holds the 3D `Room` and opens the first screen | [[Project Structure]] | Claude | 25 Dec 2026 |
+| `game/main.tscn` | start scene: the classroom, the placeholder desk, and the first screen | [[Project Structure]] | Claude | 25 Dec 2026 |
 | `game/main.gd` | opens the first screen | [[Project Structure]] | Claude | 25 Dec 2026 |
 | `game/autoload/app.gd` | App autoload: screen switcher on a layer above the classroom; applies ScreenFit on resize | [[Project Structure]] | Claude | 25 Dec 2026 |
 | `game/screens/empty_screen.tscn` | placeholder first screen | [[Project Structure]] | Claude | 25 Dec 2026 |
 | `game/tests/test_runner.gd` | headless test runner; also runs every `test_*` in `tests/suites/` (349 checks in all); exits 1 when any test fails or a suite does not load | [[Project Structure]] | Claude | 25 Dec 2026 |
-| `game/*/.gitkeep`, `blender/.gitkeep` | keep empty folders in Git (removed from `match/`, `data/pens/`, `fonts/` and `ui/`, which now have files) | [[Project Structure]] | Claude | 25 Dec 2026 |
+| `game/*/.gitkeep`, `blender/.gitkeep` | keep empty folders in Git (removed from `match/`, `data/pens/`, `fonts/`, `ui/`, `room/` and `blender/`, which now have files) | [[Project Structure]] | Claude | 25 Dec 2026 |
 | `game/match/pen_data.gd` | PenData resource: one pen's size, shape and physics | [[Pen Physics]] | Claude | 25 Dec 2026 |
 | `game/match/pen.gd`, `pen.tscn` | a pen: builds shapes from PenData; flick, roll damp, settling, limits | [[Pen Physics]] | Claude | 25 Dec 2026 |
 | `game/match/pen_physics.gd` | shared physics numbers: desk, stopped and out limits, flick strength | [[Pen Physics]] | Claude | 25 Dec 2026 |
@@ -135,6 +135,14 @@ For looking at only. Never copy these into the game.
 | `game/ui/screen_fit.gd` | ScreenFit: 2D base size for portrait and landscape, safe area, 48 dp size | [[Look and Feel]] | Claude | 25 Dec 2026 |
 | `game/ui/gallery.gd`, `gallery.tscn` | gallery of every component: `godot res://ui/gallery.tscn` | [[Look and Feel]] | Claude | 25 Dec 2026 |
 | `game/tests/suites/test_look.gd` | Look and Feel tests (109 checks) | [[Look and Feel]] | Claude | 25 Dec 2026 |
+| `game/room/classroom.glb` | the classroom model, exported by `blender/build_classroom.py` (do not edit by hand) | [[Classroom]] | Claude | 26 Dec 2026 |
+| `game/room/classroom_*.png` | textures Godot takes out of the GLB on import | [[Classroom]] | Claude | 26 Dec 2026 |
+| `game/room/textures/*.png` | the Blender script's texture output (ignored by Godot through `.gdignore`) | [[Classroom]] | Claude | 26 Dec 2026 |
+| `game/room/classroom_import.gd` | import step: points the baked AO at UV2 | [[Classroom]] | Claude | 26 Dec 2026 |
+| `game/room/classroom.tscn` | the room: model, sun, fill light, camera, chalkboard | [[Classroom]] | Claude | 26 Dec 2026 |
+| `game/room/chalkboard.gd`, `chalkboard.tscn` | chalkboard writing: date, thought for the day, homework, score | [[Classroom]] | Claude | 26 Dec 2026 |
+| `game/tests/suites/test_classroom.gd` | Classroom tests (18 checks) | [[Classroom]] | Claude | 26 Dec 2026 |
+| `.gitignore` | ignores Blender backup files (`*.blend1`) | [[Classroom]] | Claude | 26 Dec 2026 |
 | `game/.gitignore` | ignores `.godot/` and builds | [[Setup]] | Claude | 25 Dec 2026 |
 | `game/CREDITS.md` | source and licence of outside files | [[Setup]] | Claude | 25 Dec 2026 |
 
@@ -142,3 +150,5 @@ For looking at only. Never copy these into the game.
 
 | File | Exported to | Page | Added by | Date |
 |---|---|---|---|---|
+| `blender/build_classroom.py` | builds `classroom.blend` and `game/room/classroom.glb`: `blender -b --python blender/build_classroom.py` | [[Classroom]] | Claude | 26 Dec 2026 |
+| `blender/classroom.blend` | `game/room/classroom.glb` (backups `*.blend1` are ignored by Git) | [[Classroom]] | Claude | 26 Dec 2026 |

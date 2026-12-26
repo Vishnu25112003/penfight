@@ -19,13 +19,14 @@ What was done, newest first. Back to [[Start Here]]. Add one entry each time a p
 
 ## Entries
 
-### Classroom (in progress, work stopped), 25 December 2026
+### Classroom (review), 26 December 2026
 - By: Claude
-- Finished: matched the camera to the reference picture from the four desk corners (camera at 0, 9.36, 5.26; 57° down; 60° tall field of view at 1039 x 914; error under 1 px). Measured from it: back wall at z = -12.24, and the sun comes from the left at about 55° up. Wrote `blender/build_classroom.py`, which builds the floor, wall, chalkboard with tray, chalk and duster, four side desks and two bags (about 4,400 triangles), makes our own textures (tiles, wall, wood, chalkboard, bag cloth) and bakes ambient occlusion
-- Files added or changed: `blender/build_classroom.py`, `game/room/textures/*.png`, Status
-- Tested on: this Linux machine. The script ran up to the occlusion bake; the run was stopped before the props bake and the GLB export
-- Compared with reference: not yet
-- Left to do or known problems: rerun `blender -b --python blender/build_classroom.py` to finish the bake and export `game/room/classroom.glb`. Then add `room/classroom.tscn` (sun, fill light, chalkboard text, camera), put it in `main.tscn`, compare with the reference, and fill in File Register and Decisions. `ao_props.png` does not exist yet
+- Finished: the room behind every screen. `blender/build_classroom.py` builds everything from nothing in about 5 minutes: floor, back wall, chalkboard with frame, tray, two chalks and a duster, four side desks with black frames and shelves, a blue and a red bag. Our own generated textures (tiles, wall, wood, slate, bag cloth). Ambient occlusion baked in Cycles onto a second UV set and used by Godot for the fill light. Parts are joined into one object per item after the bake. `room/classroom.tscn` adds the sun, fill light, the camera and the chalkboard writing (`room/chalkboard.gd`: class, subject, today's date, thought for the day, homework, monitor and a score, all our own text). `main.tscn` now shows the room with the placeholder desk
+- Camera: fitted to the four desk corners of the reference picture (error under 1 px): position (0, 9.36, 5.26), 57.25° down, 66.86° wide field of view kept across the screen width. The wall (z = -12.24), board and sun (from the left, 55° up) were measured from the same picture
+- Files added or changed: `blender/build_classroom.py`, `blender/classroom.blend`, `game/room/*`, `game/main.tscn`, `game/tests/suites/test_classroom.gd`, Classroom, Status, File Register, Decisions and Doubts
+- Tested on: this Linux machine. 369 checks pass, 18 of them new (room loads, under 60,000 triangles, AO on UV2, sun direction, desk corners land on the reference within 3 px, chalkboard date and score). Windowed shots at 1039 x 914 and 390 x 844. Joining parts cut the room from 174 to 81 draw calls; 356 fps on this machine
+- Compared with reference: yes, side by side and as a 50% overlay. Desk outline, floor grid, board, side desks, bags and the desk shadow line up. Differences: our floor is a little lighter and warmer; the board is slightly bigger; our bags are simpler shapes
+- Left to do or known problems: lights were tuned on this machine's OpenGL fallback, which lights differently from the phone's Mobile renderer, so check the look on the lead machine or a phone. Light is not fully baked: only ambient occlusion is, and the sun is live so pens get shadows. No phone test yet. The play desk is still the plain placeholder (Desk page). In portrait the desk fills about 48% of the width, with empty wall above; the Camera page sets the final framing
 
 ### Look and Feel (review), 25 December 2026
 - By: Claude
