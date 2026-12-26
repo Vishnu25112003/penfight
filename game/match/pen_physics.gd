@@ -4,6 +4,7 @@ extends RefCounted
 
 const DESK_TOP_Y := 0.0
 const DESK_SIZE := Vector2(5.5, 8.0)        # x = width, y = depth (world Z)
+const DESK_SIZE_WIDE := Vector2(8.5, 8.0)   # the desk for 4 to 6 players
 const DESK_THICKNESS := 0.3
 const FLOOR_Y := -7.5                         # 75 cm below the desk top
 

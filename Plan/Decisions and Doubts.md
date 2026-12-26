@@ -67,6 +67,9 @@ Back to [[Start Here]]. When a question is answered, write the answer and date h
 | Light levels were tuned on this machine's OpenGL fallback. The phone uses the Mobile renderer, which lights differently | Check the room on the lead machine or a phone and retune `room/classroom.tscn` | [[Phone Performance]] |
 | The reference camera has a 60° tall field of view, not the 40° the Camera page started with. We keep the width fixed (66.86° wide) so portrait phones show the whole desk at about 48% of the width | Camera page sets the final framing | [[Camera]] |
 | The room's sizes come from the reference picture: desk top 75 cm above the floor, back wall 1.2 m behind the desk, board low on the wall (its tray is about 20 cm above the floor). It looks right from our camera | Keep | [[Classroom]] |
+| The wide desk for 4 to 6 players is 8.5 x 8 (85 x 80 cm), as `PenPhysics.DESK_SIZE_WIDE`. A first guess | Try it when [[Match Desk]] adds 3 to 6 players | [[Match Desk]] |
+| Desk marks are a colour-only layer laid over the wood, so any desk can show any layout at no extra cost. They have no depth of their own, because Godot's detail layer would wipe out the wood's grain normals | Keep. If carved depth is wanted later, bake each layout into its own wood normal map | [[Desk]] |
+| The desk's legs and frame have no collision; only the top does. Pens falling off land on the floor | Keep | [[Desk]] |
 
 ## Answered
 

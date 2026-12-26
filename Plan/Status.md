@@ -24,7 +24,7 @@ One desk, two pens, and a flick that feels good. **Do not continue until the lea
 | [[Pen Physics]] | [[Project Structure]] | Claude | review |
 | [[Turn and Round Flow]] | [[Game Rules]], [[Project Structure]] | Claude | review |
 | [[Classroom]] | [[Project Structure]], [[Look and Feel]] | Claude | review |
-| [[Desk]] | [[Classroom]] | | not started |
+| [[Desk]] | [[Classroom]] | Claude | review |
 | [[Pens]] | [[Project Structure]] | | not started |
 | [[Test Plan]] | [[Project Structure]] | | not started |
 

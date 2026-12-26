@@ -19,6 +19,14 @@ What was done, newest first. Back to [[Start Here]]. Add one entry each time a p
 
 ## Entries
 
+### Desk (review), 26 December 2026
+- By: Claude
+- Finished: standard (5.5 x 8) and wide (8.5 x 8) desks with slightly rounded edges, a darker thick edge, an under-frame and black square-tube legs (448 triangles each, 4 draws). Our own wood textures at 2048 with roughness and normal maps. Carved marks, cup rings, ink blots and scratches as a separate layer, with two layouts for the standard desk and one for the wide desk. The `Desk` scene builds its collision box from the same size as the drawn top, and `desk_body.tscn` now uses it
+- Files added or changed: `blender/build_desk.py`, `blender/desk.blend`, `game/room/desk/*`, `game/room/desk.gd`, `game/room/desk.tscn`, `game/match/desk_body.tscn`, `game/match/pen_physics.gd` (`DESK_SIZE_WIDE`), `game/ui/motion.gd` (an empty tween with reduce motion), `game/tests/suites/test_desk.gd`, Desk, Status, File Register, Decisions and Doubts
+- Tested on: this Linux machine. 398 checks pass, 29 of them new: the drawn top matches the collision box to 2 mm on both desks; a pen whose balance point is 6 mm inside the drawn edge stays on and 6 mm past it falls, on both desks; marks swap and switch off; each desk has its own material. The 1,000-shot stress test is still clean (longest rest 4.09 s). Windowed shots from the game camera, a low close-up at the edge with two pens, and the wide desk
+- Compared with reference: yes. Desk colour now within a few points of the reference picture (middle of the desk: ours 171, 111, 51; reference 176, 125, 61). Front edge dark like the reference. Our marks are our own
+- Left to do or known problems: no phone test. The marks have no depth (colour only), because Godot's detail layer would replace the wood's normal map everywhere. The wide desk's size (8.5 x 8) is a first guess; Match Desk decides
+
 ### Classroom (review), 26 December 2026
 - By: Claude
 - Finished: the room behind every screen. `blender/build_classroom.py` builds everything from nothing in about 5 minutes: floor, back wall, chalkboard with frame, tray, two chalks and a duster, four side desks with black frames and shelves, a blue and a red bag. Our own generated textures (tiles, wall, wood, slate, bag cloth). Ambient occlusion baked in Cycles onto a second UV set and used by Godot for the fill light. Parts are joined into one object per item after the bake. `room/classroom.tscn` adds the sun, fill light, the camera and the chalkboard writing (`room/chalkboard.gd`: class, subject, today's date, thought for the day, homework, monitor and a score, all our own text). `main.tscn` now shows the room with the placeholder desk

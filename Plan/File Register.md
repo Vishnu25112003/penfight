@@ -108,7 +108,7 @@ For looking at only. Never copy these into the game.
 | `game/match/pen.gd`, `pen.tscn` | a pen: builds shapes from PenData; flick, roll damp, settling, limits | [[Pen Physics]] | Claude | 25 Dec 2026 |
 | `game/match/pen_physics.gd` | shared physics numbers: desk, stopped and out limits, flick strength | [[Pen Physics]] | Claude | 25 Dec 2026 |
 | `game/match/pen_watch.gd` | decides when pens have stopped and which are out | [[Pen Physics]] | Claude | 25 Dec 2026 |
-| `game/match/desk_body.tscn` | physics desk (5.5 x 8) and floor, with a plain placeholder look | [[Pen Physics]] | Claude | 25 Dec 2026 |
+| `game/match/desk_body.tscn` | the Desk plus the physics floor; used by the lab, tests and main scene | [[Pen Physics]] | Claude | 25 Dec 2026 |
 | `game/match/physics_lab.gd`, `physics_lab.tscn` | Pen Physics lab: two pens, flick through FlickAim, sliders, save | [[Pen Physics]] | Claude | 25 Dec 2026 |
 | `game/data/pens/*.tres` | one file per pen: first_bench, needle, rubber_raja, top_heavy, gel_gundu, steel_sir, triangle_crown | [[Pen Physics]] | Claude | 25 Dec 2026 |
 | `game/match/game_rules.gd` | the Game Rules as plain code: round end, replay, turn order, match length, rotation, opener setting | [[Game Rules]] | Claude | 25 Dec 2026 |
@@ -142,6 +142,11 @@ For looking at only. Never copy these into the game.
 | `game/room/classroom.tscn` | the room: model, sun, fill light, camera, chalkboard | [[Classroom]] | Claude | 26 Dec 2026 |
 | `game/room/chalkboard.gd`, `chalkboard.tscn` | chalkboard writing: date, thought for the day, homework, score | [[Classroom]] | Claude | 26 Dec 2026 |
 | `game/tests/suites/test_classroom.gd` | Classroom tests (18 checks) | [[Classroom]] | Claude | 26 Dec 2026 |
+| `game/room/desk.gd`, `desk.tscn` | Desk: wooden top with marks, frame, and a collision box the size of the drawn top; standard or wide | [[Desk]] | Claude | 26 Dec 2026 |
+| `game/room/desk/desk.glb`, `desk_wide.glb` | desk models, exported by `blender/build_desk.py` | [[Desk]] | Claude | 26 Dec 2026 |
+| `game/room/desk/wood_albedo.png`, `wood_rough.png`, `wood_normal.png` | desk wood textures (2048) | [[Desk]] | Claude | 26 Dec 2026 |
+| `game/room/desk/marks_standard_1.png`, `marks_standard_2.png`, `marks_wide_1.png` | desk marks layouts (with alpha) | [[Desk]] | Claude | 26 Dec 2026 |
+| `game/tests/suites/test_desk.gd` | Desk tests (29 checks) | [[Desk]] | Claude | 26 Dec 2026 |
 | `.gitignore` | ignores Blender backup files (`*.blend1`) | [[Classroom]] | Claude | 26 Dec 2026 |
 | `game/.gitignore` | ignores `.godot/` and builds | [[Setup]] | Claude | 25 Dec 2026 |
 | `game/CREDITS.md` | source and licence of outside files | [[Setup]] | Claude | 25 Dec 2026 |
@@ -151,4 +156,6 @@ For looking at only. Never copy these into the game.
 | File | Exported to | Page | Added by | Date |
 |---|---|---|---|---|
 | `blender/build_classroom.py` | builds `classroom.blend` and `game/room/classroom.glb`: `blender -b --python blender/build_classroom.py` | [[Classroom]] | Claude | 26 Dec 2026 |
+| `blender/build_desk.py` | builds `desk.blend`, both desk models and their textures: `blender -b --python blender/build_desk.py` | [[Desk]] | Claude | 26 Dec 2026 |
+| `blender/desk.blend` | `game/room/desk/desk.glb`, `desk_wide.glb` | [[Desk]] | Claude | 26 Dec 2026 |
 | `blender/classroom.blend` | `game/room/classroom.glb` (backups `*.blend1` are ignored by Git) | [[Classroom]] | Claude | 26 Dec 2026 |

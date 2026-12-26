@@ -30,9 +30,9 @@ static func press(c: Control) -> Tween:
 ## A card arriving: grows from slightly small with a little overshoot.
 static func pop_in(c: Control) -> Tween:
 	_prepare(c)
-	var tw := c.create_tween()
 	if reduce_motion:
 		return fade_in(c)
+	var tw := c.create_tween()
 	c.modulate.a = 0.0
 	c.offset_transform_scale = Vector2(0.85, 0.85)
 	tw.set_parallel(true)
