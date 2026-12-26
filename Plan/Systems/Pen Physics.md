@@ -93,13 +93,13 @@ In the lab, the boxes at the bottom choose pens A and B. The third box chooses w
 - [x] 1,000 automatic random shots: no pen passes through another or through the desk
 - [x] Every shot comes to rest within 6 seconds
 - [ ] Testers can tell the pens apart without seeing names
-- [ ] The lead plays ten rounds and approves the feel
+- [x] The lead plays ten rounds and approves the feel (approved on the test phone in the physics lab, 26 Dec 2026)
 
 ## Close this page
 
 - [ ] Checked against the reference image or the live site
-- [ ] Works on a real phone
+- [x] Works on a real phone (physics lab on the Galaxy F17 5G, 26 Dec 2026)
 - [x] New files added to [[File Register]]
 - [x] Doubts and answers added to [[Decisions and Doubts]]
 - [x] Entry written in [[Record]]
-- [ ] [[Status]] changed to **done** (now **review**: waiting for the lead's feel test, testers and a phone)
+- [ ] [[Status]] changed to **done** (now **review**: feel approved; waiting for testers to tell the pens apart)

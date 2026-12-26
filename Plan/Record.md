@@ -19,6 +19,14 @@ What was done, newest first. Back to [[Start Here]]. Add one entry each time a p
 
 ## Entries
 
+### Foundation approved, 26 December 2026
+- By: the lead, with Claude
+- Finished: the lead played the physics lab on the test phone and approved the feel. Foundation stage approved; the Local game stage starts with [[Match Desk]]
+- Files added or changed: `game/match/physics_lab.gd` (finds the pens in exported builds), Pen Physics, Status
+- Tested on: the Galaxy F17 5G
+- Compared with reference: not needed
+- Left to do or known problems: Pen Physics still wants testers to tell the pens apart without names
+
 ### Setup (done), 26 December 2026
 - By: Claude
 - Finished: the last Setup check, a real Android phone, passed (Galaxy F17 5G; see the Classroom baked shadows entry). Every Setup to-do is ticked
