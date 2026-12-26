@@ -10,6 +10,8 @@ signal shot_started(player: int)
 signal pen_knocked(player: int)
 ## A round was won or replayed. entry is the MatchRules history entry.
 signal round_over(entry: Dictionary)
+## The pens stopped after a flick; fell lists the players whose pens went off.
+signal shot_finished(fell: Array[int])
 signal match_over(winner: int)
 signal aim_allowed_changed(allowed: bool)
 
@@ -33,6 +35,7 @@ var room: Classroom
 var camera: DeskCamera
 var desk: Desk
 var aim: FlickAim
+var sounds: MatchSounds
 ## Seconds since the match began, not counting time when paused.
 var clock := 0.0
 var paused := false:
@@ -83,6 +86,11 @@ func begin(the_world: Node3D, the_aim: FlickAim, the_setup: MatchSetup, saved :=
 		_pens_root.add_child(pen)
 		pen.band_color = setup.colors[p]
 		pens.append(pen)
+
+	sounds = MatchSounds.new()
+	sounds.name = "MatchSounds"
+	add_child(sounds)
+	sounds.setup(self)
 
 	aim.camera = camera
 	aim.pens = pens
@@ -317,6 +325,7 @@ func _shot_finished() -> void:
 			fell.append(p)
 	var before := rules.history.size()
 	rules.pens_stopped(fell, clock)
+	shot_finished.emit(fell)
 	match rules.state:
 		MatchRules.State.AIM:
 			_announce_turn(false)

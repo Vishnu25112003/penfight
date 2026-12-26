@@ -169,6 +169,12 @@ For looking at only. Never copy these into the game.
 | `game/screens/pause_menu.gd` | PauseMenu: the pause card (round, player tiles with score and round marks, back, play this round again, sound, leave) | [[Pause Menu]] | Claude | 26 Dec 2026 |
 | `game/screens/saved_match.tscn`, `saved_match_screen.gd` | "Not over yet": score, whose flick, Carry on and new match (stand-in until Local Players and Home Screen) | [[Pause Menu]] | Claude | 26 Dec 2026 |
 | `game/tests/suites/test_pause_menu.gd` | Pause Menu tests (card, freeze and resume, play this round again, sound, leave and carry on, mid-shot leave, losing focus, online, saved card, broken file) | [[Pause Menu]] | Claude | 26 Dec 2026 |
+| `sound_src/make_sounds.py` | makes every game sound (numpy and scipy, fixed seed) into `game/sound/` | [[Sound]] | Claude | 26 Dec 2026 |
+| `game/sound/*.wav` | the 49 sounds: flick, pen_hit_soft, pen_hit_hard, desk_tap, floor_fall, paper (4 each); chalk, stamp, tin, cheer, groan, ooh, whispers (3 each); slide_loop, fan_loop, voices_loop, school_bell | [[Sound]] | Claude | 26 Dec 2026 |
+| `game/default_bus_layout.tres` | sound buses Room, Game and Crowd | [[Sound]] | Claude | 26 Dec 2026 |
+| `game/autoload/sound.gd` | autoload Sound: plays sounds without repeats, loudness from strength, loops, bus switches | [[Sound]] | Claude | 26 Dec 2026 |
+| `game/match/match_sounds.gd` | MatchSounds: hits, slide, flick and crowd during a match | [[Sound]] | Claude | 26 Dec 2026 |
+| `game/tests/suites/test_sound.gd` | Sound tests (buses, files, repeats, loudness, switches, hits, slide, crowd, chalk, close calls, bell, paper, room) | [[Sound]] | Claude | 26 Dec 2026 |
 | `.gitignore` | ignores Blender backup files (`*.blend1`) | [[Classroom]] | Claude | 26 Dec 2026 |
 | `game/.gitignore` | ignores `.godot/` and builds | [[Setup]] | Claude | 25 Dec 2026 |
 | `game/CREDITS.md` | source and licence of outside files | [[Setup]] | Claude | 25 Dec 2026 |

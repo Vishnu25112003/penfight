@@ -69,9 +69,27 @@ func apply_data() -> void:
 	sleeping = false
 
 
+## Something was hit: other is the body (a Pen, the desk, the floor), strength the
+## change of speed it caused (units/s), at the contact point. Only reported when
+## report_impacts is on (sounds use it).
+signal impact(other: Object, strength: float, at: Vector3)
+## A pen resting or sliding pushes about 0.5 into the desk each step; hits are above this.
+const IMPACT_MIN := 1.0
+## Turn on to get `impact` and `touching_desk` (needs contact reports, which cost a little).
+var report_impacts := false:
+	set(v):
+		report_impacts = v
+		contact_monitor = v
+		max_contacts_reported = 6 if v else 0
+## True when the pen touched the desk top in the last physics step (with report_impacts).
+var touching_desk := false
+
+
 func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 	if data == null:
 		return
+	if report_impacts:
+		_report_contacts(state)
 	var w := state.angular_velocity
 	if data.roll_damp > 0.0:
 		var axis := state.transform.basis.x.normalized()
@@ -95,6 +113,20 @@ func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 		w *= keep
 	state.angular_velocity = w.limit_length(PenPhysics.MAX_SPIN)
 	state.linear_velocity = v.limit_length(PenPhysics.MAX_SPEED)
+
+
+func _report_contacts(state: PhysicsDirectBodyState3D) -> void:
+	touching_desk = false
+	var strongest := {}
+	for i in state.get_contact_count():
+		var other := state.get_contact_collider_object(i)
+		if other is CollisionObject3D and (other as CollisionObject3D).collision_layer & PenPhysics.LAYER_DESK:
+			touching_desk = true
+		var s := state.get_contact_impulse(i).length() / maxf(data.mass, 0.01)
+		if s >= IMPACT_MIN and s > strongest.get(other, [0.0])[0]:
+			strongest[other] = [s, state.get_contact_collider_position(i)]
+	for other in strongest:
+		impact.emit(other, strongest[other][0], strongest[other][1])
 
 
 ## Pushes the pen at a point on the desk. The push moves the pen as if through

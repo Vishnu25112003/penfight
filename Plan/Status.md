@@ -8,7 +8,7 @@ The one place that shows where the project stands. Back to [[Start Here]].
 Use only these words: **not started**, **in progress**, **blocked**, **review**, **done**.
 
 **Current stage:** Local game
-**Last updated:** 26 December 2026, Pause Menu is done: pause, play this round again, sound off, leave and carry on, all working on the phone. Match Desk is done (the lead played a full match on the phone). The lead approved the feel and the Foundation stage. Setup is done. Test Plan is in review (automatic tests done; the by-hand phone checks run before each release). Pens is in review (the lead can still change the designs and names); phones now run at 60 fps. Earlier, 25 December 2026: Flick and Aim is in review (first-time players, phone, camera framing). Turn and Round Flow is in review (phone check only). Game Rules is in review: the lead needs to confirm the choices. Pen Physics is in review: it needs the lead's feel test and a phone. Setup is waiting only on the Android checks on the lead machine
+**Last updated:** 26 December 2026, Sound is in review: every sound is in and playing on the phone; the lead needs to listen at half volume, and real recordings of pens on a desk can replace the made ones later. Pause Menu is done: pause, play this round again, sound off, leave and carry on, all working on the phone. Match Desk is done (the lead played a full match on the phone). The lead approved the feel and the Foundation stage. Setup is done. Test Plan is in review (automatic tests done; the by-hand phone checks run before each release). Pens is in review (the lead can still change the designs and names); phones now run at 60 fps. Earlier, 25 December 2026: Flick and Aim is in review (first-time players, phone, camera framing). Turn and Round Flow is in review (phone check only). Game Rules is in review: the lead needs to confirm the choices. Pen Physics is in review: it needs the lead's feel test and a phone. Setup is waiting only on the Android checks on the lead machine
 
 ## Foundation
 
@@ -50,7 +50,7 @@ A complete 2 to 6 player game on one phone. This is the first release.
 | [[Info Pages]] | [[Home Screen]] | | not started |
 | [[Camera]] | [[Classroom]], [[Desk]] | Claude | review |
 | [[Save]] | [[Project Structure]] | | not started |
-| [[Sound]] | [[Project Structure]] | | not started |
+| [[Sound]] | [[Project Structure]] | Claude | in review |
 | [[Faces]] | [[Look and Feel]] | | not started |
 | [[Paper and Icons]] | [[Look and Feel]] | | not started |
 | [[Phone Performance]] | [[Match Desk]] | | not started |

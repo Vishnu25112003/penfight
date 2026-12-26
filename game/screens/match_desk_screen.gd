@@ -75,6 +75,8 @@ func _ready() -> void:
 	aim.aim_cancelled.connect(_on_aim_cancelled)
 	desk.begin(world, aim, setup, resume)
 	_update_board()
+	if resume.is_empty():
+		Sound.play(&"school_bell")
 	if resume.is_empty() and not seen(FIRST_CARD):
 		_show_first_card()
 	_layout()
@@ -222,6 +224,7 @@ func _on_round_over(entry: Dictionary) -> void:
 func _on_match_over(winner: int) -> void:
 	MatchSave.clear()
 	_update_board()
+	Sound.play(&"stamp")
 	var wins := desk.rules.round_wins
 	var others: Array[String] = []
 	for p in wins.size():
@@ -287,7 +290,7 @@ func _show_menu() -> void:
 	if not setup.online:
 		get_tree().paused = true
 	var menu := PauseMenu.new()
-	menu.build(desk, not AudioServer.is_bus_mute(0))
+	menu.build(desk, Sound.is_all_on())
 	menu.custom_minimum_size = Vector2(minf(size.x - EDGE * 4, 900), 0)
 	menu.back_pressed.connect(_menu_back)
 	menu.replay_pressed.connect(_menu_replay)
@@ -311,8 +314,10 @@ func _menu_replay() -> void:
 
 
 func _menu_sound() -> void:
-	AudioServer.set_bus_mute(0, not AudioServer.is_bus_mute(0))
-	pause_menu.set_sound_on(not AudioServer.is_bus_mute(0))
+	Sound.set_all_on(not Sound.is_all_on())
+	pause_menu.set_sound_on(Sound.is_all_on())
+	if Sound.is_all_on():
+		Sound.play(&"tin")
 
 
 ## Keeps the match and goes to the "not over yet" card.
@@ -391,6 +396,7 @@ func _open_card(panel: Control, focus: Control) -> void:
 	add_child(panel)
 	card = panel
 	desk.block_aim(true)
+	Sound.play(&"paper")
 	_layout()
 	Motion.pop_in(panel)
 	focus.grab_focus.call_deferred()

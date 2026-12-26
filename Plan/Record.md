@@ -19,6 +19,14 @@ What was done, newest first. Back to [[Start Here]]. Add one entry each time a p
 
 ## Entries
 
+### Sound (in review), 26 December 2026
+- By: Claude
+- Finished: three buses (Room, Game, Crowd); 49 sounds made by our own script (flick, pen hits soft and hard, desk taps, floor falls, slide, chalk, paper, stamp, tin, cheer, groan, ooh, whispers, fan, the class outside, the bell), at least 4 versions of every hit; hit loudness follows how hard the hit was; the slide follows the fastest pen; never the same version twice in a row; the class cheers, groans and goes "ooh" at close calls; chalk, paper, stamp, bell and the room
+- Files added or changed: `sound_src/make_sounds.py`, `game/sound/*.wav` (49), `game/default_bus_layout.tres`, `game/autoload/sound.gd`, `game/match/match_sounds.gd`, `game/match/pen.gd` (hit reports), `game/match/match_desk.gd` (`shot_finished`, sounds child), `game/screens/match_desk_screen.gd`, `game/room/chalkboard.gd`, `game/main.gd`, `game/project.godot`, `game/tests/suites/test_sound.gd`, `game/tests/test_runner.gd` (run named suites only), `game/CREDITS.md`, Sound, Status, File Register, Decisions and Doubts
+- Tested on: this Linux machine (764 checks pass, 66 new: buses and files, no repeats, loudness, switches, silence at rest, a drop, pen on pen counted once, slide on and off, cheer, groan, one floor fall, chalk, close call, bell, paper, room) and the phone (the game's sound stream runs and is not muted, 60 fps, no errors)
+- Compared with reference: the site has a bell, a cheer and a boo; ours has those (the groan is our boo) and more
+- Left to do or known problems: I cannot hear, so the lead must listen on the phone at half volume. The crowd voices are the weakest made sounds; real recordings (pens on a desk, a few people cheering) would be better, as the page asks
+
 ### Pause Menu (done), 26 December 2026
 - By: Claude
 - Finished: the pause card from ≡: "paused" and "round 1 · first to 3", a tile per player with portrait, score, round marks, name and "to flick", red "Back to the desk", "play this round again", "sound off", "leave the desk" in red and "The match is kept on this phone." The game freezes while it is open and carries on exactly. Play this round again resets only the round. The match is kept at every turn start, between rounds, when the card opens and when the app loses focus; leaving shows "Not over yet" with "Carry on" and "new match", and the game opens there while a match is kept. Losing focus opens the card. Online matches neither freeze nor replay a round

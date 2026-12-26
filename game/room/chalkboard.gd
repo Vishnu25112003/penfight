@@ -46,6 +46,9 @@ func _ready() -> void:
 ## The board during a match: each player's name over a big chalk score, and one line
 ## under them ("first to 3", "player 1 needs one more"). Names and scores sit in columns.
 func show_match(names: PackedStringArray, scores: Array[int], line: String) -> void:
+	# A new mark in chalk when a score goes up on the same match.
+	if _match.visible and names == match_names and scores != match_scores:
+		Sound.play(&"chalk")
 	match_names = names.duplicate()
 	match_scores = scores.duplicate()
 	match_line = line

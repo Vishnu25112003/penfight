@@ -47,6 +47,10 @@ func _initialize() -> void:
 func _run_suites() -> void:
 	var files := Array(DirAccess.get_files_at(SUITES_DIR)).filter(func(f: String) -> bool: return f.ends_with(".gd"))
 	files.sort()
+	# `-- test_sound` after the command runs only the suites named.
+	var only := OS.get_cmdline_user_args()
+	if not only.is_empty():
+		files = files.filter(func(f: String) -> bool: return f.get_basename() in only)
 	for f: String in files:
 		var script := load(SUITES_DIR + f) as GDScript
 		if script == null or not script.can_instantiate():

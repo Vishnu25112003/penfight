@@ -22,6 +22,10 @@ Back to [[Start Here]]. When a question is answered, write the answer and date h
 
 | Decision | Date |
 |---|---|
+| Sounds are made by our own script (`sound_src/make_sounds.py`) for now; real recordings replace them when somebody records pens on a desk | 26 December 2026 |
+| Sounds are not placed left and right in 3D: a phone speaker is nearly mono, and plain sounds are cheaper. Can change later | 26 December 2026 |
+| The pause menu's "sound off" mutes everything; the three bus switches go in Home Menu | 26 December 2026 |
+| The groan is our version of the site's boo (a groan suits a classroom better) | 26 December 2026 |
 | The game is called **Pen Fighters**. The lead supplies the logo later | 25 December 2026 |
 | No real brands anywhere. We use our own pen names and designs | 25 December 2026 |
 | Match the reference format as exactly as possible, with everything in it made by us | 25 December 2026 |
