@@ -39,6 +39,8 @@ var card: Control
 var tip: Control
 ## The big moments over the desk (knockout, round won, match point, match won).
 var moments: MatchMoments
+## The sheet after a won match.
+var result: ResultSheet
 
 var _opens := false
 var _status := ""                  # chit text after a round, instead of the turn
@@ -69,7 +71,7 @@ func _ready() -> void:
 	moments.name = "MatchMoments"
 	moments.process_mode = Node.PROCESS_MODE_PAUSABLE
 	add_child(moments)
-	moments.match_won_finished.connect(_show_win_card)
+	moments.match_won_finished.connect(_show_result)
 	desk = MatchDesk.new()
 	desk.name = "MatchDesk"
 	desk.process_mode = Node.PROCESS_MODE_PAUSABLE
@@ -171,6 +173,7 @@ func _layout() -> void:
 		flick_label.size = flick_label.get_combined_minimum_size()
 		flick_label.position = at - Vector2(flick_label.size.x * 0.5, flick_label.size.y)
 
+	_place_result()
 	if card:
 		card.size = card.get_combined_minimum_size()
 		card.position = (view - card.size) * 0.5
@@ -277,7 +280,7 @@ func _on_match_over(winner: int) -> void:
 	for c in [left_column, right_column, chit]:
 		c.visible = false
 	var far := desk.camera.unproject_position(Vector3(0, 0, -desk.desk.size.y * 0.5)) if desk.camera else size * 0.3
-	moments.match_won(setup.names[winner], "-".join(_score_parts(winner)), desk.pens[winner], desk.camera,
+	moments.match_won(setup.names[winner], setup.colors[winner], "-".join(_score_parts(winner)), desk.pens[winner], desk.camera,
 		_desk_point() + Vector2(0, size.y * 0.04), far + Vector2(0, size.y * 0.01))
 
 
@@ -291,12 +294,49 @@ func _score_parts(winner: int) -> Array[String]:
 	return parts
 
 
-## After the match-won moment: the card with the winner (until the Result Screen page).
-func _show_win_card() -> void:
-	var winner := desk.rules.match_winner()
-	if winner < 0 or card != null:
+## After the match-won moment: the result sheet slides up from the bottom.
+func _show_result() -> void:
+	if desk.rules.match_winner() < 0 or result != null:
 		return
-	_show_card("%s wins" % setup.names[winner], " - ".join(_score_parts(winner)), "new match", _new_match, "", Callable())
+	var sheet := ResultSheet.new()
+	sheet.name = "ResultSheet"
+	var insets := ScreenFit.safe_insets(get_window())
+	var width := minf(size.x - EDGE * 2 - insets.x - insets.z, 1500.0)
+	sheet.build(desk, width, size.y)
+	add_child(sheet)
+	result = sheet
+	sheet.rematch_pressed.connect(_rematch)
+	sheet.review_pressed.connect(func() -> void: App.show_screen(ResultSheet.REVIEW_SCREEN))
+	sheet.link_pressed.connect(func(s: StringName) -> void: App.show_screen(s))
+	_place_result()
+	Motion.slide_in(sheet, Vector2(0, sheet.size.y + 80))
+	Sound.play(&"paper")
+	sheet.rematch_button.grab_focus.call_deferred()
+
+
+func _place_result() -> void:
+	if result == null:
+		return
+	var insets := ScreenFit.safe_insets(get_window())
+	result.size = Vector2(result.custom_minimum_size.x, result.get_combined_minimum_size().y)
+	result.position = Vector2((size.x - result.size.x) * 0.5, size.y - insets.w - result.size.y)
+	moments.fit_above(result.position.y)
+
+
+## Same players and pens; the next player along opens round 1.
+func rematch_setup() -> MatchSetup:
+	var next := MatchSetup.new()
+	next.names = setup.names.duplicate()
+	next.colors = setup.colors.duplicate()
+	next.pen_ids = setup.pen_ids.duplicate()
+	next.opener = (desk.rules.first_opener + 1) % setup.player_count()
+	return next
+
+
+func _rematch() -> void:
+	MatchSave.clear()
+	App.next_match = rematch_setup()
+	App.show_screen(&"match_desk")
 
 
 func _update_board() -> void:
@@ -320,16 +360,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 	elif was == &"match_won":
 		get_viewport().set_input_as_handled()
-
-
-func _new_match() -> void:
-	MatchSave.clear()
-	var next := MatchSetup.new()
-	next.names = setup.names
-	next.colors = setup.colors
-	next.pen_ids = setup.pen_ids
-	App.next_match = next
-	App.show_screen(&"match_desk")
 
 
 func _exit_tree() -> void:

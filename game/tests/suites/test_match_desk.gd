@@ -188,12 +188,10 @@ func test_full_match_ends_with_card() -> bool:
 	t.check(winners == [0], "match_over names player 1")
 	t.check(screen.card == null and screen.moments.playing == &"match_won", "the match-won moment plays first")
 	for i in 240 * 3:
-		if screen.card != null:
+		if screen.result != null:
 			break
 		await t.process_frame
-	t.check(screen.card != null and screen.card.find_child("MainButton", true, false) != null, "a card shows the winner")
-	var heading := screen.card.find_children("*", "Label", true, false)[0] as Label
-	t.check_eq(heading.text, "player 1 wins", "card heading")
+	t.check(screen.result != null and screen.result.rematch_button != null, "the result sheet comes up with Rematch")
 	var board := desk.room.get_node("Chalkboard") as Chalkboard
 	t.check(board.match_scores == [3, 0] and board.match_line == "player 1 takes the match", "board shows 3 - 0 and the winner")
 	m.vp.free()

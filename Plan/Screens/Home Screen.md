@@ -32,6 +32,7 @@ The main menu: a notebook page lying over the classroom.
 ## To-do
 
 - [ ] Build the page for phone portrait
+- [ ] Name the screen `screens/home_screen.tscn`: the [[Result Screen]] link appears by itself once it exists
 - [ ] Add the wide layout
 - [ ] Solo card reads real progress from Save
 - [ ] Local row shows a saved match and its score

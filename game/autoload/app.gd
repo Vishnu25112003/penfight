@@ -30,6 +30,11 @@ func _ready() -> void:
 	win.size_changed.connect(func() -> void: ScreenFit.apply(win))
 
 
+## True when res://screens/<screen_name>.tscn exists (links to pages not built yet stay hidden).
+func has_screen(screen_name: StringName) -> bool:
+	return ResourceLoader.exists(SCREENS_DIR + String(screen_name) + ".tscn")
+
+
 ## Shows res://screens/<screen_name>.tscn and frees the previous screen.
 ## Returns false if the screen does not exist.
 func show_screen(screen_name: StringName) -> bool:

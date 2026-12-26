@@ -22,6 +22,10 @@ Back to [[Start Here]]. When a question is answered, write the answer and date h
 
 | Decision | Date |
 |---|---|
+| Result badge order: came from behind, then last-round win, then clean sweep, then quick finish (6 flicks a round or fewer); "steady hand" when none fits | 26 December 2026 |
+| Rematch: the next player along opens round 1 | 26 December 2026 |
+| Result links (change pens, change players, leave the desk) and Match Review stay hidden until their screens exist, instead of dead buttons | 26 December 2026 |
+| Anton is a distance-field font, so the big tilted banners stay sharp at every size | 26 December 2026 |
 | Knockouts slow time to 0.3 for under half a second, as the plan says, though the site does not seem to; the OUT stamp, round score and struck-through board follow the site | 26 December 2026 |
 | Match point does not stop aiming; it is on screen for 1.4 s while the opener can already pull | 26 December 2026 |
 | The wait between rounds is 2.0 s (was 2.5) so no moment holds up play for more than 2 seconds | 26 December 2026 |

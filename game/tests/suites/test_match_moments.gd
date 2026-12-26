@@ -141,6 +141,8 @@ func test_match_won() -> bool:
 			await _next_round(desk)
 	t.check_eq(screen.moments.playing, &"match_won", "match won moment")
 	t.check("PLAYER 1" in _banner_text(screen.moments) and "WON 3-0" in _banner_text(screen.moments), "PLAYER 1 / WON 3-0")
+	var title := screen.moments.banner.find_child("Title", true, false) as Label
+	t.check_eq(title.get_theme_color("font_color"), screen.setup.colors[0], "the winner's name in their colour")
 	t.check(screen.moments.find_child("PaperPlanes", false, false) != null, "paper planes fly")
 	t.check(not screen.left_column.visible and not screen.right_column.visible and not screen.chit.visible, "the desk clears: no portraits, buttons or chit")
 	var board := desk.room.get_node("Chalkboard") as Chalkboard
@@ -150,9 +152,10 @@ func test_match_won() -> bool:
 	var pen := desk.pens[0]
 	var to_cam := desk.camera.global_position.distance_to(pen.global_position)
 	t.check(pen.global_position.y > start_y + 1.0 and to_cam < 9.0, "the winner's pen rises up to the camera")
-	t.check(screen.card == null, "no card yet")
+	t.check(screen.result == null, "no result sheet yet")
 	await _frames(MatchMoments.MATCH_WON_TIME)
-	t.check(screen.card != null, "the winner's card follows within 2 seconds")
+	t.check(screen.result != null, "the result sheet follows within 2 seconds")
+	t.check("PLAYER 1" in _banner_text(screen.moments), "the winner's name stays up over the sheet")
 	m.vp.free()
 	return true
 

@@ -19,6 +19,14 @@ What was done, newest first. Back to [[Start Here]]. Add one entry each time a p
 
 ## Entries
 
+### Result Screen (in review), 26 December 2026
+- By: Claude
+- Finished: after the match-won moment a torn paper sheet slides up: a badge and its line (came from behind, last-round win, clean sweep, quick finish, steady hand), the players and their rounds, a square per round in its winner's colour with the flicks under it, and Rematch (same players and pens, the next player opens). The winner's name over the desk is in their colour and stays above the sheet. Links and Match Review appear once their screens are built. Compact sheet for many players or short wide screens
+- Files added or changed: `game/screens/result_sheet.gd`, `game/screens/match_desk_screen.gd`, `game/screens/match_moments.gd`, `game/autoload/app.gd` (`has_screen`), `game/room/chalkboard.gd` (digits made early), `game/fonts/anton_regular.ttf.import` (distance field), `game/main.gd` (`worst_ms` in PERF), `game/tests/suites/test_result_screen.gd`, `test_match_desk.gd`, `test_match_moments.gd`, Result Screen, Phone Performance, Pen Picker, Local Players, Home Screen, Match Review, Status, File Register, Decisions and Doubts
+- Tested on: this Linux machine (880 checks pass, 78 new: badges, the recorded 3-2 match against the reference, rematch, links, 2/3/6 players on six screen shapes) and the phone (a match played by swipes ended on the sheet; Rematch started the next match with the other player opening)
+- Compared with reference: yes, `result.jpg`. Links and Match Review are left off until their pages exist
+- Left to do or known problems: frames around a knockout are slow on the phone (25-40 ms, some windows 32-47 fps); measured and not caused by this page or Match Moments; written on [[Phone Performance]]
+
 ### Match Moments (done), 26 December 2026
 - By: Claude, with the lead
 - Finished: the lead played a full match on the phone; it ended 3 - 2 with the board circling the winner and the win card

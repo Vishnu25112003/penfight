@@ -23,6 +23,7 @@ stage: Local game
 ## To-do
 
 - [ ] Build the card with 2 players by default
+- [ ] Name the screen `screens/local_players.tscn`: the [[Result Screen]] link appears by itself once it exists
 - [ ] Add and remove players, up to 6
 - [ ] Change the top line for the player count, using Game Rules
 - [ ] Pick six player colours that also differ for colour-blind players

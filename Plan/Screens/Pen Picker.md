@@ -23,6 +23,7 @@ The site offers 6 pens in local play. Two players may choose the same pen, and c
 ## To-do
 
 - [ ] Build the overview card
+- [ ] Name the screen `screens/pen_picker.tscn`: the [[Result Screen]] link appears by itself once it exists
 - [ ] Build the pen grid from the files in data/pens
 - [ ] Show weight, grip and slide as three small bars (our addition)
 - [ ] Give each player's pen coloured bands on the desk

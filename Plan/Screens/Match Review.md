@@ -24,6 +24,7 @@ Details of the finished match.
 
 - [x] Record flicks, time and reason for each round in match rules (done on [[Turn and Round Flow]]: `MatchRules.history` and `describe()`)
 - [ ] Build both tables
+- [ ] Name the screen `screens/match_review.tscn`: the [[Result Screen]] Match Review button appears by itself once it exists
 - [ ] Cut long text neatly, and show the full text on tap
 
 ## Done when

@@ -43,6 +43,18 @@ func _ready() -> void:
 	add_child(_match)
 	_parent = _idle
 	_build()
+	_warm_glyphs()
+
+
+## Draws the score digits and names once now, so the first score change does not stall
+## a frame (big glyphs are slow to make the first time, about 40 ms on the test phone).
+func _warm_glyphs() -> void:
+	var f := FONT as FontFile
+	if f == null:
+		return
+	f.render_range(0, Vector2i(200, 0), 0x30, 0x39)   # scores
+	for size in [80, 56]:                              # names, the line under them
+		f.render_range(0, Vector2i(size, 0), 0x20, 0x7E)
 
 
 ## The board during a match: each player's name over a big chalk score, and one line

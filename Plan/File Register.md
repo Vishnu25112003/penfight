@@ -177,6 +177,8 @@ For looking at only. Never copy these into the game.
 | `game/tests/suites/test_sound.gd` | Sound tests (buses, files, repeats, loudness, switches, hits, slide, crowd, chalk, close calls, bell, paper, room) | [[Sound]] | Claude | 26 Dec 2026 |
 | `game/screens/match_moments.gd` | MatchMoments: knockout slow motion, round score, match point, match won (pen lift, paper planes, banner) | [[Match Moments]] | Claude | 26 Dec 2026 |
 | `game/tests/suites/test_match_moments.gd` | Match Moments tests (timings, slow motion, OUT, round score, board marks, tap to skip, match point, match won, reduce motion) | [[Match Moments]] | Claude | 26 Dec 2026 |
+| `game/screens/result_sheet.gd` | ResultSheet: the paper sheet after a match (badge, players and rounds, round squares, links, Match Review, Rematch) | [[Result Screen]] | Claude | 26 Dec 2026 |
+| `game/tests/suites/test_result_screen.gd` | Result Screen tests (badges, the recorded 3-2 match, rematch, links, 2 to 6 players on six screen shapes) | [[Result Screen]] | Claude | 26 Dec 2026 |
 | `.gitignore` | ignores Blender backup files (`*.blend1`) | [[Classroom]] | Claude | 26 Dec 2026 |
 | `game/.gitignore` | ignores `.godot/` and builds | [[Setup]] | Claude | 25 Dec 2026 |
 | `game/CREDITS.md` | source and licence of outside files | [[Setup]] | Claude | 25 Dec 2026 |

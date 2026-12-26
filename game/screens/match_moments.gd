@@ -31,12 +31,27 @@ var banner: Control
 var _timer := 0.0
 var _slow_timer := 0.0
 var _lifted: Pen
+var _lift_camera: Camera3D
+var _lift_depth := 0.0
+var _lift_tween: Tween
+var _pen_at := Vector2.ZERO
+var _banner_tween: Tween
+var _fitted_to := INF
 var _planes: Control
 
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	# Make the banner letters now, not on the first knockout (Anton is a distance-field
+	# font, so one set serves every size).
+	var f := ANTON as FontFile
+	if f:
+		var size := Vector2i(f.msdf_size, 0)
+		f.render_range(0, size, 0x30, 0x39)    # digits
+		f.render_range(0, size, 0x41, 0x5A)    # capitals
+		f.render_range(0, size, 0x2D, 0x2D)    # -
+		f.render_range(0, size, 0xB7, 0xB7)    # ·
 
 
 func is_playing() -> bool:
@@ -121,23 +136,24 @@ func match_point(names: Array[String]) -> void:
 	Motion.stamp(box)
 
 
-## The winner's pen rises to the camera, paper planes fly, and "PLAYER 1 / WON 3-0".
-## match_won_finished follows after MATCH_WON_TIME (or a tap).
+## The winner's pen rises to the camera, paper planes fly, and "PLAYER 1 / WON 3-0" with
+## the name in the winner's colour. match_won_finished follows after MATCH_WON_TIME (or a
+## tap); the name and the pen stay up over the result sheet.
 ## at: where the banner goes; pen_at: where on screen the pen floats (the desk's far end).
-func match_won(winner_name: String, score_text: String, pen: Pen, camera: Camera3D, at: Vector2,
-		pen_at: Vector2) -> void:
+func match_won(winner_name: String, color: Color, score_text: String, pen: Pen, camera: Camera3D,
+		at: Vector2, pen_at: Vector2) -> void:
 	_clear()
 	playing = &"match_won"
 	_timer = MATCH_WON_TIME
 	var box := _box()
-	var title := _label(winner_name.to_upper(), _font_size(0.16), DARK, Palette.WHITE, 16)
+	var title := _label(winner_name.to_upper(), _font_size(0.16), color, Palette.WHITE, 16)
 	title.name = "Title"
 	box.add_child(title)
 	var won := _label("WON %s" % score_text, _font_size(0.07), Palette.WHITE, DARK, 12)
 	won.name = "Won"
 	box.add_child(won)
 	_place(box, at)
-	Motion.stamp(box)
+	_banner_tween = Motion.stamp(box)
 	if pen and camera:
 		_lift(pen, camera, pen_at)
 	if not Motion.reduce_motion:
@@ -147,12 +163,42 @@ func match_won(winner_name: String, score_text: String, pen: Pen, camera: Camera
 		move_child(_planes, 0)
 
 
-## Ends the moment on screen now.
+## Moves the banner up (and makes it smaller if it must) so it ends above y.
+func fit_above(y: float) -> void:
+	if not is_instance_valid(banner):
+		return
+	if is_equal_approx(y, _fitted_to):
+		return
+	_fitted_to = y
+	# Finish the slam at once, so it does not undo the fit.
+	if _banner_tween and _banner_tween.is_valid():
+		_banner_tween.kill()
+	banner.modulate.a = 1.0
+	banner.offset_transform_scale = Vector2.ONE
+	var r := banner.get_rect()
+	var room := y - 12.0
+	if r.end.y <= room:
+		return
+	# Between the floating pen (if any) and y.
+	var top_limit := _pen_at.y + size.y * 0.035 if is_instance_valid(_lifted) else 0.0
+	top_limit = minf(top_limit, room - r.size.y * 0.4)
+	var s := minf(1.0, (room - top_limit) / r.size.y)
+	banner.offset_transform_scale = Vector2(s, s)
+	# Scaled about its middle: put the scaled box's bottom on room.
+	banner.position.y = room - r.size.y * (0.5 + s * 0.5)
+
+
+## Ends the moment on screen now. A won match keeps its name and pen up.
 func skip() -> void:
 	var was := playing
-	_clear()
 	if was == &"match_won":
+		playing = &""
+		if is_instance_valid(_planes):
+			_planes.queue_free()
+		_planes = null
 		match_won_finished.emit()
+		return
+	_clear()
 
 
 func _process(delta: float) -> void:
@@ -247,12 +293,16 @@ func _lift(pen: Pen, camera: Camera3D, pen_at: Vector2) -> void:
 	var cb := camera.global_basis
 	# Over the desk's far end, close enough to the camera to look big.
 	var depth := camera.global_position.distance_to(pen.global_position) * 0.2
+	_lift_camera = camera
+	_lift_depth = depth
+	_pen_at = pen_at
 	var target_pos := camera.project_position(pen_at, depth)
 	var target := Transform3D(cb.rotated(-cb.z, deg_to_rad(8.0)), target_pos)
 	if Motion.reduce_motion:
 		pen.global_transform = target
 		return
 	var tw := pen.create_tween()
+	_lift_tween = tw
 	tw.tween_property(pen, "global_transform", target, 0.8).set_trans(Tween.TRANS_QUINT).set_ease(Tween.EASE_OUT)
 	tw.tween_property(pen, "global_position", target_pos + cb.y * 0.15, 1.2).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 
