@@ -215,8 +215,9 @@ func _draw() -> void:
 ## power a pen can still reach when it lies near the desk edges and is pulled in
 ## any of 16 directions with the finger kept `margin` pixels inside the screen.
 ## Returns {worst_power, where, direction}.
-static func reach_report(cam: Camera3D, screen_size: Vector2, inset := 0.3, margin := 24.0) -> Dictionary:
-	var half := PenPhysics.DESK_SIZE * 0.5 - Vector2(inset, inset)
+static func reach_report(cam: Camera3D, screen_size: Vector2, inset := 0.3, margin := 24.0,
+		desk_size := PenPhysics.DESK_SIZE) -> Dictionary:
+	var half := desk_size * 0.5 - Vector2(inset, inset)
 	var rect := Rect2(Vector2(margin, margin), screen_size - Vector2(margin, margin) * 2.0)
 	var worst := {worst_power = 1.0, where = Vector3.ZERO, direction = Vector3.ZERO}
 	var spots: Array[Vector3] = []

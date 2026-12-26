@@ -19,6 +19,8 @@ uniform bool use_albedo_texture = false;
 uniform float roughness : hint_range(0.0, 1.0) = 0.8;
 uniform float metallic : hint_range(0.0, 1.0) = 0.0;
 uniform sampler2D lightmap : hint_default_white, filter_linear_mipmap;
+// Light the surface gives off by itself (the window panes).
+uniform vec4 emission : source_color = vec4(0.0, 0.0, 0.0, 1.0);
 
 void fragment() {
 	vec3 albedo = albedo_color.rgb;
@@ -36,5 +38,5 @@ void fragment() {
 	vec3 h = normalize(to_sun + VIEW);
 	float shine = exp2(10.0 * (1.0 - roughness) + 1.0);
 	float spec = pow(clamp(dot(NORMAL, h), 0.0, 1.0), shine) * (shine + 2.0) / 8.0;
-	ALBEDO = diffuse * lit + room_sun_color * spec * ndl * sun_lit * 0.04;
+	ALBEDO = diffuse * lit + room_sun_color * spec * ndl * sun_lit * 0.04 + emission.rgb;
 }

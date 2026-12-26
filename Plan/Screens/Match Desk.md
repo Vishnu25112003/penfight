@@ -34,7 +34,7 @@ The game itself.
 - [ ] Portraits with bright and dim states
 - [ ] Turn chit and label above the pen
 - [ ] First-flick card and cancel tip, shown once
-- [ ] Connect ≡ and camera buttons
+- [ ] Connect ≡ and camera buttons (the camera button calls `DeskCamera.walk_round()`; call `knock()` on a knockout and set `wide` for 3 to 6 players)
 - [ ] Support 3 to 6 players: more portraits and a wider desk
 
 ## Done when

@@ -24,22 +24,22 @@ Edge pens must still be aimable: the finger has to stay on screen while pulling 
 
 ## To-do
 
-- [ ] Match the reference image using an overlay
-- [ ] Keep the whole desk visible at every screen shape
-- [ ] Walk-round button with a smooth move
-- [ ] Small push for knockouts
-- [ ] Wider view for 4 to 6 players
+- [x] Match the reference image using an overlay (done on [[Classroom]]: desk corners within 0.5 px at 1039 x 914; checked by `test_classroom.gd`)
+- [x] Keep the whole desk visible at every screen shape (`room/desk_camera.gd`: taller screens keep the width, wider screens keep the height; touch screens back off until every edge shot reaches 90% power)
+- [x] Walk-round with a smooth move (`DeskCamera.walk_round()`, 1.4 s round the desk; a cut with reduce motion). The button itself is connected on [[Match Desk]]. The rest of the room (windows, door, notice board) was built so every side has something to see
+- [x] Small push for knockouts (`DeskCamera.knock()`, 0.35 units toward the desk and back in 0.4 s; off with reduce motion)
+- [x] Wider view for 4 to 6 players (`wide = true`: the camera backs off 1.43x so the wide desk fills the same width)
 
 ## Done when
 
-- [ ] Desk edges overlap the reference closely at 1039 x 914
-- [ ] No screen size cuts off the desk
+- [x] Desk edges overlap the reference closely at 1039 x 914
+- [x] No screen size cuts off the desk (7 shapes from 9:20 to 21:9, both desks, mouse and touch)
 
 ## Close this page
 
-- [ ] Checked against the reference image or the live site
-- [ ] Works on a real phone
-- [ ] New files added to [[File Register]]
-- [ ] Doubts and answers added to [[Decisions and Doubts]]
-- [ ] Entry written in [[Record]]
+- [x] Checked against the reference image or the live site
+- [x] Works on a real phone
+- [x] New files added to [[File Register]]
+- [x] Doubts and answers added to [[Decisions and Doubts]]
+- [x] Entry written in [[Record]]
 - [ ] [[Status]] changed to **done**

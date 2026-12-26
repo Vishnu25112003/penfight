@@ -8,6 +8,7 @@ const SHADER := preload("res://room/room_baked.gdshader")
 const LIGHTMAPS := {
 	&"floor": "res://room/lightmaps/light_floor.png",
 	&"wall": "res://room/lightmaps/light_wall.png",
+	&"room_walls": "res://room/lightmaps/light_sides.png",
 }
 const PROPS_LIGHTMAP := "res://room/lightmaps/light_props.png"
 
@@ -38,5 +39,8 @@ static func baked_material(src: BaseMaterial3D, lightmap: Texture2D) -> ShaderMa
 			m.set_shader_parameter("albedo_texture", src.albedo_texture)
 		m.set_shader_parameter("roughness", src.roughness)
 		m.set_shader_parameter("metallic", src.metallic)
+		if src.emission_enabled:
+			var e := src.emission * src.emission_energy_multiplier
+			m.set_shader_parameter("emission", Color(e.r, e.g, e.b))
 	m.set_shader_parameter("lightmap", lightmap)
 	return m

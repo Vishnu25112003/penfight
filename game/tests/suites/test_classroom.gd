@@ -39,7 +39,7 @@ func test_room_loads_and_budget() -> bool:
 				tris += (idx.size() if idx.size() > 0 else (arr[Mesh.ARRAY_VERTEX] as PackedVector3Array).size()) / 3
 	t.check(meshes >= 9 and meshes <= 16, "room is joined into a few objects (%d meshes)" % meshes)
 	t.check(tris > 1000 and tris < 60000, "room under 60,000 triangles (%d)" % tris)
-	for name in ["floor", "wall", "chalkboard", "bag_blue", "bag_red", "desk_left_1", "desk_left_2", "desk_right_1", "desk_right_2"]:
+	for name in ["floor", "wall", "chalkboard", "bag_blue", "bag_red", "desk_left_1", "desk_left_2", "desk_right_1", "desk_right_2", "room_walls"]:
 		t.check(room.find_child(name, true, false) != null, "room has %s" % name)
 	# Light and shadow are baked on UV2 and wired up at import; the room casts no live shadow.
 	var floor := room.find_child("floor", true, false) as MeshInstance3D

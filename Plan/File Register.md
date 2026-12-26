@@ -115,7 +115,7 @@ For looking at only. Never copy these into the game.
 | `game/match/game_rules.gd` | the Game Rules as plain code: round end, replay, turn order, match length, rotation, opener setting | [[Game Rules]] | Claude | 25 Dec 2026 |
 | `game/match/match_rules.gd` | MatchRules: match states, turns, rounds, records and saving, with no 3D | [[Turn and Round Flow]] | Claude | 25 Dec 2026 |
 | `game/tests/suites/test_match_rules.gd` | match flow tests, including the recorded 3-2 match with saves (58 checks) | [[Turn and Round Flow]] | Claude | 25 Dec 2026 |
-| `game/match/flick_aim.gd` | FlickAim: pick, pull line, power limit, cancel, vibration, push; reach check for the camera | [[Flick and Aim]] | Claude | 25 Dec 2026 |
+| `game/match/flick_aim.gd` | FlickAim: pick, pull line, power limit, cancel, vibration, push; reach check for the camera (any desk size) | [[Flick and Aim]] | Claude | 25 Dec 2026 |
 | `game/tests/suites/test_flick_aim.gd` | Flick and Aim tests (40 checks) | [[Flick and Aim]] | Claude | 25 Dec 2026 |
 | `game/tests/suites/test_game_rules.gd` | a test for every rule in Game Rules (56 checks) | [[Game Rules]] | Claude | 25 Dec 2026 |
 | `game/tests/shot_sim.gd` | random shots with pass-through and rest checks | [[Pen Physics]] | Claude | 25 Dec 2026 |
@@ -141,11 +141,13 @@ For looking at only. Never copy these into the game.
 | `game/room/textures/*.png` | the Blender script's texture output (ignored by Godot through `.gdignore`) | [[Classroom]] | Claude | 26 Dec 2026 |
 | `game/room/classroom_import.gd` | import step: gives every room surface the baked-light shader and its lightmap, and turns off live shadow casting | [[Classroom]] | Claude | 26 Dec 2026 |
 | `game/room/classroom.tscn` | the room: model, sun, fill light, camera, chalkboard | [[Classroom]] | Claude | 26 Dec 2026 |
+| `game/room/desk_camera.gd` | DeskCamera: reference framing kept on every screen shape, touch reach, walk-round, knockout push, wide desk | [[Camera]] | Claude | 26 Dec 2026 |
+| `game/tests/suites/test_camera.gd` | Camera tests (63 checks) | [[Camera]] | Claude | 26 Dec 2026 |
 | `game/room/classroom.gd` | Classroom: copies the Sun and Environment values into the room shader; swaps the floor lightmap for the wide desk (`wide_desk`) | [[Classroom]] | Claude | 26 Dec 2026 |
 | `game/room/room_baked.gdshader` | unshaded room shader: sun x angle x baked shadow, plus ambient x baked occlusion | [[Classroom]] | Claude | 26 Dec 2026 |
-| `game/room/lightmaps/light_floor.png`, `light_floor_wide.png`, `light_wall.png`, `light_props.png` | baked lightmaps on UV2 (red occlusion, green sun), made by `blender/build_classroom.py`; one floor map per desk size | [[Classroom]] | Claude | 26 Dec 2026 |
+| `game/room/lightmaps/light_floor.png`, `light_floor_wide.png`, `light_wall.png`, `light_props.png`, `light_sides.png` | baked lightmaps on UV2 (red occlusion, green sun), made by `blender/build_classroom.py`; one floor map per desk size | [[Classroom]] | Claude | 26 Dec 2026 |
 | `game/room/chalkboard.gd`, `chalkboard.tscn` | chalkboard writing: date, thought for the day, homework, score | [[Classroom]] | Claude | 26 Dec 2026 |
-| `game/tests/suites/test_classroom.gd` | Classroom tests (18 checks) | [[Classroom]] | Claude | 26 Dec 2026 |
+| `game/tests/suites/test_classroom.gd` | Classroom tests (24 checks) | [[Classroom]] | Claude | 26 Dec 2026 |
 | `game/room/desk.gd`, `desk.tscn` | Desk: wooden top with marks, frame, and a collision box the size of the drawn top; standard or wide | [[Desk]] | Claude | 26 Dec 2026 |
 | `game/room/desk/desk.glb`, `desk_wide.glb` | desk models, exported by `blender/build_desk.py` | [[Desk]] | Claude | 26 Dec 2026 |
 | `game/room/desk/wood_albedo.png`, `wood_rough.png`, `wood_normal.png` | desk wood textures (2048) | [[Desk]] | Claude | 26 Dec 2026 |

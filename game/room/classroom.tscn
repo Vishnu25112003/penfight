@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" path="res://room/classroom.glb" id="1_model"]
 [ext_resource type="PackedScene" path="res://room/chalkboard.tscn" id="2_board"]
 [ext_resource type="Script" path="res://room/classroom.gd" id="3_script"]
+[ext_resource type="Script" path="res://room/desk_camera.gd" id="4_camera"]
 
 [sub_resource type="Environment" id="Environment_room"]
 background_mode = 1
@@ -33,6 +34,7 @@ directional_shadow_max_distance = 30.0
 environment = SubResource("Environment_room")
 
 [node name="Camera" type="Camera3D" parent="."]
+script = ExtResource("4_camera")
 transform = Transform3D(1, 0, 0, 0, 0.541, 0.841, 0, -0.841, 0.541, 0, 9.364, 5.255)
 physics_interpolation_mode = 2
 current = true

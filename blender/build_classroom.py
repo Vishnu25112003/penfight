@@ -24,6 +24,9 @@ BLEND_PATH = os.path.join(ROOT, "blender", "classroom.blend")
 
 FLOOR_Y = -7.5          # floor height (the play desk top is y = 0; desks are 75 cm tall)
 WALL_Z = -12.24         # back wall, measured from the reference picture
+ROOM_X = 17.0           # side walls at x = -17 and 17: just outside the reference framing
+BACK_Z = 14.0           # the wall behind the camera, seen when it walks round
+WALL_TOP = 16.0
 TILE = 3.0              # 30 cm floor tiles
 AO_SIZE = 2048
 SEED = 20261225
@@ -163,7 +166,7 @@ def make_fabric(name, colour):
 
 # --------------------------------------------------------------- materials
 
-def material(name, colour=None, image=None, rough=0.8, metal=0.0):
+def material(name, colour=None, image=None, rough=0.8, metal=0.0, glow=None, glow_strength=1.0):
     m = bpy.data.materials.new(name)
     m.use_nodes = True
     nt = m.node_tree
@@ -179,6 +182,9 @@ def material(name, colour=None, image=None, rough=0.8, metal=0.0):
         nt.links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
     elif colour is not None:
         bsdf.inputs["Base Color"].default_value = (*hex_rgb(colour) ** 2.2, 1.0)
+    if glow is not None:
+        bsdf.inputs["Emission Color"].default_value = (*hex_rgb(glow) ** 2.2, 1.0)
+        bsdf.inputs["Emission Strength"].default_value = glow_strength
     return m
 
 
@@ -375,13 +381,83 @@ def build():
     statics += bag("bag_blue", 8.8, 0.0, -9.0, m_blue, m_blue_dark, m_strap, -1)
     statics += bag("bag_red", 8.8, 0.0, -3.3, m_red, m_red_dark, m_strap, -1)
 
+    sides = room_sides(m_wall)
     bpy.context.view_layer.update()
-    return statics, floor, wall
+    return statics, floor, wall, sides
+
+
+def room_sides(m_wall):
+    """The other three walls, seen when the camera walks round the desk and on wide
+    screens: windows on the left (the sun's side), a plain right wall, and a door and a
+    notice board on the wall behind the camera. They do not cast the sun's shadow in the
+    bake: the sun comes in through the windows."""
+    m_paint = material("window_paint", colour="#d9d3c2", rough=0.6)
+    m_glass = material("window_glass", colour="#c9dce6", rough=0.2, glow="#dcebf2", glow_strength=0.85)
+    m_door = material("door_wood", colour="#6b3f22", rough=0.65)
+    m_handle = material("door_handle", colour="#b9b2a2", rough=0.35, metal=0.8)
+    m_cork = material("notice_cork", colour="#a87a4c", rough=0.95)
+    m_board_frame = material("notice_frame", colour="#5a361d", rough=0.6)
+    papers = [material("paper_" + n, colour=c, rough=0.9) for n, c in
+              (("white", "#efeadc"), ("yellow", "#e9d77e"), ("pink", "#e3a7a7"), ("blue", "#a9c3df"))]
+    F, T, X, B = FLOOR_Y, WALL_TOP, ROOM_X, BACK_Z
+    out = [
+        add_plane("room_wall_left", [(-X, F, B), (-X, F, WALL_Z), (-X, T, WALL_Z), (-X, T, B)], m_wall, 12.0),
+        add_plane("room_wall_right", [(X, F, WALL_Z), (X, F, B), (X, T, B), (X, T, WALL_Z)], m_wall, 12.0),
+        add_plane("room_wall_back", [(X, F, B), (-X, F, B), (-X, T, B), (X, T, B)], m_wall, 12.0),
+    ]
+    # Two windows on the left wall: sill 90 cm up, 1.05 m tall, 70 cm wide.
+    for i, zc in enumerate((-6.0, 5.0)):
+        y0, y1, half, fw = 1.5, 12.0, 3.5, 0.35
+        x = -X + 0.12
+        out.append(add_box("room_window_%d_glass" % i, (-X + 0.04, (y0 + y1) / 2, zc), (0.04, y1 - y0, 2 * half), m_glass))
+        out.append(add_box("room_window_%d_sill" % i, (x + 0.15, y0 - fw / 2, zc), (0.55, fw, 2 * half + 2 * fw), m_paint, 0.03, 4.0))
+        out.append(add_box("room_window_%d_top" % i, (x, y1 + fw / 2, zc), (0.24, fw, 2 * half + 2 * fw), m_paint, 0.03, 4.0))
+        for side in (-1, 1):
+            out.append(add_box("room_window_%d_side%d" % (i, side + 1), (x, (y0 + y1) / 2, zc + side * (half + fw / 2)), (0.24, y1 - y0, fw), m_paint, 0.03, 4.0))
+        out.append(add_box("room_window_%d_bar" % i, (x, (y0 + y1) / 2, zc), (0.2, y1 - y0, 0.18), m_paint, 0.02, 4.0))
+        out.append(add_box("room_window_%d_rail" % i, (x, y0 + (y1 - y0) * 0.62, zc), (0.2, 0.18, 2 * half), m_paint, 0.02, 4.0))
+    # Door on the back wall: 80 cm by 1.95 m, with a frame and a handle.
+    dx, dw, dh = 9.0, 8.0, 19.5
+    z = B - 0.12
+    out.append(add_box("room_door", (dx, F + dh / 2, z), (dw, dh, 0.2), m_door, 0.02, 6.0))
+    out.append(add_box("room_door_frame_top", (dx, F + dh + 0.25, z - 0.05), (dw + 1.0, 0.5, 0.3), m_paint, 0.03, 4.0))
+    for side in (-1, 1):
+        out.append(add_box("room_door_frame_%d" % (side + 1), (dx + side * (dw / 2 + 0.25), F + dh / 2, z - 0.05), (0.5, dh, 0.3), m_paint, 0.03, 4.0))
+    out.append(add_cylinder("room_door_handle", (dx - dw / 2 + 0.9, F + 10.0, z - 0.15), (dx - dw / 2 + 0.9, F + 10.0, z - 0.55), 0.12, m_handle, 8))
+    out.append(add_box("room_door_handle_bar", (dx - dw / 2 + 1.3, F + 10.0, z - 0.55), (0.9, 0.16, 0.16), m_handle, 0.03, 2.0))
+    # Notice board with a few of our own papers pinned on it.
+    nx, ny, nw, nh = -3.0, 2.5, 11.0, 6.5
+    z = B - 0.1
+    out.append(add_box("room_notice_cork", (nx, ny, z), (nw, nh, 0.16), m_cork, 0.0, 4.0))
+    for name, c, sz in (("top", (nx, ny + nh / 2 + 0.15, z - 0.05), (nw + 0.6, 0.3, 0.24)),
+                        ("bottom", (nx, ny - nh / 2 - 0.15, z - 0.05), (nw + 0.6, 0.3, 0.24)),
+                        ("left", (nx - nw / 2 - 0.15, ny, z - 0.05), (0.3, nh, 0.24)),
+                        ("right", (nx + nw / 2 + 0.15, ny, z - 0.05), (0.3, nh, 0.24))):
+        out.append(add_box("room_notice_frame_" + name, c, sz, m_board_frame, 0.02, 4.0))
+    sheets = [(-7.0, 4.0, 2.4, 3.0, 0), (-4.2, 3.6, 2.6, 2.0, 1), (-1.4, 4.2, 2.0, 2.6, 0), (1.2, 3.4, 2.2, 3.2, 3),
+              (-6.6, 0.6, 2.6, 2.2, 2), (-3.4, 0.9, 2.2, 2.8, 0), (-0.6, 0.4, 2.8, 2.0, 3), (2.0, 0.6, 1.4, 1.8, 1)]
+    for k, (px, py, pw, ph, mi) in enumerate(sheets):
+        out.append(add_box("room_paper_%d" % k, (px, py, z - 0.1), (pw, ph, 0.02), papers[mi], 0.0, 4.0))
+    for o in out:
+        o.visible_shadow = False
+    return out
 
 
 # ------------------------------------------------------------------ AO bake
 
-def add_uv2(objs, floor, wall):
+def _pack_uv2(objs):
+    bpy.ops.object.select_all(action="DESELECT")
+    for o in objs:
+        o.select_set(True)
+        o.data.uv_layers.active = o.data.uv_layers["UV2"]
+    bpy.context.view_layer.objects.active = objs[0]
+    bpy.ops.object.mode_set(mode="EDIT")
+    bpy.ops.mesh.select_all(action="SELECT")
+    bpy.ops.uv.lightmap_pack(PREF_CONTEXT="ALL_FACES", PREF_PACK_IN_ONE=True, PREF_MARGIN_DIV=0.3)
+    bpy.ops.object.mode_set(mode="OBJECT")
+
+
+def add_uv2(objs, floor, wall, sides=()):
     for ob in objs:
         if "UV2" not in ob.data.uv_layers:
             ob.data.uv_layers.new(name="UV2")
@@ -393,16 +469,10 @@ def add_uv2(objs, floor, wall):
             v = ob.data.vertices[loop.vertex_index].co + ob.location
             g = (v.x, v.z, -v.y)
             uv[li].uv = ((g[au] - u0) / (u1 - u0), (g[av] - v0) / (v1 - v0) if av != 2 else (v1 - g[av]) / (v1 - v0))
-    props = [o for o in objs if o not in (floor, wall)]
-    bpy.ops.object.select_all(action="DESELECT")
-    for o in props:
-        o.select_set(True)
-        o.data.uv_layers.active = o.data.uv_layers["UV2"]
-    bpy.context.view_layer.objects.active = props[0]
-    bpy.ops.object.mode_set(mode="EDIT")
-    bpy.ops.mesh.select_all(action="SELECT")
-    bpy.ops.uv.lightmap_pack(PREF_CONTEXT="ALL_FACES", PREF_PACK_IN_ONE=True, PREF_MARGIN_DIV=0.3)
-    bpy.ops.object.mode_set(mode="OBJECT")
+    props = [o for o in objs if o not in (floor, wall) and o not in sides]
+    _pack_uv2(props)
+    if sides:
+        _pack_uv2(list(sides))
     for o in objs:
         o.data.uv_layers.active = o.data.uv_layers["UVMap"]
     return props
@@ -548,6 +618,8 @@ def join_items(objs):
             key = "_".join(n.split("_")[:2])          # bag_blue
         elif n.startswith(("board_", "chalk_", "duster_")):
             key = "chalkboard"
+        elif n.startswith("room_"):
+            key = "room_walls"
         else:
             continue
         groups.setdefault(key, []).append(o)
@@ -564,18 +636,18 @@ def join_items(objs):
 
 
 def main():
-    statics, floor, wall = build()
-    props = add_uv2(statics, floor, wall)
-    tris = sum(sum(len(p.vertices) - 2 for p in o.data.polygons) for o in statics)
+    statics, floor, wall, sides = build()
+    props = add_uv2(statics + sides, floor, wall, sides)
+    tris = sum(sum(len(p.vertices) - 2 for p in o.data.polygons) for o in statics + sides)
     print("TRIANGLES", tris)
     add_sun()
     desks = {"standard": import_desk("desk"), "wide": import_desk("desk_wide")}
     bake_light([("floor", [floor], AO_SIZE, True), ("wall", [wall], 1024, False),
-                ("props", props, AO_SIZE, False)], desks)
+                ("props", props, AO_SIZE, False), ("sides", sides, AO_SIZE, False)], desks)
     for casters in desks.values():
         for o in casters:
             bpy.data.objects.remove(o)
-    join_items(statics)
+    join_items(statics + sides)
     for img in bpy.data.images:
         if img.filepath_raw:
             img.filepath = img.filepath_raw
