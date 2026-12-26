@@ -19,6 +19,14 @@ What was done, newest first. Back to [[Start Here]]. Add one entry each time a p
 
 ## Entries
 
+### Setup (done), 26 December 2026
+- By: Claude
+- Finished: the last Setup check, a real Android phone, passed (Galaxy F17 5G; see the Classroom baked shadows entry). Every Setup to-do is ticked
+- Files added or changed: Setup, Status
+- Tested on: the test phone
+- Compared with reference: not needed
+- Left to do or known problems: none
+
 ### Test Plan (review), 26 December 2026
 - By: Claude
 - Finished: `game/tests/run_tests.sh` runs every automatic test from one command: it imports, runs all suites, and fails on a failed check, a missing results line or any unexpected script error in the log (Godot can print one and still exit 0). `--stress` adds the 1,000-shot test. The page now says how to add a suite, which log lines are fine, and when the by-hand phone checks happen

@@ -92,4 +92,4 @@ Do not load the Unity, Unreal, Roblox, Phaser or other engine skills.
 - [x] Add LFS tracking for `*.blend *.glb *.png *.jpg *.wav *.ogg *.ttf`
 - [x] Confirm that an empty scene runs from the editor
 - [x] Confirm that an empty scene runs on a real Android phone. The classroom runs at 90 fps on the Galaxy F17 5G, 26 Dec 2026
-- [ ] Update [[Status]], [[Record]] and [[File Register]]
+- [x] Update [[Status]], [[Record]] and [[File Register]]
