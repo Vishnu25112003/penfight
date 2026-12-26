@@ -47,8 +47,8 @@ Shown after a match.
 ## Close this page
 
 - [x] Checked against the reference image or the live site
-- [ ] Works on a real phone (a match played by swipes on the phone ended on the sheet, "QUICK FINISH", and Rematch started a new match with the other player opening; the lead to play one)
+- [x] Works on a real phone (the lead played a full match to the sheet, 26 Dec 2026)
 - [x] New files added to [[File Register]]
 - [x] Doubts and answers added to [[Decisions and Doubts]]
 - [x] Entry written in [[Record]]
-- [ ] [[Status]] changed to **done**
+- [x] [[Status]] changed to **done** (the links wait for their pages, which carry the to-do)

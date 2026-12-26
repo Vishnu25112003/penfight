@@ -19,6 +19,14 @@ What was done, newest first. Back to [[Start Here]]. Add one entry each time a p
 
 ## Entries
 
+### Result Screen (done), 26 December 2026
+- By: Claude, with the lead
+- Finished: the lead played a full match on the phone and the result sheet worked
+- Files added or changed: Result Screen, Status, Record
+- Tested on: the test phone, by the lead
+- Compared with reference: see the entry below
+- Left to do or known problems: links and Match Review wait for their pages
+
 ### Result Screen (in review), 26 December 2026
 - By: Claude
 - Finished: after the match-won moment a torn paper sheet slides up: a badge and its line (came from behind, last-round win, clean sweep, quick finish, steady hand), the players and their rounds, a square per round in its winner's colour with the flicks under it, and Rematch (same players and pens, the next player opens). The winner's name over the desk is in their colour and stays above the sheet. Links and Match Review appear once their screens are built. Compact sheet for many players or short wide screens
