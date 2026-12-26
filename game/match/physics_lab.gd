@@ -45,7 +45,8 @@ var _values: Dictionary[String, Label] = {}
 
 func _ready() -> void:
 	rng.randomize()
-	for f in DirAccess.get_files_at(PEN_DIR):
+	# list_directory, not DirAccess: in an exported build the files are renamed (.remap).
+	for f in ResourceLoader.list_directory(PEN_DIR):
 		if f.ends_with(".tres"):
 			# Copies, so sliders never change the files until "Save pen" is pressed.
 			pen_types.append((load(PEN_DIR + f) as PenData).duplicate())
