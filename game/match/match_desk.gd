@@ -1,0 +1,263 @@
+class_name MatchDesk
+extends Node
+## Runs a local match on the 3D desk (Plan/Screens/Match Desk.md): places the pens on
+## their start spots, lets only the current player's pen be flicked, watches the pens
+## stop and tells MatchRules what fell. It has no 2D parts; the match desk screen shows
+## its signals. Give it the world (the main scene: Room and Desk), a FlickAim and a setup.
+
+signal turn_started(player: int, opens: bool)
+signal shot_started(player: int)
+signal pen_knocked(player: int)
+## A round was won or replayed. entry is the MatchRules history entry.
+signal round_over(entry: Dictionary)
+signal match_over(winner: int)
+signal aim_allowed_changed(allowed: bool)
+
+const PEN_SCENE := preload("res://match/pen.tscn")
+## The wait after a round before the pens are set out again (a tap skips it).
+const NEXT_ROUND_DELAY := 2.5
+## A shot that somehow never settles is ended after this long.
+const MAX_SHOT_TIME := 15.0
+## Players from this many up play on the wide desk.
+const WIDE_FROM := 4
+## Start spots lie on an oval round the middle of the desk.
+const SPOT_DEPTH := 2.4         # half the oval's length along the desk (z)
+const SPOT_SIDE_ROOM := 1.0     # gap from the oval to the desk's side edges (x)
+
+var setup: MatchSetup
+var rules: MatchRules
+var pens: Array[Pen] = []        # one per player, in seat order
+var world: Node3D
+var room: Classroom
+var camera: DeskCamera
+var desk: Desk
+var aim: FlickAim
+## Seconds since the match began, not counting time when paused.
+var clock := 0.0
+var paused := false:
+	set(v):
+		paused = v
+		if v and aim:
+			aim.cancel()
+		_update_aim()
+
+var _pens_root: Node3D
+var _watch: PenWatch
+var _shot_time := 0.0
+var _knocked: Array[Pen] = []
+var _wait := -1.0
+var _blocked := 0                # cards on screen that stop aiming
+
+
+## Starts the match. world must hold Room (with Camera) and Desk/Desk, as main.tscn does.
+func begin(the_world: Node3D, the_aim: FlickAim, the_setup: MatchSetup) -> void:
+	assert(the_setup.is_valid(), "a match needs 2 to 6 players, each with a colour and a pen")
+	world = the_world
+	setup = the_setup
+	aim = the_aim
+	room = world.get_node("Room") as Classroom
+	camera = room.get_node("Camera") as DeskCamera
+	desk = world.get_node("Desk/Desk") as Desk
+	var wide := setup.player_count() >= WIDE_FROM
+	desk.wide = wide
+	room.wide_desk = wide
+	camera.wide = wide
+	camera.yaw_degrees = 0.0
+	# Deferred: the walk tween still counts as running while it sends walk_finished.
+	camera.walk_finished.connect(_update_aim, CONNECT_DEFERRED)
+
+	_pens_root = Node3D.new()
+	_pens_root.name = "MatchPens"
+	world.add_child(_pens_root)
+	for p in setup.player_count():
+		var pen: Pen = PEN_SCENE.instantiate()
+		pen.name = "Pen%d" % (p + 1)
+		pen.data = setup.pen_data(p)
+		_pens_root.add_child(pen)
+		pen.band_color = setup.colors[p]
+		pens.append(pen)
+
+	aim.camera = camera
+	aim.pens = pens
+	aim.auto_apply = false
+	aim.flicked.connect(_on_flicked)
+
+	rules = MatchRules.new()
+	var opener := setup.opener
+	if opener < 0:
+		opener = randi() % setup.player_count()
+	rules.setup(setup.player_count(), opener)
+	_start_round()
+
+
+func _exit_tree() -> void:
+	if is_instance_valid(_pens_root):
+		_pens_root.queue_free()
+	if is_instance_valid(desk):
+		desk.wide = false
+		room.wide_desk = false
+		camera.wide = false
+		camera.yaw_degrees = 0.0
+
+
+## Where start spot `index` of `count` lies on a desk of `desk_size`: {pos: Vector2 (x, z), yaw}.
+## Spot 0 is at the near end (in front of the camera), the others follow round an oval;
+## with two players spot 1 is at the far end. Pens lie across the line to the middle, cap
+## to the right, as in the reference.
+static func spot(index: int, count: int, desk_size: Vector2) -> Dictionary:
+	var rx := desk_size.x * 0.5 - SPOT_SIDE_ROOM
+	var rz := SPOT_DEPTH
+	var a := TAU * index / count
+	var pos := Vector2(rx * sin(a), rz * cos(a))
+	var yaw := atan2(rz * sin(a), rx * cos(a))
+	if yaw > PI * 0.5 + 0.001:
+		yaw -= PI
+	elif yaw < -PI * 0.5 - 0.001:
+		yaw += PI
+	return {pos = pos, yaw = yaw}
+
+
+## Cards and walking use this: while anything blocks, the pen cannot be picked.
+func block_aim(on: bool) -> void:
+	_blocked = maxi(_blocked + (1 if on else -1), 0)
+	if on and aim:
+		aim.cancel()
+	_update_aim()
+
+
+func can_aim() -> bool:
+	return rules != null and rules.state == MatchRules.State.AIM and not paused and _blocked == 0 \
+		and not camera.is_walking()
+
+
+func walk_round() -> void:
+	if camera.is_walking():
+		return
+	aim.cancel()
+	camera.walk_round()
+	_update_aim()
+
+
+func current_pen() -> Pen:
+	return pens[rules.current_player] if rules.current_player >= 0 else null
+
+
+## True while the desk waits to set out the next round.
+func is_waiting() -> bool:
+	return _wait >= 0.0
+
+
+## Ends the wait after a round straight away.
+func skip_wait() -> void:
+	if _wait >= 0.0:
+		_wait = 0.0
+
+
+## The chalkboard's one line: "first to 3", "player 1 needs one more", "player 1 wins".
+func score_line() -> String:
+	var needed := GameRules.rounds_to_win(setup.player_count())
+	var winner := rules.match_winner()
+	if winner >= 0:
+		return "%s wins" % setup.names[winner]
+	var close: Array[String] = []
+	for p in setup.player_count():
+		if rules.round_wins[p] == needed - 1:
+			close.append(setup.names[p])
+	if close.size() == 1:
+		return "%s needs one more" % close[0]
+	if close.size() > 1:
+		return "%s need one more" % " and ".join(close)
+	return "first to %d" % needed
+
+
+# --- Inside -----------------------------------------------------------------
+
+func _start_round() -> void:
+	var size := desk.size
+	for p in pens.size():
+		# Offset by the round-1 opener, so the opener starts at the near end. With two
+		# players whoever opens a round is then always nearest the camera, as in the reference.
+		var s := spot(posmod(rules.start_position(p) - rules.first_opener, pens.size()), pens.size(), size)
+		pens[p].place(s.pos, s.yaw)
+	rules.start_round(clock)
+	_announce_turn(true)
+
+
+func _announce_turn(opens: bool) -> void:
+	aim.active_pen = current_pen()
+	_update_aim()
+	turn_started.emit(rules.current_player, opens)
+
+
+func _on_flicked(pen: Pen, point: Vector3, direction: Vector3, pull: float) -> void:
+	if pen != current_pen() or not rules.flick():
+		return
+	FlickAim.apply_flick(pen, point, direction, pull)
+	var watched: Array[Pen] = []
+	for p in pens.size():
+		if rules.in_play[p]:
+			watched.append(pens[p])
+	_watch = PenWatch.new(watched)
+	_knocked.clear()
+	_shot_time = 0.0
+	_update_aim()
+	shot_started.emit(rules.current_player)
+
+
+func _process(delta: float) -> void:
+	if rules == null or paused:
+		return
+	clock += delta
+	if _wait >= 0.0:
+		_wait -= delta
+		if _wait <= 0.0:
+			_wait = -1.0
+			if rules.state == MatchRules.State.ROUND_WON:
+				rules.next_round()
+			if rules.state == MatchRules.State.ROUND_START:
+				_start_round()
+
+
+func _physics_process(delta: float) -> void:
+	if rules == null or rules.state != MatchRules.State.PENS_MOVING:
+		return
+	_shot_time += delta
+	_watch.step(delta)
+	for pen in _watch.out_pens:
+		if not pen in _knocked:
+			_knocked.append(pen)
+			camera.knock()
+			pen_knocked.emit(pens.find(pen))
+	if _watch.is_stopped() or _shot_time >= MAX_SHOT_TIME:
+		_shot_finished()
+
+
+func _shot_finished() -> void:
+	var fell: Array[int] = []
+	for p in pens.size():
+		if rules.in_play[p] and pens[p].is_out():
+			fell.append(p)
+	var before := rules.history.size()
+	rules.pens_stopped(fell, clock)
+	match rules.state:
+		MatchRules.State.AIM:
+			_announce_turn(false)
+		MatchRules.State.ROUND_WON, MatchRules.State.ROUND_START:
+			_wait = NEXT_ROUND_DELAY
+			_update_aim()
+			round_over.emit(rules.history[before])
+		MatchRules.State.MATCH_WON:
+			_update_aim()
+			round_over.emit(rules.history[before])
+			match_over.emit(rules.match_winner())
+
+
+func _update_aim() -> void:
+	if aim == null:
+		return
+	var allowed := can_aim()
+	if aim.enabled != allowed:
+		aim.enabled = allowed
+		if not allowed:
+			aim.cancel()
+		aim_allowed_changed.emit(allowed)

@@ -19,12 +19,64 @@ const PX := 0.0045            # world units per font pixel
 var _score_labels: Array[Label3D] = []
 var _date_label: Label3D
 var _best_label: Label3D
+var _idle: Node3D
+var _match: Node3D
+var _parent: Node3D              # where _text and _line add their nodes
+
+## What the match board shows (kept for tests): names, scores and the line.
+var match_names: PackedStringArray = []
+var match_scores: Array[int] = []
+var match_line := ""
 
 
 func _ready() -> void:
 	for c in get_children():
 		c.queue_free()
+	_idle = Node3D.new()
+	_idle.name = "Idle"
+	add_child(_idle)
+	_match = Node3D.new()
+	_match.name = "Match"
+	_match.visible = false
+	add_child(_match)
+	_parent = _idle
 	_build()
+
+
+## The board during a match: each player's name over a big chalk score, and one line
+## under them ("first to 3", "player 1 needs one more"). Names and scores sit in columns.
+func show_match(names: PackedStringArray, scores: Array[int], line: String) -> void:
+	match_names = names.duplicate()
+	match_scores = scores.duplicate()
+	match_line = line
+	for c in _match.get_children():
+		c.queue_free()
+	_parent = _match
+	var n := names.size()
+	# Sizes from the reference: names about 0.6 units tall, scores about 1.8, the line 0.3.
+	var span := 4.4 if n == 2 else 9.4        # distance between the outer columns
+	var k := 1.0 if n == 2 else (0.8 if n <= 4 else 0.62)
+	for i in n:
+		var x := 0.0 if n == 1 else -span * 0.5 + span * i / (n - 1)
+		var nl := _text(names[i], Vector2(x, -0.55), 80, HORIZONTAL_ALIGNMENT_CENTER)
+		nl.pixel_size = 0.0105 * k
+		var sl := _text(str(scores[i]), Vector2(x, -1.35), 200, HORIZONTAL_ALIGNMENT_CENTER)
+		sl.pixel_size = 0.0125 * k
+	var ll := _text(line, Vector2(0, -4.2), 56, HORIZONTAL_ALIGNMENT_CENTER)
+	ll.pixel_size = 0.011
+	_parent = _idle
+	_idle.visible = false
+	_match.visible = true
+
+
+## Back to the everyday board (class, thought for the day, homework).
+func show_idle() -> void:
+	_match.visible = false
+	_idle.visible = true
+
+
+func is_showing_match() -> bool:
+	return _match != null and _match.visible
 
 
 func _build() -> void:
@@ -80,7 +132,7 @@ func _text(s: String, at: Vector2, size: int, align: HorizontalAlignment) -> Lab
 	l.double_sided = false
 	l.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
 	l.position = Vector3(at.x, at.y, SLATE_Z)
-	add_child(l)
+	_parent.add_child(l)
 	return l
 
 
@@ -94,7 +146,7 @@ func _line(a: Vector2, b: Vector2, width: float) -> MeshInstance3D:
 	m.position = Vector3((a.x + b.x) / 2, (a.y + b.y) / 2, SLATE_Z)
 	m.rotation.z = d.angle()
 	m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	add_child(m)
+	_parent.add_child(m)
 	return m
 
 

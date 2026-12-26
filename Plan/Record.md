@@ -19,6 +19,14 @@ What was done, newest first. Back to [[Start Here]]. Add one entry each time a p
 
 ## Entries
 
+### Match Desk (review), 26 December 2026
+- By: Claude
+- Finished: a full local match on the desk. `MatchDesk` sets out the pens on their start spots, lets only the current player's pen be flicked, watches each shot, pushes the camera on a knockout and drives `MatchRules`; 4 to 6 players get the wide desk. The screen has portraits (bright for the player to flick), ≡ and camera buttons, the turn chit under the desk ("player 2's turn · Needle · they open"), "player 2's flick" over the pen, the chalk score with names and one line ("first to 3", "player 1 needs one more"), the first-flick card and the take-it-back tip (shown once), a small menu card and a match-won card. The game now opens on the match desk
+- Files added or changed: `game/match/match_setup.gd`, `game/match/match_desk.gd`, `game/screens/match_desk.tscn`, `game/screens/match_desk_screen.gd`, `game/ui/portrait.gd`, `game/ui/icon_button.gd`, `game/room/chalkboard.gd` (match mode), `game/room/desk.gd` (no rebuild when the size does not change: it made the engine print an error), `game/autoload/app.gd`, `game/main.gd`, `game/tests/suites/test_match_desk.gd`, Match Desk, Status, File Register, Decisions and Doubts
+- Tested on: this Linux machine (649 checks pass, 114 new: start spots for 2 to 6 players, turns, a wrong pen is ignored, knockout and the next round, a full match to 3, score lines, first-time card and tip shown once, menu, camera walk, 3 to 6 players, and no button covering the desk on six screen shapes with 2 and 6 players) and the phone at 60 fps: the first-flick card, turns passing, a full-power knockout (1 - 0 on the board, "player 1 knocked player 2 off", round 2 opened by player 2 at the near end) and the menu
+- Compared with reference: yes. Same camera and proportions as the aiming picture; portraits top left and right, ≡ and camera buttons on the right, the chit under the desk, big chalk scores with one line under them
+- Left to do or known problems: two people should finish a match without help. The full pause menu, result screen and match moments (slow motion, banners, sound) are their own pages. With two players the second player flicks from the far end unless they use the camera button
+
 ### Foundation approved, 26 December 2026
 - By: the lead, with Claude
 - Finished: the lead played the physics lab on the test phone and approved the feel. Foundation stage approved; the Local game stage starts with [[Match Desk]]

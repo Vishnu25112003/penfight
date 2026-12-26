@@ -1,7 +1,7 @@
 extends Node3D
 ## Root of the game. Holds the 3D classroom and the desk, and opens the first screen.
 
-const FIRST_SCREEN := &"empty_screen"
+const FIRST_SCREEN := &"match_desk"
 ## Debug builds on phones print the frame rate to the log this often (seconds),
 ## so `adb logcat -s godot` shows it during phone tests.
 const FPS_LOG_EVERY := 5.0

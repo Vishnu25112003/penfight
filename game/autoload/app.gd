@@ -8,6 +8,9 @@ const SCREENS_DIR := "res://screens/"
 
 var current_screen: Control = null
 var current_screen_name: StringName = &""
+## Who plays the next match (MatchSetup), set by the screens before the match desk.
+## The match desk takes it and clears it; null means the default two players.
+var next_match: RefCounted = null
 
 var _layer: CanvasLayer
 

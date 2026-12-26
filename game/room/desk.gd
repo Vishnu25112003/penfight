@@ -14,6 +14,8 @@ const PHYS := preload("res://match/pen_physics.gd")
 ## The wide desk is for 4 to 6 players.
 @export var wide := false:
 	set(v):
+		if v == wide and _top != null:
+			return            # rebuilding the same desk is wasted work (and the engine warns)
 		wide = v
 		_rebuild()
 ## Which carved marks to show: 0 = a clean desk, 1 or more = one of the layouts.

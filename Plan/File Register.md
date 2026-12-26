@@ -100,9 +100,9 @@ For looking at only. Never copy these into the game.
 | `game/project.godot` | project settings: name, Mobile renderer, Jolt (contact cache off), 240 Hz, gravity 98, layers, stretch, room shader globals (sun, ambient, desk edges for pen shadows); phones capped at 60 fps with frame pacing mode 0 | [[Project Structure]] | Claude | 25 Dec 2026 |
 | `game/export_presets.cfg` | Android debug export (arm64, temporary package ID `com.penfighters.dev`, leaves out `tests/`); builds go to `game/builds/` (not in Git) | [[Setup]] | Claude | 26 Dec 2026 |
 | `game/main.tscn` | start scene: the classroom, the placeholder desk, and the first screen | [[Project Structure]] | Claude | 25 Dec 2026 |
-| `game/main.gd` | opens the first screen; in phone debug builds logs fps and frame times every 5 s (`PERF` lines in logcat) | [[Project Structure]] | Claude | 25 Dec 2026 |
-| `game/autoload/app.gd` | App autoload: screen switcher on a layer above the classroom; applies ScreenFit on resize | [[Project Structure]] | Claude | 25 Dec 2026 |
-| `game/screens/empty_screen.tscn` | placeholder first screen | [[Project Structure]] | Claude | 25 Dec 2026 |
+| `game/main.gd` | opens the first screen (the match desk until [[Home Screen]] exists); in phone debug builds logs fps and frame times every 5 s (`PERF` lines in logcat) | [[Project Structure]] | Claude | 25 Dec 2026 |
+| `game/autoload/app.gd` | App autoload: screen switcher on a layer above the classroom; applies ScreenFit on resize; carries the next match's players (`next_match`) | [[Project Structure]] | Claude | 25 Dec 2026 |
+| `game/screens/empty_screen.tscn` | placeholder screen (no longer the first screen) | [[Project Structure]] | Claude | 25 Dec 2026 |
 | `game/tests/test_runner.gd` | headless test runner; also runs every `test_*` in `tests/suites/` (349 checks in all); exits 1 when any test fails or a suite does not load | [[Project Structure]] | Claude | 25 Dec 2026 |
 | `game/*/.gitkeep`, `blender/.gitkeep` | keep empty folders in Git (removed from `match/`, `data/pens/`, `fonts/`, `ui/`, `room/` and `blender/`, which now have files) | [[Project Structure]] | Claude | 25 Dec 2026 |
 | `game/match/pen_data.gd` | PenData resource: one pen's size, shape and physics, plus its model and menu picture | [[Pen Physics]] | Claude | 25 Dec 2026 |
@@ -146,7 +146,7 @@ For looking at only. Never copy these into the game.
 | `game/room/classroom.gd` | Classroom: copies the Sun and Environment values into the room shader; swaps the floor lightmap for the wide desk (`wide_desk`) | [[Classroom]] | Claude | 26 Dec 2026 |
 | `game/room/room_baked.gdshader` | unshaded room shader: sun x angle x baked shadow, plus ambient x baked occlusion | [[Classroom]] | Claude | 26 Dec 2026 |
 | `game/room/lightmaps/light_floor.png`, `light_floor_wide.png`, `light_wall.png`, `light_props.png`, `light_sides.png` | baked lightmaps on UV2 (red occlusion, green sun), made by `blender/build_classroom.py`; one floor map per desk size | [[Classroom]] | Claude | 26 Dec 2026 |
-| `game/room/chalkboard.gd`, `chalkboard.tscn` | chalkboard writing: date, thought for the day, homework, score | [[Classroom]] | Claude | 26 Dec 2026 |
+| `game/room/chalkboard.gd`, `chalkboard.tscn` | chalkboard writing: date, thought for the day, homework, score; match mode with names, big chalk scores and one line | [[Classroom]] | Claude | 26 Dec 2026 |
 | `game/tests/suites/test_classroom.gd` | Classroom tests (24 checks) | [[Classroom]] | Claude | 26 Dec 2026 |
 | `game/room/desk.gd`, `desk.tscn` | Desk: wooden top with marks, frame, and a collision box the size of the drawn top; standard or wide; tells the pen shadows its edges (`desk_rect`) | [[Desk]] | Claude | 26 Dec 2026 |
 | `game/room/desk/desk.glb`, `desk_wide.glb` | desk models, exported by `blender/build_desk.py` | [[Desk]] | Claude | 26 Dec 2026 |
@@ -159,6 +159,12 @@ For looking at only. Never copy these into the game.
 | `game/match/pen_shadow.gdshader` | a pen's flat shadow: the pen flattened on the desk along the sun, cut at the desk's edges | [[Pens]] | Claude | 26 Dec 2026 |
 | `game/tests/suites/test_pens.gd` | Pens tests (68 checks): names, models fit the physics, band, shadow, phone frame rate | [[Pens]] | Claude | 26 Dec 2026 |
 | `game/tests/run_tests.sh` | one command for all automatic tests: import, every suite, a scan of the log for script errors, and `--stress` for the 1,000-shot test | [[Test Plan]] | Claude | 26 Dec 2026 |
+| `game/match/match_setup.gd` | MatchSetup: the players' names, colours and pens, and who opens round 1 | [[Match Desk]] | Claude | 26 Dec 2026 |
+| `game/match/match_desk.gd` | MatchDesk: runs a local match on the 3D desk (start spots, whose pen can be flicked, watching the shot, MatchRules, knockout push, wide desk) | [[Match Desk]] | Claude | 26 Dec 2026 |
+| `game/screens/match_desk.tscn`, `match_desk_screen.gd` | the match desk screen: portraits, menu and camera buttons, turn chit, flick label, chalk score, first-flick card, take-it-back tip, small menu and match-won cards | [[Match Desk]] | Claude | 26 Dec 2026 |
+| `game/ui/portrait.gd` | Portrait: a player's card in their colour, bright on their turn and dim otherwise (outline face until [[Faces]]) | [[Match Desk]] | Claude | 26 Dec 2026 |
+| `game/ui/icon_button.gd` | IconButton: dark square button with a drawn menu or camera icon (until [[Paper and Icons]]) | [[Match Desk]] | Claude | 26 Dec 2026 |
+| `game/tests/suites/test_match_desk.gd` | Match Desk tests (start spots, turns, knockout, full match, cards, camera button, 3 to 6 players, layout on six screen shapes) | [[Match Desk]] | Claude | 26 Dec 2026 |
 | `.gitignore` | ignores Blender backup files (`*.blend1`) | [[Classroom]] | Claude | 26 Dec 2026 |
 | `game/.gitignore` | ignores `.godot/` and builds | [[Setup]] | Claude | 25 Dec 2026 |
 | `game/CREDITS.md` | source and licence of outside files | [[Setup]] | Claude | 25 Dec 2026 |

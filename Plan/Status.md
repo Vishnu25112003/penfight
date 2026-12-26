@@ -8,7 +8,7 @@ The one place that shows where the project stands. Back to [[Start Here]].
 Use only these words: **not started**, **in progress**, **blocked**, **review**, **done**.
 
 **Current stage:** Local game
-**Last updated:** 26 December 2026, the lead approved the feel and the Foundation stage; Match Desk is in progress. Setup is done. Test Plan is in review (automatic tests done; the by-hand phone checks run before each release). Pens is in review (the lead can still change the designs and names); phones now run at 60 fps. Earlier, 25 December 2026: Flick and Aim is in review (first-time players, phone, camera framing). Turn and Round Flow is in review (phone check only). Game Rules is in review: the lead needs to confirm the choices. Pen Physics is in review: it needs the lead's feel test and a phone. Setup is waiting only on the Android checks on the lead machine
+**Last updated:** 26 December 2026, Match Desk is in review: a full two-player match plays on the phone; it waits for two people to finish a match without help. The lead approved the feel and the Foundation stage. Setup is done. Test Plan is in review (automatic tests done; the by-hand phone checks run before each release). Pens is in review (the lead can still change the designs and names); phones now run at 60 fps. Earlier, 25 December 2026: Flick and Aim is in review (first-time players, phone, camera framing). Turn and Round Flow is in review (phone check only). Game Rules is in review: the lead needs to confirm the choices. Pen Physics is in review: it needs the lead's feel test and a phone. Setup is waiting only on the Android checks on the lead machine
 
 ## Foundation
 
@@ -42,7 +42,7 @@ A complete 2 to 6 player game on one phone. This is the first release.
 | [[Local Players]] | [[Home Screen]], [[Player Card]] | | not started |
 | [[Player Card]] | [[Look and Feel]], [[Faces]] | | not started |
 | [[Pen Picker]] | [[Local Players]], [[Pens]] | | not started |
-| [[Match Desk]] | [[Flick and Aim]], [[Pen Physics]], [[Turn and Round Flow]], [[Camera]], [[Classroom]], [[Desk]], [[Pens]] | Claude | in progress |
+| [[Match Desk]] | [[Flick and Aim]], [[Pen Physics]], [[Turn and Round Flow]], [[Camera]], [[Classroom]], [[Desk]], [[Pens]] | Claude | review |
 | [[Match Moments]] | [[Match Desk]], [[Sound]] | | not started |
 | [[Pause Menu]] | [[Match Desk]] | | not started |
 | [[Result Screen]] | [[Match Moments]] | | not started |
