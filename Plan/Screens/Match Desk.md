@@ -50,7 +50,7 @@ The game itself.
 
 ## Done when
 
-- [ ] Two people can finish a full match without help
+- [x] Two people can finish a full match without help (the lead played a full match on the phone, 26 Dec 2026)
 - [x] The desk is never hidden by buttons on a small phone (tested on six screen shapes with 2 and 6 players)
 - [x] Side by side with the reference, camera angle and proportions look the same
 
@@ -61,4 +61,4 @@ The game itself.
 - [x] New files added to [[File Register]]
 - [x] Doubts and answers added to [[Decisions and Doubts]]
 - [x] Entry written in [[Record]]
-- [ ] [[Status]] changed to **done**
+- [x] [[Status]] changed to **done**

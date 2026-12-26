@@ -19,6 +19,14 @@ What was done, newest first. Back to [[Start Here]]. Add one entry each time a p
 
 ## Entries
 
+### Match Desk (done), 26 December 2026
+- By: the lead, with Claude
+- Finished: the lead played a full two-player match on the test phone without help. Match Desk is done
+- Files added or changed: Match Desk, Status
+- Tested on: the Galaxy F17 5G
+- Compared with reference: yes (see the review entry)
+- Left to do or known problems: none on this page
+
 ### Match Desk (review), 26 December 2026
 - By: Claude
 - Finished: a full local match on the desk. `MatchDesk` sets out the pens on their start spots, lets only the current player's pen be flicked, watches each shot, pushes the camera on a knockout and drives `MatchRules`; 4 to 6 players get the wide desk. The screen has portraits (bright for the player to flick), ≡ and camera buttons, the turn chit under the desk ("player 2's turn · Needle · they open"), "player 2's flick" over the pen, the chalk score with names and one line ("first to 3", "player 1 needs one more"), the first-flick card and the take-it-back tip (shown once), a small menu card and a match-won card. The game now opens on the match desk
