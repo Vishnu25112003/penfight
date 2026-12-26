@@ -9,6 +9,8 @@ var colors: Array[Color] = []
 var pen_ids: Array[StringName] = []
 ## Who flicks first in round 1, or -1 to pick at random when the match starts.
 var opener := -1
+## Online matches do not freeze when paused and cannot replay a round (Pause Menu).
+var online := false
 
 ## Pens handed out in seat order when nobody has picked yet (all different shapes).
 const DEFAULT_PENS: Array[StringName] = [&"first_bench", &"needle", &"rubber_dada", &"top_heavy", &"gel_gundu", &"steel_sir"]
@@ -34,3 +36,33 @@ func is_valid() -> bool:
 
 func pen_data(player: int) -> PenData:
 	return load("res://data/pens/%s.tres" % pen_ids[player]) as PenData
+
+
+
+func to_dict() -> Dictionary:
+	return {
+		names = Array(names),
+		colors = colors.map(func(c: Color) -> String: return c.to_html(false)),
+		pen_ids = pen_ids.map(func(id: StringName) -> String: return String(id)),
+		opener = opener,
+		online = online,
+	}
+
+
+## Rebuilds a setup from to_dict(), also after a trip through JSON. Null if not usable.
+static func from_dict(d: Dictionary) -> MatchSetup:
+	var s := MatchSetup.new()
+	for n in d.get("names", []):
+		s.names.append(String(n))
+	for c in d.get("colors", []):
+		s.colors.append(Color.html(String(c)))
+	for id in d.get("pen_ids", []):
+		s.pen_ids.append(StringName(id))
+	s.opener = int(d.get("opener", -1))
+	s.online = bool(d.get("online", false))
+	if not s.is_valid():
+		return null
+	for id in s.pen_ids:
+		if not ResourceLoader.exists("res://data/pens/%s.tres" % id):
+			return null
+	return s

@@ -19,6 +19,14 @@ What was done, newest first. Back to [[Start Here]]. Add one entry each time a p
 
 ## Entries
 
+### Pause Menu (done), 26 December 2026
+- By: Claude
+- Finished: the pause card from ≡: "paused" and "round 1 · first to 3", a tile per player with portrait, score, round marks, name and "to flick", red "Back to the desk", "play this round again", "sound off", "leave the desk" in red and "The match is kept on this phone." The game freezes while it is open and carries on exactly. Play this round again resets only the round. The match is kept at every turn start, between rounds, when the card opens and when the app loses focus; leaving shows "Not over yet" with "Carry on" and "new match", and the game opens there while a match is kept. Losing focus opens the card. Online matches neither freeze nor replay a round
+- Files added or changed: `game/match/match_save.gd`, `game/screens/pause_menu.gd`, `game/screens/saved_match.tscn`, `game/screens/saved_match_screen.gd`, `game/match/match_desk.gd`, `game/match/match_setup.gd`, `game/match/pen.gd` (`set_pose`), `game/ui/portrait.gd`, `game/screens/match_desk_screen.gd`, `game/autoload/app.gd`, `game/main.gd`, `game/tests/suites/test_pause_menu.gd`, `test_match_desk.gd`, Pause Menu, Local Players, Save, Status, File Register, Decisions and Doubts
+- Tested on: this Linux machine (698 checks pass, 49 new: the card's contents, a pen paused mid-slide ends where it would have without the pause, play this round again in rounds 1 and 2, sound, leave and carry on exactly, leaving mid-shot, losing focus, online, the saved card, a broken file) and the phone: pause, leave, carry on, the home button, and closing the app (the match came back)
+- Compared with reference: yes. Same card layout as the pause menu picture; "change players" is left off until Local Players
+- Left to do or known problems: the first phone run showed the card never opened on losing focus (a node cannot be added while that message goes round the tree); fixed by opening it one step later, and the test now sends the message the same way
+
 ### Match Desk (done), 26 December 2026
 - By: the lead, with Claude
 - Finished: the lead played a full two-player match on the test phone without help. Match Desk is done

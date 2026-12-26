@@ -26,7 +26,8 @@ stage: Local game
 - [ ] Add and remove players, up to 6
 - [ ] Change the top line for the player count, using Game Rules
 - [ ] Pick six player colours that also differ for colour-blind players
-- [ ] Build the "Not over yet" card
+- [ ] Build the "Not over yet" card (a stand-in exists: `screens/saved_match.tscn`, from [[Pause Menu]]; add "back")
+- [ ] Put "change players" back on the pause card
 - [ ] Remember the last group
 
 ## Done when

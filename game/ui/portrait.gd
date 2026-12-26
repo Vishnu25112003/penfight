@@ -17,6 +17,11 @@ const CORNER := 18.0
 	set(v):
 		color = v
 		queue_redraw()
+## Off for the small faces on cards, where the name is written under the portrait.
+@export var show_name := true:
+	set(v):
+		show_name = v
+		queue_redraw()
 @export var active := false:
 	set(v):
 		active = v
@@ -47,7 +52,7 @@ func _draw() -> void:
 	card.shadow_offset = Vector2(0, 4)
 	draw_style_box(card, r)
 	# Head and shoulders, in a lighter tint of the player's colour.
-	var strip := size.y * 0.26
+	var strip := size.y * 0.26 if show_name else 0.0
 	var body_area := Rect2(Vector2(8, 8), Vector2(size.x - 16, size.y - strip - 12))
 	var tint := color.lightened(0.45)
 	var cx := body_area.get_center().x
@@ -64,6 +69,8 @@ func _draw() -> void:
 	shoulders.append(Vector2(cx - sw, bottom))
 	draw_colored_polygon(shoulders, tint)
 	draw_circle(head, head_r, tint)
+	if not show_name:
+		return
 	# Name strip.
 	var sr := Rect2(Vector2(5, size.y - strip), Vector2(size.x - 10, strip - 5))
 	var strip_box := StyleBoxFlat.new()

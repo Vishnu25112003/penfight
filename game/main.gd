@@ -11,7 +11,8 @@ var _log_perf := false
 
 
 func _ready() -> void:
-	App.show_screen(FIRST_SCREEN)
+	# An unfinished match comes first, so it can be carried on.
+	App.show_screen(&"saved_match" if MatchSave.exists() else FIRST_SCREEN)
 	_log_perf = OS.is_debug_build() and OS.has_feature("mobile")
 	if _log_perf:
 		RenderingServer.viewport_set_measure_render_time(get_viewport().get_viewport_rid(), true)

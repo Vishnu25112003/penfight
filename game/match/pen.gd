@@ -146,7 +146,11 @@ func rest_height() -> float:
 
 ## Places the pen flat on the desk. Use only before the shot, never during one.
 func place(pos_xz: Vector2, yaw: float) -> void:
-	var t := Transform3D(Basis(Vector3.UP, yaw), Vector3(pos_xz.x, PenPhysics.DESK_TOP_Y + rest_height() + 0.002, pos_xz.y))
+	set_pose(Transform3D(Basis(Vector3.UP, yaw), Vector3(pos_xz.x, PenPhysics.DESK_TOP_Y + rest_height() + 0.002, pos_xz.y)))
+
+
+## Puts the pen exactly at a pose, at rest (placing, or carrying on a kept match).
+func set_pose(t: Transform3D) -> void:
 	global_transform = t
 	PhysicsServer3D.body_set_state(get_rid(), PhysicsServer3D.BODY_STATE_TRANSFORM, t)
 	linear_velocity = Vector3.ZERO

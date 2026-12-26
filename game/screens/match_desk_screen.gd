@@ -17,6 +17,10 @@ const CANCEL_TIP := "cancel_tip"
 
 ## The main scene (Room and Desk). Defaults to the running scene.
 var world: Node3D
+## A kept match to carry on (MatchDesk.build_save()). Defaults to App.resume_match.
+var resume := {}
+## The pause card while it is open, or null.
+var pause_menu: PauseMenu
 ## Who plays. Defaults to App.next_match, then to two players.
 var setup: MatchSetup
 
@@ -47,13 +51,20 @@ func _ready() -> void:
 	if setup == null:
 		setup = App.next_match as MatchSetup if App.next_match != null else MatchSetup.default_for(2)
 		App.next_match = null
+	if resume.is_empty():
+		resume = App.resume_match
+	App.resume_match = {}
+	# The screen keeps working while the game is paused; the desk and the aim stop.
+	process_mode = Node.PROCESS_MODE_ALWAYS
 
 	aim = FlickAim.new()
 	aim.name = "FlickAim"
+	aim.process_mode = Node.PROCESS_MODE_PAUSABLE
 	add_child(aim)
 	_build_hud()
 	desk = MatchDesk.new()
 	desk.name = "MatchDesk"
+	desk.process_mode = Node.PROCESS_MODE_PAUSABLE
 	add_child(desk)
 	desk.turn_started.connect(_on_turn_started)
 	desk.shot_started.connect(func(_p: int) -> void: _refresh())
@@ -62,9 +73,9 @@ func _ready() -> void:
 	desk.aim_allowed_changed.connect(func(_a: bool) -> void: _refresh())
 	aim.aim_started.connect(_on_aim_started)
 	aim.aim_cancelled.connect(_on_aim_cancelled)
-	desk.begin(world, aim, setup)
+	desk.begin(world, aim, setup, resume)
 	_update_board()
-	if not seen(FIRST_CARD):
+	if resume.is_empty() and not seen(FIRST_CARD):
 		_show_first_card()
 	_layout()
 
@@ -178,7 +189,9 @@ func _on_turn_started(player: int, opens: bool) -> void:
 	_status = ""
 	for p in portraits.size():
 		portraits[p].active = p == player
+	_update_board()
 	_refresh()
+	_keep()
 
 
 func _refresh() -> void:
@@ -203,9 +216,11 @@ func _on_round_over(entry: Dictionary) -> void:
 		pt.active = false
 	_update_board()
 	_refresh()
+	_keep()
 
 
 func _on_match_over(winner: int) -> void:
+	MatchSave.clear()
 	_update_board()
 	var wins := desk.rules.round_wins
 	var others: Array[String] = []
@@ -232,6 +247,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _new_match() -> void:
+	MatchSave.clear()
 	var next := MatchSetup.new()
 	next.names = setup.names
 	next.colors = setup.colors
@@ -241,6 +257,8 @@ func _new_match() -> void:
 
 
 func _exit_tree() -> void:
+	if is_inside_tree() and not setup.online:
+		get_tree().paused = false
 	var board := desk.room.get_node_or_null("Chalkboard") as Chalkboard if desk and desk.room else null
 	if board:
 		board.show_idle()
@@ -260,17 +278,74 @@ func _first_card_done() -> void:
 	_close_card()
 
 
+## Opens the pause card. Local matches freeze: the physics stops where it is, so a
+## sliding pen carries on exactly as it would have. Online matches keep running.
 func _show_menu() -> void:
-	if card:
+	if card or desk.rules == null:
 		return
 	desk.paused = true
-	_show_card("Paused", "round %d · first to %d" % [desk.rules.round_number + 1, GameRules.rounds_to_win(setup.player_count())],
-		"Back to the desk", _menu_back, "new match", _new_match)
+	if not setup.online:
+		get_tree().paused = true
+	var menu := PauseMenu.new()
+	menu.build(desk, not AudioServer.is_bus_mute(0))
+	menu.custom_minimum_size = Vector2(minf(size.x - EDGE * 4, 900), 0)
+	menu.back_pressed.connect(_menu_back)
+	menu.replay_pressed.connect(_menu_replay)
+	menu.sound_pressed.connect(_menu_sound)
+	menu.leave_pressed.connect(_menu_leave)
+	pause_menu = menu
+	_open_card(menu, menu.back_button)
+	_keep()
 
 
 func _menu_back() -> void:
-	desk.paused = false
 	_close_card()
+	_unpause()
+
+
+func _menu_replay() -> void:
+	_close_card()
+	_unpause()
+	_status = ""
+	desk.restart_round()
+
+
+func _menu_sound() -> void:
+	AudioServer.set_bus_mute(0, not AudioServer.is_bus_mute(0))
+	pause_menu.set_sound_on(not AudioServer.is_bus_mute(0))
+
+
+## Keeps the match and goes to the "not over yet" card.
+func _menu_leave() -> void:
+	_keep()
+	_unpause()
+	App.show_screen(&"saved_match")
+
+
+func _unpause() -> void:
+	if not setup.online:
+		get_tree().paused = false
+	desk.paused = false
+
+
+## Writes the match to the phone, as it stood at the start of this turn.
+func _keep() -> void:
+	if desk == null or setup.online:
+		return
+	var data := desk.build_save()
+	if not data.is_empty():
+		MatchSave.store(data)
+
+
+func _notification(what: int) -> void:
+	# A call, the home button or another app: pause, and keep the match in case the
+	# phone closes the game.
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT or what == NOTIFICATION_APPLICATION_PAUSED:
+		if desk and desk.rules and desk.rules.state != MatchRules.State.MATCH_WON:
+			if card == null:
+				# Deferred: while this notification goes round the tree, nodes cannot be added.
+				_show_menu.call_deferred()
+			_keep()
 
 
 ## A white card in the middle: heading, text, a main button and an optional small one.
@@ -309,12 +384,16 @@ func _show_card(heading: String, body: String, main_text: String, main_action: C
 		s.text = small_text
 		s.pressed.connect(small_action)
 		box.add_child(s)
+	_open_card(panel, main)
+
+
+func _open_card(panel: Control, focus: Control) -> void:
 	add_child(panel)
 	card = panel
 	desk.block_aim(true)
 	_layout()
 	Motion.pop_in(panel)
-	main.grab_focus.call_deferred()
+	focus.grab_focus.call_deferred()
 
 
 func _close_card() -> void:
@@ -322,6 +401,7 @@ func _close_card() -> void:
 		return
 	card.queue_free()
 	card = null
+	pause_menu = null
 	desk.block_aim(false)
 
 

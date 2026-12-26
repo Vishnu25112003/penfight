@@ -16,7 +16,7 @@ Write to a temporary file, then rename it, and keep one backup. Include a versio
 
 ## To-do
 
-- [ ] Save and load with a version number
+- [ ] Save and load with a version number (the unfinished match is already kept in `user://saved_match.json` by `MatchSave`, written then renamed, with a version; fold it in)
 - [ ] Backup and recovery
 - [ ] Save after each turn, and when the app goes to the background
 - [ ] Check values when loading

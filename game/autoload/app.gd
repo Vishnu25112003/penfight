@@ -11,6 +11,8 @@ var current_screen_name: StringName = &""
 ## Who plays the next match (MatchSetup), set by the screens before the match desk.
 ## The match desk takes it and clears it; null means the default two players.
 var next_match: RefCounted = null
+## A kept match to carry on (see MatchSave), set by "Carry on"; the match desk clears it.
+var resume_match := {}
 
 var _layer: CanvasLayer
 

@@ -14,6 +14,7 @@ signal match_over(winner: int)
 signal aim_allowed_changed(allowed: bool)
 
 const PEN_SCENE := preload("res://match/pen.tscn")
+const SAVE_VERSION := 1
 ## The wait after a round before the pens are set out again (a tap skips it).
 const NEXT_ROUND_DELAY := 2.5
 ## A shot that somehow never settles is ended after this long.
@@ -47,10 +48,16 @@ var _shot_time := 0.0
 var _knocked: Array[Pen] = []
 var _wait := -1.0
 var _blocked := 0                # cards on screen that stop aiming
+## The rules as the current round began, for "play this round again".
+var _round_rules := {}
+## The match as the current turn began (rules, pens, clock), for saving: a match can be
+## kept at the start of any turn, so leaving mid-shot keeps the turn before the shot.
+var _turn_state := {}
 
 
 ## Starts the match. world must hold Room (with Camera) and Desk/Desk, as main.tscn does.
-func begin(the_world: Node3D, the_aim: FlickAim, the_setup: MatchSetup) -> void:
+## saved: data from build_save() to carry on a kept match instead of starting a new one.
+func begin(the_world: Node3D, the_aim: FlickAim, the_setup: MatchSetup, saved := {}) -> void:
 	assert(the_setup.is_valid(), "a match needs 2 to 6 players, each with a colour and a pen")
 	world = the_world
 	setup = the_setup
@@ -82,6 +89,8 @@ func begin(the_world: Node3D, the_aim: FlickAim, the_setup: MatchSetup) -> void:
 	aim.auto_apply = false
 	aim.flicked.connect(_on_flicked)
 
+	if not saved.is_empty() and _restore(saved):
+		return
 	rules = MatchRules.new()
 	var opener := setup.opener
 	if opener < 0:
@@ -170,20 +179,89 @@ func score_line() -> String:
 	return "first to %d" % needed
 
 
+## True during a round (aiming or pens moving), when "play this round again" makes sense.
+func can_restart_round() -> bool:
+	return rules != null and not setup.online and not _round_rules.is_empty() \
+		and (rules.state == MatchRules.State.AIM or rules.state == MatchRules.State.PENS_MOVING)
+
+
+## Puts the match back as this round began: same score, same opener, pens on their spots.
+## Flicks made in the round are dropped.
+func restart_round() -> bool:
+	if not can_restart_round():
+		return false
+	aim.cancel()
+	rules = MatchRules.from_dict(_round_rules)
+	_wait = -1.0
+	_place_round_pens()
+	_announce_turn(true)
+	return true
+
+
+## Everything needed to carry on later, as JSON-safe values, or {} when the match is over.
+func build_save() -> Dictionary:
+	if rules == null or rules.state == MatchRules.State.MATCH_WON or rules.state == MatchRules.State.SETUP:
+		return {}
+	var d := {version = SAVE_VERSION, setup = setup.to_dict(), round_rules = _round_rules}
+	if rules.state == MatchRules.State.ROUND_WON or rules.state == MatchRules.State.ROUND_START:
+		d.rules = rules.to_dict()      # between rounds: the next round starts on carrying on
+		d.pens = []
+		d.opens = true
+		d.clock = clock
+	else:
+		d.merge(_turn_state, true)
+	return d
+
+
+func _restore(d: Dictionary) -> bool:
+	var r := MatchRules.from_dict(d.get("rules", {}))
+	if r == null or r.player_count != setup.player_count():
+		return false
+	rules = r
+	_round_rules = d.get("round_rules", {})
+	clock = float(d.get("clock", 0.0))
+	match rules.state:
+		MatchRules.State.ROUND_WON:
+			rules.next_round()
+			_start_round()
+		MatchRules.State.ROUND_START:
+			_start_round()
+		_:
+			var saved_pens: Array = d.get("pens", [])
+			if saved_pens.size() != pens.size():
+				_place_round_pens()
+			else:
+				for p in pens.size():
+					pens[p].set_pose(_pose_from(saved_pens[p]))
+			_announce_turn(bool(d.get("opens", false)))
+	return true
+
+
 # --- Inside -----------------------------------------------------------------
 
 func _start_round() -> void:
+	rules.start_round(clock)
+	_round_rules = rules.to_dict()
+	_place_round_pens()
+	_announce_turn(true)
+
+
+func _place_round_pens() -> void:
 	var size := desk.size
 	for p in pens.size():
 		# Offset by the round-1 opener, so the opener starts at the near end. With two
 		# players whoever opens a round is then always nearest the camera, as in the reference.
 		var s := spot(posmod(rules.start_position(p) - rules.first_opener, pens.size()), pens.size(), size)
 		pens[p].place(s.pos, s.yaw)
-	rules.start_round(clock)
-	_announce_turn(true)
 
 
 func _announce_turn(opens: bool) -> void:
+	_turn_state = {
+		rules = rules.to_dict(),
+		pens = pens.map(func(pen: Pen) -> Array: return _pose_to(pen.global_transform)),
+		opens = opens,
+		clock = clock,
+	}
 	aim.active_pen = current_pen()
 	_update_aim()
 	turn_started.emit(rules.current_player, opens)
@@ -250,6 +328,16 @@ func _shot_finished() -> void:
 			_update_aim()
 			round_over.emit(rules.history[before])
 			match_over.emit(rules.match_winner())
+
+
+static func _pose_to(t: Transform3D) -> Array:
+	var q := t.basis.get_rotation_quaternion()
+	return [t.origin.x, t.origin.y, t.origin.z, q.x, q.y, q.z, q.w]
+
+
+static func _pose_from(a: Array) -> Transform3D:
+	var q := Quaternion(float(a[3]), float(a[4]), float(a[5]), float(a[6])).normalized()
+	return Transform3D(Basis(q), Vector3(float(a[0]), float(a[1]), float(a[2])))
 
 
 func _update_aim() -> void:

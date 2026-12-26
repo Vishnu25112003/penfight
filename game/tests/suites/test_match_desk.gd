@@ -9,8 +9,9 @@ const PORTRAIT := Vector2i(1080, 2340)
 
 ## A world like main.tscn (Room and Desk) and a match desk screen, in their own viewport.
 ## window: a phone window size; the viewport gets the canvas size the UI really has.
-func _make(count := 2, opener := 1, window := PORTRAIT, first_time := false) -> Dictionary:
+func _make(count := 2, opener := 1, window := PORTRAIT, first_time := false, resume := {}, online := false) -> Dictionary:
 	MatchDeskScreen.first_time_path = FIRST_TIME
+	MatchSave.path = "user://test_saved_match.json"
 	if not first_time:
 		MatchDeskScreen.mark_seen(MatchDeskScreen.FIRST_CARD)
 		MatchDeskScreen.mark_seen(MatchDeskScreen.CANCEL_TIP)
@@ -32,7 +33,9 @@ func _make(count := 2, opener := 1, window := PORTRAIT, first_time := false) -> 
 	screen.world = world
 	var setup := MatchSetup.default_for(count)
 	setup.opener = opener
+	setup.online = online
 	screen.setup = setup
+	screen.resume = resume
 	vp.add_child(screen)
 	return {vp = vp, screen = screen, desk = screen.desk}
 
@@ -181,6 +184,7 @@ func test_full_match_ends_with_card() -> bool:
 			await t.process_frame
 			await t.process_frame
 	t.check_eq(desk.rules.state, MatchRules.State.MATCH_WON, "first to 3 wins the match")
+	t.check(not MatchSave.exists(), "a finished match is not kept")
 	t.check(winners == [0], "match_over names player 1")
 	t.check(screen.card != null and screen.card.find_child("MainButton", true, false) != null, "a card shows the winner")
 	var heading := screen.card.find_children("*", "Label", true, false)[0] as Label
@@ -240,11 +244,10 @@ func test_menu_pauses() -> bool:
 	await t.process_frame
 	screen.menu_button.pressed.emit()
 	t.check(desk.paused and screen.card != null and not desk.aim.enabled, "menu: paused, card shown, no aiming")
-	var lines := screen.card.find_children("*", "Label", true, false)
-	t.check_eq((lines[1] as Label).text, "round 1 · first to 3", "menu card says the round and the target")
-	(screen.card.find_child("MainButton", true, false) as Button).pressed.emit()
+	screen.pause_menu.back_button.pressed.emit()
 	await t.process_frame
 	t.check(not desk.paused and screen.card == null and desk.aim.enabled, "back to the desk carries on")
+	t.check(not t.paused, "game no longer paused")
 	m.vp.free()
 	return true
 
