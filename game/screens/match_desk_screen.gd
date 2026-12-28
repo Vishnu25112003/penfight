@@ -41,6 +41,7 @@ var tip: Control
 var moments: MatchMoments
 ## The sheet after a won match.
 var result: ResultSheet
+var review: MatchReview         # in place of the result sheet while open
 var _result_age := 0.0           # seconds since the result sheet came up
 
 var _opens := false
@@ -317,7 +318,7 @@ func _show_result() -> void:
 	add_child(sheet)
 	result = sheet
 	sheet.rematch_pressed.connect(_rematch)
-	sheet.review_pressed.connect(func() -> void: App.show_screen(ResultSheet.REVIEW_SCREEN))
+	sheet.review_pressed.connect(open_review)
 	sheet.link_pressed.connect(func(s: StringName) -> void: App.show_screen(s))
 	_place_result()
 	Motion.slide_in(sheet, Vector2(0, sheet.size.y + 80))
@@ -325,10 +326,45 @@ func _show_result() -> void:
 	sheet.rematch_button.grab_focus.call_deferred()
 
 
+## Match Review takes the result sheet's place over the desk; Back brings the sheet back.
+func open_review() -> void:
+	if result == null or review != null:
+		return
+	var scene: PackedScene = load(App.SCREENS_DIR + String(ResultSheet.REVIEW_SCREEN) + ".tscn")
+	review = scene.instantiate()
+	review.name = "MatchReview"
+	review.build(desk, result.size.x, size.y)
+	add_child(review)
+	review.back_pressed.connect(close_review)
+	review.rematch_pressed.connect(_rematch)
+	review.link_pressed.connect(func(s: StringName) -> void: App.show_screen(s))
+	result.visible = false
+	_place_result()
+	Motion.slide_in(review, Vector2(0, review.size.y + 80))
+	Sound.play(&"paper")
+	review.back_button.grab_focus.call_deferred()
+
+
+func close_review() -> void:
+	if review == null:
+		return
+	review.queue_free()
+	review = null
+	result.visible = true
+	_place_result()
+	Motion.slide_in(result, Vector2(0, 120))
+	result.review_button.grab_focus.call_deferred()
+
+
 func _place_result() -> void:
 	if result == null:
 		return
 	var insets := ScreenFit.safe_insets(get_window())
+	if review != null:
+		review.size = Vector2(review.custom_minimum_size.x, review.get_combined_minimum_size().y)
+		review.position = Vector2((size.x - review.size.x) * 0.5, size.y - insets.w - review.size.y)
+		moments.fit_above(review.position.y)
+		return
 	result.size = Vector2(result.custom_minimum_size.x, result.get_combined_minimum_size().y)
 	result.position = Vector2((size.x - result.size.x) * 0.5, size.y - insets.w - result.size.y)
 	moments.fit_above(result.position.y)
@@ -446,6 +482,8 @@ func _menu_leave() -> void:
 func back() -> void:
 	if pause_menu != null:
 		pause_menu.back_button.pressed.emit()
+	elif review != null:
+		close_review()
 	elif result != null:
 		App.show_screen(App.HOME if App.has_screen(App.HOME) else &"match_desk")
 	elif menu_button.visible:

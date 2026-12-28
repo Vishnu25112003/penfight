@@ -19,6 +19,14 @@ What was done, newest first. Back to [[Start Here]]. Add one entry each time a p
 
 ## Entries
 
+### Match Review (in review), 28 December 2026
+- By: Claude
+- Finished: the result sheet's Match Review button now shows and opens a review sheet over the same desk: "5 rounds · 77 flicks", each player's knocked off, went off and flicks, and round by round who took it, flicks, time and what happened. Long lines are cut with "…" and a tap shows them in full. Back (and Android back, Escape) returns to the result sheet; Rematch and the links work there too
+- Files added or changed: `game/screens/match_review.tscn`, `game/screens/match_review.gd`, `game/screens/match_desk_screen.gd`, `game/tests/suites/test_match_review.gd`, Match Review, File Register, Decisions and Doubts, Status
+- Tested on: this Linux machine (all checks pass) and recordings at a phone shape and 1280 x 800
+- Compared with reference: yes, same sheet over the desk with the two tables, totals in the heading, Back and Rematch; our own words
+- Left to do or known problems: not seen on the phone yet (no phone today)
+
 ### Home Menu (in review), 28 December 2026
 - By: Claude
 - Finished: ≡ at the top right of the home screen drops a torn paper panel with switches for room sound, game sounds, crowd, reduce motion and vibration. Each takes effect at once and is kept after a restart (`Settings`). The pause menu's sound switch is kept as well. The panel closes on a tap outside, back and Escape; on short screens its list scrolls. Rows for class ranking, feedback, privacy and support appear once their pages are built
