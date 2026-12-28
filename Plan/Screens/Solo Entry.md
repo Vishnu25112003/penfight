@@ -36,7 +36,7 @@ The site shows names publicly and lets the player change theirs once.
 ## Close this page
 
 - [x] Checked against the reference image or the live site (same order: prize pen, its name, how many stand in the way, points, name line, outlined button, sign in when built; our words; home screen card and sheet side by side above)
-- [ ] Works on a real phone (typing with the phone keyboard still to check)
+- [x] Works on a real phone (28 Dec: the lead typed a name and played solo against Lata on the Galaxy: "works fine")
 - [x] New files added to [[File Register]]
 - [x] Doubts and answers added to [[Decisions and Doubts]]
 - [x] Entry written in [[Record]]

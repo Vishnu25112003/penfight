@@ -27,6 +27,9 @@ const FAIL_LINE := "Something went wrong while loading."
 ## How fast the pen may move along the strip (share of the strip a second), so a jump in
 ## loading progress still reads as the pen sliding.
 const PEN_SPEED := 1.6
+## Once the room has loaded, the pen runs the rest of the way this much faster: nothing is
+## left to wait for.
+const DONE_SPEED := 4.0
 const STRIP_WIDTH := 0.84       # share of the screen width, at most STRIP_MAX
 const STRIP_MAX := 1100.0
 const FADE_TIME := 0.25
@@ -167,7 +170,7 @@ func _process(delta: float) -> void:
 				_fail("loading")
 			else:
 				progress = 1.0
-	shown = move_toward(shown, progress, PEN_SPEED * delta)
+	shown = move_toward(shown, progress, PEN_SPEED * (DONE_SPEED if progress >= 1.0 else 1.0) * delta)
 	_place_pen()
 	if not failed and not _loading and not _done and progress >= 1.0 and shown >= 1.0:
 		_done = true

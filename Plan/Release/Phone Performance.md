@@ -56,6 +56,7 @@ These are our targets, not measurements from the site.
 - [ ] Pens moving on Mobile (28 Dec 2026, `push=1`): 1 to 14 slow frames in each 4 seconds (3 to 6 %); 120 physics steps gave a few fewer (1 and 8 against 6 and 14), not enough alone to change the feel the lead approved at 240
 - [x] Download size measured (28 Dec 2026): the debug APK is **48.2 MB**, under the 80 MB target. About 25 MB of it is the engine library (70 MB unpacked); the largest game files are the four baked light maps (2.8 MB each). A release build drops debug code from the engine, so it will be smaller
 - [x] Start time measured (28 Dec 2026): **2.8 to 2.95 s** from launch to the first drawn screen ("Not over yet"), six starts of the debug build after a force stop, against the 4 s target. There is no home screen yet; measure again when [[Home Screen]] exists. `tools/phone/start_time.sh` reads the `FIRST_FRAME` log line
+- [x] Start time again with the loading and home screens (28 Dec 2026, evening): **4.0 to 4.3 s** to the home screen once the phone has started the game twice; **14.5 s** the very first time after install (every shader is built) and about 7 s the second time. It had grown to 8.5 s on every start: Godot saved the graphics pipeline cache with about 20 KB of spare bytes on this phone (the Mali driver says the cache is bigger than it writes), so every start threw the cache away and rebuilt all pipelines (2.5 s on the room's first frame). Only a clean quit wrote a good file, and Android players rarely quit cleanly. Fixed on our side: the cache is saved in 0.1 MB steps (`rendering_device/pipeline_cache/save_chunk_size_mb`) and `PipelineCacheFix` trims the spare bytes every 5 s and when the game goes to the background; Godot still checks the data's hash, so a wrong trim only means no cache. The loading screen's pen also runs the last stretch 4 times faster once the room has loaded
 - [x] Phone tools kept in the repo so they survive restarts: `tools/phone/run.sh` (build, install, screenshot), `probe.sh` (probe phases with clock x busy), `start_time.sh`, `heat.sh` (20 minutes of automatic play with thermal status each minute). The probe is `game/debug/perf_probe.gd`, started only in debug builds when `user://probe.cfg` exists. PERF lines now also count slow frames (over 25 ms)
 - [ ] Measure before changing anything
 - [ ] Check shadows, clear materials and texture sizes first
@@ -64,7 +65,7 @@ These are our targets, not measurements from the site.
 
 ## Done when
 
-- [ ] All three targets are met on the named phone (28 Dec 2026: download 48.2 MB and start 2.9 s are met; play averages 58.5 fps with about 2 % of frames slow, close to 60 but not every frame)
+- [ ] All three targets are met on the named phone (28 Dec 2026: download 48.2 MB is met; start 4.0 to 4.3 s to the home screen is at the 4 s line, the first start after install 14.5 s; play averages 58.5 fps with about 2 % of frames slow, close to 60 but not every frame)
 - [ ] No heat warning after 20 minutes of play (28 Dec 2026: 13.5 minutes of self-play, thermal status 0 throughout, chip flat at 40 °C from minute 2; the run was cut short when another app came to the front, so run the full 20 again)
 
 ## Close this page

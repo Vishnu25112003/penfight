@@ -54,7 +54,7 @@ Eleven rivals in order, with pens at stake. **Most of this was not seen.**
 ## Close this page
 
 - [ ] Checked against the reference image or the live site
-- [ ] Works on a real phone
+- [ ] Works on a real phone (28 Dec: the lead played the first rival, Lata, on the Galaxy: "works fine". Stakes beyond the First Bench, the title and the certificate still to try there)
 - [x] New files added to [[File Register]]
 - [x] Doubts and answers added to [[Decisions and Doubts]]
 - [x] Entry written in [[Record]]

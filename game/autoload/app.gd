@@ -20,6 +20,8 @@ var resume_match := {}
 ## Still menus (nothing moving behind them) draw at this rate to save battery.
 ## A screen says it is still through an `is_still() -> bool` method.
 const STILL_FPS := 30
+## Seconds between checks of the pipeline cache file.
+const CACHE_CHECK_EVERY := 5.0
 
 var _layer: CanvasLayer
 var _fps: FrameRate
@@ -39,6 +41,16 @@ func _ready() -> void:
 	var win := get_window()
 	ScreenFit.apply(win)
 	win.size_changed.connect(func() -> void: ScreenFit.apply(win))
+	# Godot saves the graphics pipeline cache as the game runs; on some phones the file
+	# comes out a little long and is thrown away on the next start (PipelineCacheFix).
+	# Trim it now and then while the game runs, and whenever it goes to the background.
+	var t := Timer.new()
+	t.name = "PipelineCacheTimer"
+	t.wait_time = CACHE_CHECK_EVERY
+	t.process_mode = Node.PROCESS_MODE_ALWAYS
+	t.timeout.connect(PipelineCacheFix.trim)
+	add_child(t)
+	t.start()
 
 
 ## Android's back button (and the tests): the current screen's back() if it has one,
@@ -53,6 +65,8 @@ func go_back() -> void:
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
 		go_back()
+	elif what == NOTIFICATION_APPLICATION_PAUSED or what == NOTIFICATION_APPLICATION_FOCUS_OUT:
+		PipelineCacheFix.trim()
 
 
 ## True when res://screens/<screen_name>.tscn exists (links to pages not built yet stay hidden).

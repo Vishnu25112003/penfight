@@ -19,6 +19,14 @@ What was done, newest first. Back to [[Start Here]]. Add one entry each time a p
 
 ## Entries
 
+### Phone: start-up freeze and slow start fixed, 28 December 2026
+- By: Claude
+- Finished: the game froze on a plain dark brown screen on the Galaxy at every start: the loading screen loaded the classroom on a background thread, and on this phone that hung the first frame for good (the build from this morning was older than the loading screen, so it had never run there). The classroom now loads on the main thread once the strip shows. Start-up then took 8.5 s: Godot's saved pipeline cache came out about 20 KB too long on this phone and was thrown away every start. `PipelineCacheFix` trims it, and the cache is saved in small steps; start is now 4.0 to 4.3 s (14.5 s the very first time after install). The lead played solo against Lunchbox Lata on the phone: works fine
+- Files added or changed: `game/screens/loading_screen.gd`, `game/platform/pipeline_cache_fix.gd`, `game/autoload/app.gd`, `game/project.godot`, `game/tests/suites/test_pipeline_cache_fix.gd`, Loading Screen, Phone Performance, Solo Entry, Solo Championship, File Register, Decisions and Doubts, Status
+- Tested on: the Galaxy F17 (timing builds with log lines at every start-up step; starts after a force stop, the way Android closes games) and this Linux machine (all tests pass)
+- Compared with reference: not needed
+- Left to do or known problems: the very first start after install is 14.5 s (every shader built once); the pen holds still while the room loads
+
 ### Solo Championship (in review), 28 December 2026
 - By: Claude
 - Finished: the ladder (eleven rivals, beaten, next or locked, points and how many beaten); the rival card (face, name, line, pen, what a win pays and a loss costs) with the stake: a pen from your box and a clear warning; "Flick off" plays with the staked pen. Results move pens and points (`SoloProgress`, `user://solo.json`): win their pen and points, lose your stake and half their points; the First Bench can never be lost. Beating the eleventh gives the title, the Triangle Crown and the certificate (Save picture writes a PNG); then challengers from the top six, and a lost defence loses the title. A solo match left half way is kept in its own file and waits on the ladder (carry on or give up); results are written so closing the app can never copy or lose a pen. The result sheet says what moved and leads back to the ladder or to the certificate. The home card counts real progress. I'M IN now opens the ladder with the first rival's card open. Points moved into one file

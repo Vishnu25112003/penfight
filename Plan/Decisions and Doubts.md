@@ -25,6 +25,8 @@ Back to [[Start Here]]. When a question is answered, write the answer and date h
 
 | Decision | Date |
 |---|---|
+| The loading screen loads the classroom on the main thread (the strip holds still for about half a second): a background-thread load froze the Galaxy test phone at every start | 28 December 2026 |
+| The Vulkan pipeline cache is saved in 0.1 MB steps and trimmed by our own code (`PipelineCacheFix`), because Godot 4.8 leaves spare bytes on this phone's driver and then rejects the file; worth checking again after a Godot update | 28 December 2026 |
 | Solo stakes: you play with the pen you stake. Win: their pen and points. Lose: the stake and half their points (never below 0). The First Bench can be staked but only points go, so the choice is your best pen at a risk or the safe one | 28 December 2026 |
 | Champions defend against a challenger from the top six (half their points); losing a defence loses the title, won back by beating the eleventh again. The certificate stays | 28 December 2026 |
 | A solo match is kept in its own file (never in place of a local match); left half way it waits on the ladder to carry on or give up (a loss); a match never kept is called off. No replaying a round in solo | 28 December 2026 |

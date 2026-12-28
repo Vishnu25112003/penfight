@@ -181,6 +181,8 @@ For looking at only. Never copy these into the game.
 | `store/feature_graphic.png` | store feature graphic 1024 x 500, first draft | [[Paper and Icons]] | Claude | 28 Dec 2026 |
 | `game/tests/suites/test_paper_icons.gd` | logo in one place, icons draw, tape and torn edges stretch, app icon sizes | [[Paper and Icons]] | Claude | 28 Dec 2026 |
 | `Plan/Reference Images/app icon.png` | the app icon at several sizes and as an adaptive circle | [[Paper and Icons]] | Claude | 28 Dec 2026 |
+| `game/platform/pipeline_cache_fix.gd` | PipelineCacheFix: trims the spare bytes Godot leaves at the end of the saved Vulkan pipeline cache on some phones, so the next start can use it | [[Phone Performance]] | Claude | 28 Dec 2026 |
+| `game/tests/suites/test_pipeline_cache_fix.gd` | PipelineCacheFix tests (long file trimmed, right, short and strange files left alone) | [[Phone Performance]] | Claude | 28 Dec 2026 |
 | `game/match/solo_progress.gd` | SoloProgress: the Solo Championship's saved state (beaten, points, title, defences, the match at stake) and its rules; results written so a pen is never copied or lost | [[Solo Championship]] | Claude | 28 Dec 2026 |
 | `game/match/solo_rules.gd`, `game/data/solo/solo_rules.tres` | SoloRules: points per rival, what a loss costs, defence pay and challengers, in one file | [[Solo Championship]] | Claude | 28 Dec 2026 |
 | `game/screens/solo_ladder.tscn`, `solo_ladder_screen.gd` | the ladder: eleven rivals, rival card with the stake and its warning, carry on or give up a kept match, challenger and certificate link for champions | [[Solo Championship]] | Claude | 28 Dec 2026 |
