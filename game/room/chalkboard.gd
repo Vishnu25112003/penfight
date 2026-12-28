@@ -123,7 +123,7 @@ func _build() -> void:
 		_text(homework[i], Vector2(3.5, -1.6 - i * 0.5), 52, HORIZONTAL_ALIGNMENT_LEFT)
 	_text(monitor, Vector2(3.5, -4.85), 44, HORIZONTAL_ALIGNMENT_LEFT)
 	# Score corner.
-	_text("PEN FIGHTERS", Vector2(-5.4, -2.6), 66, HORIZONTAL_ALIGNMENT_LEFT)
+	_text(Logo.NAME, Vector2(-5.4, -2.6), 66, HORIZONTAL_ALIGNMENT_LEFT)
 	_line(Vector2(-5.4, -2.92), Vector2(-3.3, -2.92), 0.03)
 	_best_label = _text("best of 5", Vector2(-5.3, -3.2), 44, HORIZONTAL_ALIGNMENT_LEFT)
 	_score_labels = [

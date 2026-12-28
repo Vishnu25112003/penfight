@@ -91,22 +91,7 @@ static func crop_for(area: Vector2, tex: Vector2) -> Rect2:
 
 
 func _draw_out() -> void:
-	if _font == null:
-		return
-	var fs := int(size.x * 0.3)
-	var text := "OUT"
-	var w := _font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs)
-	var box := Rect2(-w * 0.5 - Vector2(14, 4), w + Vector2(28, 8))
-	draw_set_transform(Vector2(size.x * 0.5, size.y * 0.36), deg_to_rad(-12.0))
-	var stamp := StyleBoxFlat.new()
-	stamp.bg_color = Color(1, 1, 1, 0.85)
-	stamp.border_color = Palette.RED
-	stamp.set_border_width_all(5)
-	stamp.set_corner_radius_all(6)
-	draw_style_box(stamp, box)
-	draw_string(_font, Vector2(-w.x * 0.5, _font.get_ascent(fs) * 0.5 - _font.get_descent(fs) * 0.5), text,
-		HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Palette.RED)
-	draw_set_transform(Vector2.ZERO)
+	Stamp.draw(self, Vector2(size.x * 0.5, size.y * 0.36), "OUT", int(size.x * 0.3), Palette.RED)
 
 
 func _draw_name_strip(strip: float) -> void:

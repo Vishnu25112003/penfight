@@ -11,10 +11,9 @@ const PAGE_MAX := 1100.0
 ## left of the list once Solo Entry exists).
 const WIDE_FROM := 1250.0
 const EDGE := 28.0
-const PEN_PICTURE := preload("res://art/pens/needle_icon.png")
 const ANTON := preload("res://fonts/anton_regular.ttf")
 
-const GAME_NAME := "PEN FIGHTERS"
+const GAME_NAME := Logo.NAME
 const HEADING := "READY TO FLICK?"
 const HELP := "Bring your friends to the desk."
 const SECTION := "PLAY TOGETHER"
@@ -23,13 +22,12 @@ const SCROLL_HINT := "scroll for more ↓"
 ## Links at the foot of the page, shown once their screens exist.
 const FOOTER := [["how to play", &"how_to_play"], ["credits", &"credits"]]
 
-enum Icon { PEOPLE, GLOBE, LINK, CUP }
 ## The ways to play. A row shows only when App.has_screen(screen) is true.
 const ROWS := [
-	{id = &"local", title = "LOCAL", line = "2 to 6 players · one phone", screen = &"match_desk", icon = Icon.PEOPLE},
-	{id = &"instant", title = "INSTANT", line = "play someone online right now", screen = &"instant_match", icon = Icon.GLOBE},
-	{id = &"friend", title = "FRIEND", line = "send a friend a link to your desk", screen = &"friend_desk", icon = Icon.LINK},
-	{id = &"tournaments", title = "TOURNAMENTS", line = "class leagues and cups", screen = &"tournaments", icon = Icon.CUP},
+	{id = &"local", title = "LOCAL", line = "2 to 6 players · one phone", screen = &"match_desk", icon = Icons.Kind.LOCAL},
+	{id = &"instant", title = "INSTANT", line = "play someone online right now", screen = &"instant_match", icon = Icons.Kind.INSTANT},
+	{id = &"friend", title = "FRIEND", line = "send a friend a link to your desk", screen = &"friend_desk", icon = Icons.Kind.FRIEND},
+	{id = &"tournaments", title = "TOURNAMENTS", line = "class leagues and cups", screen = &"tournaments", icon = Icons.Kind.TOURNAMENTS},
 ]
 
 var dim: ColorRect
@@ -112,22 +110,8 @@ func _build_content() -> VBoxContainer:
 	box.name = "Content"
 	box.add_theme_constant_override("separation", 18)
 
-	var logo := HBoxContainer.new()
+	var logo := Logo.new()
 	logo.name = "Logo"
-	logo.alignment = BoxContainer.ALIGNMENT_CENTER
-	logo.add_theme_constant_override("separation", 18)
-	var pen := TextureRect.new()
-	pen.texture = PEN_PICTURE
-	pen.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	pen.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	pen.custom_minimum_size = Vector2(150, 40)
-	logo.add_child(pen)
-	var name_label := Label.new()
-	name_label.text = GAME_NAME
-	name_label.add_theme_font_override("font", ANTON)
-	name_label.add_theme_font_size_override("font_size", 52)
-	name_label.add_theme_color_override("font_color", Palette.INK)
-	logo.add_child(name_label)
 	box.add_child(logo)
 
 	var rule := ColorRect.new()
@@ -396,7 +380,7 @@ class HomeRow:
 		hbox.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		hbox.add_theme_constant_override("separation", 24)
 		hbox.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		var pic := RowIcon.new()
+		var pic := IconView.new()
 		pic.kind = kind
 		pic.custom_minimum_size = Vector2(96, 96)
 		pic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -449,31 +433,3 @@ class HomeRow:
 		l.add_theme_color_override("font_color", color)
 		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		return l
-
-
-## Small ink drawings until Paper and Icons makes the final icons.
-class RowIcon:
-	extends Control
-	var kind := 0
-
-	func _draw() -> void:
-		var c := Palette.INK
-		var s := size
-		var m := s * 0.5
-		match kind:
-			Icon.PEOPLE:
-				for dx in [-0.22, 0.22]:
-					var p := m + Vector2(dx * s.x, -0.1 * s.y)
-					draw_arc(p, s.x * 0.12, 0, TAU, 24, c, 4.0)
-					draw_arc(p + Vector2(0, s.y * 0.38), s.x * 0.22, PI, TAU, 24, c, 4.0)
-				draw_arc(m + Vector2(0, -0.18 * s.y), s.x * 0.1, 0, TAU, 24, Palette.RED_INK, 4.0)
-			Icon.GLOBE:
-				draw_arc(m, s.x * 0.36, 0, TAU, 40, c, 4.0)
-				draw_line(m - Vector2(s.x * 0.36, 0), m + Vector2(s.x * 0.36, 0), c, 3.0)
-				draw_arc(m, s.x * 0.36, -PI * 0.5, PI * 0.5, 24, c, 3.0)
-			Icon.LINK:
-				draw_arc(m + Vector2(-s.x * 0.12, s.y * 0.12), s.x * 0.16, 0, TAU, 24, c, 4.0)
-				draw_arc(m + Vector2(s.x * 0.12, -s.y * 0.12), s.x * 0.16, 0, TAU, 24, c, 4.0)
-			Icon.CUP:
-				draw_rect(Rect2(m + Vector2(-s.x * 0.2, -s.y * 0.3), Vector2(s.x * 0.4, s.y * 0.35)), Palette.GOLD)
-				draw_rect(Rect2(m + Vector2(-s.x * 0.15, s.y * 0.2), Vector2(s.x * 0.3, s.y * 0.1)), Palette.GOLD)

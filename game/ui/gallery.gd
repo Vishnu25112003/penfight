@@ -69,7 +69,7 @@ func _build_page() -> Control:
 	page.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var box := VBoxContainer.new()
 	page.add_child(box)
-	box.add_child(_label("PEN FIGHTERS", &"HeadingLabel"))
+	box.add_child(_label(Logo.NAME, &"HeadingLabel"))
 	box.add_child(_caps("Notebook page"))
 	var body := _label("Flick your pen. Knock the others off the desk. Last pen on the desk wins the round.", &"")
 	body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -79,7 +79,28 @@ func _build_page() -> Control:
 	var league := _label("LEAGUE TABLE · ARCHIVO", &"LeagueLabel")
 	box.add_child(league)
 	box.add_child(_link("How to play"))
+	box.add_child(_caps("Icons, tape and stamp"))
+	var icons := HFlowContainer.new()
+	icons.name = "Icons"
+	for k in Icons.Kind.values():
+		var v := IconView.new()
+		v.kind = k
+		v.custom_minimum_size = Vector2(72, 72)
+		icons.add_child(v)
+	var tape := Tape.new()
+	icons.add_child(tape)
+	var stamp := StampView.new()
+	icons.add_child(stamp)
+	box.add_child(icons)
 	return page
+
+
+class StampView extends Control:
+	func _ready() -> void:
+		custom_minimum_size = Vector2(170, 80)
+
+	func _draw() -> void:
+		Stamp.draw(self, size * 0.5, "KEPT", 40, Palette.RED)
 
 
 func _build_card() -> Control:

@@ -171,6 +171,16 @@ For looking at only. Never copy these into the game.
 | `game/tests/suites/test_pause_menu.gd` | Pause Menu tests (card, freeze and resume, play this round again, sound, leave and carry on, mid-shot leave, losing focus, online, saved card, broken file) | [[Pause Menu]] | Claude | 26 Dec 2026 |
 | `sound_src/make_sounds.py` | makes every game sound (numpy and scipy, fixed seed) into `game/sound/` | [[Sound]] | Claude | 26 Dec 2026 |
 | `game/debug/perf_probe.gd` | phone performance probe (debug builds only): switches parts of the scene off in turn and logs graphics time and slow frames per phase | [[Phone Performance]] | Claude | 28 Dec 2026 |
+| `game/ui/logo.gd` | the logo in one file: the words in Anton and the Needle until the lead's logo; `PICTURE` swaps it everywhere | [[Paper and Icons]] | Claude | 28 Dec 2026 |
+| `game/ui/icons.gd` | every menu icon drawn in code (modes, menu, camera, arrows, crown, podium, trophy) | [[Paper and Icons]] | Claude | 28 Dec 2026 |
+| `game/ui/icon_view.gd` | one icon as a Control | [[Paper and Icons]] | Claude | 28 Dec 2026 |
+| `game/ui/stamp.gd` | rubber stamp drawing (tilted word in a box) | [[Paper and Icons]] | Claude | 28 Dec 2026 |
+| `game/ui/tape.gd` | see-through tape strip with torn ends | [[Paper and Icons]] | Claude | 28 Dec 2026 |
+| `tools/icon/make_icon.py` | draws the app icon (all Android sizes, adaptive, themed) and the store feature graphic | [[Paper and Icons]] | Claude | 28 Dec 2026 |
+| `game/art/icon/*.png` | app icon 512 and 192, adaptive foreground, background and monochrome 432 | [[Paper and Icons]] | Claude | 28 Dec 2026 |
+| `store/feature_graphic.png` | store feature graphic 1024 x 500, first draft | [[Paper and Icons]] | Claude | 28 Dec 2026 |
+| `game/tests/suites/test_paper_icons.gd` | logo in one place, icons draw, tape and torn edges stretch, app icon sizes | [[Paper and Icons]] | Claude | 28 Dec 2026 |
+| `Plan/Reference Images/app icon.png` | the app icon at several sizes and as an adaptive circle | [[Paper and Icons]] | Claude | 28 Dec 2026 |
 | `tools/faces/make_faces.py` | draws the faces from our own vector shapes (skin, hair, expression, glasses, prop) and writes 512 PNGs | [[Faces]] | Claude | 28 Dec 2026 |
 | `game/art/faces/style_test_a.png`, `style_test_b.png` | the two style-test faces for the lead | [[Faces]] | Claude | 28 Dec 2026 |
 | `game/art/faces/silhouette.png` | no-face silhouette with a question mark, tinted per player | [[Faces]] | Claude | 28 Dec 2026 |

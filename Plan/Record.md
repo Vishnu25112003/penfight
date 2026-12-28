@@ -19,6 +19,14 @@ What was done, newest first. Back to [[Start Here]]. Add one entry each time a p
 
 ## Entries
 
+### Paper and Icons (in review), 28 December 2026
+- By: Claude
+- Finished: the logo in one file (`Logo`: the Needle and "PEN FIGHTERS" in Anton until the lead's logo; one line swaps it everywhere). One icon set drawn in code: Local, Instant, Friend, Tournaments, menu, camera, arrows, crown, podium, trophy; the home rows and desk buttons use it. Stamp (the portrait's OUT) and tape. The app icon: our pen knocking another away on notebook paper, in every Android size, adaptive and themed; until now builds showed Godot's icon. A first-draft store feature graphic
+- Files added or changed: `game/ui/logo.gd`, `game/ui/icons.gd`, `game/ui/icon_view.gd`, `game/ui/stamp.gd`, `game/ui/tape.gd`, `game/ui/icon_button.gd`, `game/ui/portrait.gd`, `game/ui/gallery.gd`, `game/screens/home_screen.gd`, `game/room/chalkboard.gd`, `tools/icon/make_icon.py`, `game/art/icon/`, `store/feature_graphic.png`, `game/project.godot`, `game/export_presets.cfg`, `game/tests/suites/test_paper_icons.gd`, Paper and Icons, File Register, Decisions and Doubts, Status
+- Tested on: this Linux machine (1,218 checks pass), the UI gallery, and an exported Android APK (icons inside)
+- Compared with reference: yes, same kind of hand-drawn icons and paper; nothing taken from the site
+- Left to do or known problems: the lead's logo when it comes; store screenshots with the phone at Android Release; the icon on the phone's home screen not seen yet
+
 ### Faces (style test, waiting on the lead), 28 December 2026
 - By: Claude
 - Finished: a face maker of our own (`tools/faces/make_faces.py`) drawing half-body school portraits from vector shapes (navy waistcoat, white shirt and tie, soft shading, dark outline, a prop). Style test: two faces, each in normal, happy and upset, and at 60 pixels, on `Plan/Reference Images/faces style test.png`. The silhouette with a question mark now shows on every portrait in the player's colour
