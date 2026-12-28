@@ -26,3 +26,15 @@ func test_no_probe_without_file() -> bool:
 	if main:
 		t.check(main.find_children("*", "PerfProbe", false, false).is_empty(), "the game runs without the probe")
 	return true
+
+
+func test_display_rate_picks_60() -> bool:
+	var modes := [[1, 1080, 2340, 90.0], [2, 1080, 2340, 60.0], [3, 720, 1560, 60.0]]
+	t.check_eq(DisplayRate.pick_mode(modes, [1, 1080, 2340, 90.0], 60.0), 2, "60 Hz mode at the same size")
+	t.check_eq(DisplayRate.pick_mode([[1, 1080, 2340, 120.0], [2, 1080, 2340, 90.0]], [1, 1080, 2340, 120.0], 60.0), 1,
+		"120 Hz (an exact multiple) beats 90 Hz for 60 fps")
+	t.check_eq(DisplayRate.pick_mode([[1, 1080, 2340, 90.0]], [1, 1080, 2340, 90.0], 60.0), 1,
+		"one mode only: keep it (the preferred refresh rate then picks 60)")
+	t.check_eq(ProjectSettings.get_setting("threading/worker_pool/max_threads"), 2,
+		"two worker threads: eight woke thousands of times a second for two pens")
+	return true

@@ -11,7 +11,7 @@ extends Node
 ## start = seconds to wait first (to open a match); push = flick every pen at each phase start.
 
 const PHASES := ["all", "no_ui", "no_room", "no_desk", "no_pens", "no_shadow", "no_3d",
-	"scale50", "linear", "no_env", "empty3d", "t120", "no_report", "room_flat", "room_noaniso"]
+	"scale50", "linear", "no_env", "empty3d", "t120", "no_report", "room_flat", "room_noaniso", "room_simple", "scale75"]
 const SLOW_FRAME := 0.025
 
 var phases: Array[String] = ["all", "no_room", "no_3d"]
@@ -116,7 +116,7 @@ func _set_phase(n: String) -> void:
 	_last = n
 	var empty := n == "empty3d"
 	get_viewport().disable_3d = n == "no_3d"
-	get_viewport().scaling_3d_scale = 0.5 if n == "scale50" else 1.0
+	get_viewport().scaling_3d_scale = 0.5 if n == "scale50" else (0.75 if n == "scale75" else 1.0)
 	Engine.physics_ticks_per_second = 120 if n == "t120" else _ticks
 	if room:
 		room.visible = n != "no_room"
@@ -168,6 +168,8 @@ func _room_materials(room: Node3D, n: String) -> void:
 				mi.set_surface_override_material(i, _flat_material())
 			elif n == "room_noaniso" and used is ShaderMaterial:
 				mi.set_surface_override_material(i, _plain_filter(used as ShaderMaterial))
+			elif n == "room_simple" and used is ShaderMaterial:
+				mi.set_surface_override_material(i, _simple(used as ShaderMaterial))
 			else:
 				mi.set_surface_override_material(i, original)
 
@@ -188,3 +190,25 @@ func _plain_filter(m: ShaderMaterial) -> ShaderMaterial:
 		copy.shader = shader
 		_noaniso[m] = copy
 	return _noaniso[m]
+
+
+## room_simple: the room's textures without the lighting maths (albedo x baked light only).
+var _simple_copies := {}
+func _simple(m: ShaderMaterial) -> ShaderMaterial:
+	if not _simple_copies.has(m):
+		var copy := m.duplicate() as ShaderMaterial
+		var shader := Shader.new()
+		var code := m.shader.code
+		var i := code.find("void fragment()")
+		shader.code = code.substr(0, i) + """void fragment() {
+	vec3 albedo = albedo_color.rgb;
+	if (use_albedo_texture) {
+		albedo *= texture(albedo_texture, UV).rgb;
+	}
+	vec3 baked = texture(lightmap, UV2).rgb;
+	ALBEDO = albedo * (room_ambient * baked.r + room_sun_color * 0.6 * baked.g) + emission.rgb;
+}
+"""
+		copy.shader = shader
+		_simple_copies[m] = copy
+	return _simple_copies[m]

@@ -6,6 +6,7 @@ const FIRST_SCREEN := &"match_desk"
 ## so `adb logcat -s godot` shows it during phone tests.
 const FPS_LOG_EVERY := 5.0
 const PROBE_CONFIG := "user://probe.cfg"
+const AUTOPLAY_CONFIG := "user://autoplay.cfg"
 
 var _fps_timer := 0.0
 var _log_perf := false
@@ -17,6 +18,7 @@ func _ready() -> void:
 	# An unfinished match comes first, so it can be carried on.
 	App.show_screen(&"saved_match" if MatchSave.exists() else FIRST_SCREEN)
 	Sound.start_room()
+	DisplayRate.ask(60.0)
 	_log_perf = OS.is_debug_build() and OS.has_feature("mobile")
 	if _log_perf:
 		RenderingServer.viewport_set_measure_render_time(get_viewport().get_viewport_rid(), true)
@@ -25,6 +27,11 @@ func _ready() -> void:
 			var probe := PerfProbe.new()
 			probe.configure(PerfProbe.read_config(PROBE_CONFIG))
 			add_child(probe)
+		# tools/phone/heat.sh puts this file on the phone to let the game play by itself.
+		if FileAccess.file_exists(AUTOPLAY_CONFIG):
+			var auto := AutoPlay.new()
+			auto.configure(PerfProbe.read_config(AUTOPLAY_CONFIG))
+			add_child(auto)
 		_log_first_frame()
 
 
@@ -33,6 +40,8 @@ func _log_first_frame() -> void:
 	await RenderingServer.frame_post_draw
 	await RenderingServer.frame_post_draw
 	print("FIRST_FRAME engine_ms=%d" % Time.get_ticks_msec())
+	for line in DisplayRate.log_lines:
+		print("DISPLAY ", line)
 
 
 func _process(delta: float) -> void:
@@ -42,7 +51,8 @@ func _process(delta: float) -> void:
 	# Real frame time, whatever the game speed (knockouts slow time down).
 	var real := delta / maxf(Engine.time_scale, 0.01)
 	_worst = maxf(_worst, real)
-	if real > PerfProbe.SLOW_FRAME:
+	# Still screens run at 30 fps on purpose (App.STILL_FPS); their frames are not slow.
+	if real > PerfProbe.SLOW_FRAME and not App.is_still():
 		_slow += 1
 	if _fps_timer >= FPS_LOG_EVERY:
 		_fps_timer = 0.0

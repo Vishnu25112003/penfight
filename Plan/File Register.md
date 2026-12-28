@@ -171,12 +171,14 @@ For looking at only. Never copy these into the game.
 | `game/tests/suites/test_pause_menu.gd` | Pause Menu tests (card, freeze and resume, play this round again, sound, leave and carry on, mid-shot leave, losing focus, online, saved card, broken file) | [[Pause Menu]] | Claude | 26 Dec 2026 |
 | `sound_src/make_sounds.py` | makes every game sound (numpy and scipy, fixed seed) into `game/sound/` | [[Sound]] | Claude | 26 Dec 2026 |
 | `game/debug/perf_probe.gd` | phone performance probe (debug builds only): switches parts of the scene off in turn and logs graphics time and slow frames per phase | [[Phone Performance]] | Claude | 28 Dec 2026 |
-| `game/tests/suites/test_perf_probe.gd` | probe tests (config read, no probe without the file) | [[Phone Performance]] | Claude | 28 Dec 2026 |
+| `game/platform/display_rate.gd` | asks Android for the screen rate that matches the frame cap (60 Hz), through Godot's AndroidRuntime bridge | [[Phone Performance]] | Claude | 28 Dec 2026 |
+| `game/debug/auto_play.gd` | plays the game by itself for the heat check (debug builds only, started by `user://autoplay.cfg`) | [[Phone Performance]] | Claude | 28 Dec 2026 |
+| `game/tests/suites/test_perf_probe.gd` | probe tests (config read, no probe without the file), 60 Hz mode choice, worker threads | [[Phone Performance]] | Claude | 28 Dec 2026 |
 | `tools/phone/common.sh` | shared phone settings: finds the phone by `adb mdns services`, starts the game | [[Phone Performance]] | Claude | 28 Dec 2026 |
 | `tools/phone/run.sh` | exports, installs and starts the debug build, takes a screenshot | [[Phone Performance]] | Claude | 28 Dec 2026 |
 | `tools/phone/probe.sh` | runs the probe and prints graphics clock, busy and clock x busy per phase | [[Phone Performance]] | Claude | 28 Dec 2026 |
 | `tools/phone/start_time.sh` | three cold starts, time from launch to the first drawn frame | [[Phone Performance]] | Claude | 28 Dec 2026 |
-| `tools/phone/heat.sh` | plays by itself for 20 minutes and logs thermal status, temperatures and fps each minute | [[Phone Performance]] | Claude | 28 Dec 2026 |
+| `tools/phone/heat.sh` | lets the game play itself (auto_play) for 20 minutes and logs thermal status, temperatures and fps each minute, then counts slow frames | [[Phone Performance]] | Claude | 28 Dec 2026 |
 | `game/sound/*.wav` | the 49 sounds: flick, pen_hit_soft, pen_hit_hard, desk_tap, floor_fall, paper (4 each); chalk, stamp, tin, cheer, groan, ooh, whispers (3 each); slide_loop, fan_loop, voices_loop, school_bell | [[Sound]] | Claude | 26 Dec 2026 |
 | `game/default_bus_layout.tres` | sound buses Room, Game and Crowd | [[Sound]] | Claude | 26 Dec 2026 |
 | `game/autoload/sound.gd` | autoload Sound: plays sounds without repeats, loudness from strength, loops, bus switches | [[Sound]] | Claude | 26 Dec 2026 |

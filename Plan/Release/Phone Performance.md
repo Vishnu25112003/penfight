@@ -21,7 +21,7 @@ These are our targets, not measurements from the site.
 ## To-do
 
 - [x] Team chooses the Android test phone and writes its model here and in [[Decisions and Doubts]] (Samsung Galaxy F17 5G, 90 Hz screen)
-- [ ] Ask Android for the screen's 60 Hz mode while playing. Tried 26 Dec 2026 by switching the phone itself to 60 Hz (Motion smoothness: Standard, then put back): the slow frames stayed (25 to 48 ms), so 60 Hz alone does not fix them. Still worth doing later for even frame spacing; it needs `Surface.setFrameRate` from a small Android plugin
+- [x] Ask Android for the screen's 60 Hz mode while playing. Done 28 Dec 2026 without a plugin: `game/platform/display_rate.gd` uses Godot's AndroidRuntime bridge to set the window's preferred refresh rate to 60 (Android 16 lists one 90 Hz mode with 60 as an alternative rate). Checked on the phone: the display service reports the app asks for 60 and the screen runs at 60 Hz while the game is open. At 90 Hz, 60 fps frames alternated between 11.1 and 22.2 ms, so every other frame had only 11.1 ms; now each has 16.7 ms. At rest: 60 fps, longest frame 17 ms
 - [ ] Find the slow frames (work in progress, 26 Dec 2026). What the measurements found:
   - It is not only knockouts: **any flick** gives 25 to 50 ms frames while the pens move and for a while after. With the 3D view switched off, the same moving pens give smooth frames, so the graphics chip is the limit
   - The phone keeps the graphics clock low: it never went above 611 MHz (the chip can do 949) even at 90 % busy, and it moves the clock to keep about 80 % busy. So the "gpu ms" figure barely changes when work is removed; measure **clock x busy** instead (`/sys/kernel/gpu/gpu_clock` and `gpu_busy`, readable by adb)
@@ -41,6 +41,17 @@ These are our targets, not measurements from the site.
   | room without anisotropic filtering | same | same |
 
   Compatibility saves Mobile's own full-screen passes (about 120 less for the empty 3D view), but the room costs three times as much, even in a flat colour, so the cost there is covering the screen (likely drawing the room's pixels several times, as it does not sort solid objects front to back), not the room's shader or its filtering. Mobile is cheaper overall
+- [ ] Slow frames in real play (28 Dec 2026). `tools/phone/heat.sh 3` lets the game play itself (`game/debug/auto_play.gd`, a flick every 4 s, Rematch at the end) and counts frames over 25 ms in each 5 s window (about 300 frames):
+
+  | Setting (screen at 60 Hz) | Slow frames per 5 s |
+  |---|---|
+  | as before (8 worker threads, 240 physics steps) | about 45 (15 %) |
+  | 3D at 75 % resolution | worse (about 80 to 90) |
+  | **2 worker threads** (kept) | **15 (5 %)** |
+  | 2 worker threads and 120 physics steps | 5 (under 2 %), 58 fps on average, a whole match played |
+
+  An Android system trace (Perfetto, 12 s of play) showed why: the GPU took 17.3 ms a frame on average, and Godot's 8 worker threads (Jolt's physics jobs) woke about 830 times a second each and used about 8 s of CPU in 12 s on the small cores, for two pens. Phone CPU and GPU share one power budget. `threading/worker_pool/max_threads=2` is now set. 1 worker thread is not measured yet (the run was cut short)
+- [ ] 120 physics steps a second: the lead must feel it first (Pen Physics was tuned and approved at 240; damping depends on the step rate). If approved, re-run the Pen Physics tests and tune
 - [ ] Pens moving on Mobile (28 Dec 2026, `push=1`): 1 to 14 slow frames in each 4 seconds (3 to 6 %); 120 physics steps gave a few fewer (1 and 8 against 6 and 14), not enough alone to change the feel the lead approved at 240
 - [x] Download size measured (28 Dec 2026): the debug APK is **48.2 MB**, under the 80 MB target. About 25 MB of it is the engine library (70 MB unpacked); the largest game files are the four baked light maps (2.8 MB each). A release build drops debug code from the engine, so it will be smaller
 - [x] Start time measured (28 Dec 2026): **2.8 to 2.95 s** from launch to the first drawn screen ("Not over yet"), six starts of the debug build after a force stop, against the 4 s target. There is no home screen yet; measure again when [[Home Screen]] exists. `tools/phone/start_time.sh` reads the `FIRST_FRAME` log line

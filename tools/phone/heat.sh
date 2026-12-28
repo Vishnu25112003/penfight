@@ -1,27 +1,31 @@
 #!/bin/bash
-# Heat check: plays for MINUTES (default 20) with a soft flick every few seconds and logs,
-# once a minute, Android's thermal status (0 = none; 1+ = warnings), the chip and skin
-# temperatures and the game's last PERF line. Output also goes to /tmp/heat.log.
+# Heat check: the game plays itself (game/debug/auto_play.gd) for MINUTES (default 20) and,
+# once a minute, this logs Android's thermal status (0 = none; 1+ = warnings), the chip
+# and skin temperatures and the game's last PERF line. Output also goes to /tmp/heat.log.
 . "$(dirname "$0")/common.sh"
 find_phone
 MIN=${1:-20}
+# Extra autoplay settings for experiments, e.g. "ticks=120" or "scale=0.75".
+EXTRA=${2:-}
+printf 'every=4\n%s\n' "$(echo "$EXTRA" | tr ' ' '\n')" | adb shell "run-as $PKG sh -c 'cat > files/autoplay.cfg'"
+adb logcat -c
 start_game
-sleep 8; adb shell input tap 540 1400; sleep 4
-END=$(( $(date +%s) + MIN * 60 )); NEXT=0; i=0
-: > /tmp/heat.log
+sleep 8; adb shell input tap 540 1400
+END=$(( $(date +%s) + MIN * 60 ))
+: > /tmp/heat.log; : > /tmp/heat_perf.log
 while [ "$(date +%s)" -lt "$END" ]; do
-	# Alternate soft flicks and stronger ones off the side; tap where Rematch sits after a match.
-	if [ $((i % 4)) -eq 3 ]; then adb shell input swipe 540 1400 120 1420 700
-	else adb shell input swipe 540 1400 540 1520 450; fi
-	sleep 5
-	[ $((i % 12)) -eq 11 ] && adb shell input tap 540 2220
-	i=$((i + 1))
-	if [ "$(date +%s)" -ge "$NEXT" ]; then
-		NEXT=$(( $(date +%s) + 60 ))
-		TH=$(adb shell dumpsys thermalservice | awk '/Thermal Status:/ {print $3; exit}')
-		AP=$(adb shell dumpsys thermalservice | grep -m1 'mName=AP' | sed 's/.*mValue=\([0-9.]*\).*/\1/')
-		SK=$(adb shell dumpsys thermalservice | grep -m1 'mName=SKIN' | sed 's/.*mValue=\([0-9.]*\).*/\1/')
-		PERF=$(adb logcat -d -s godot:V | grep PERF | tail -1 | sed 's/.*PERF //')
-		echo "$(date +%H:%M:%S) thermal=$TH ap=$AP skin=$SK $PERF" | tee -a /tmp/heat.log
-	fi
+	sleep 60
+	TS=$(adb shell dumpsys thermalservice)
+	TH=$(echo "$TS" | awk '/Thermal Status:/ {print $3; exit}')
+	AP=$(echo "$TS" | grep -m1 'mName=AP' | sed 's/.*mValue=\([0-9.]*\).*/\1/')
+	SK=$(echo "$TS" | grep -m1 'mName=SKIN' | sed 's/.*mValue=\([0-9.]*\).*/\1/')
+	LOG=$(adb logcat -d -s godot:V); adb logcat -c
+	echo "$LOG" | grep PERF >> /tmp/heat_perf.log
+	PERF=$(echo "$LOG" | grep PERF | tail -1 | sed 's/.*PERF //')
+	AUTO=$(echo "$LOG" | grep AUTOPLAY | tail -1 | sed 's/.*AUTOPLAY //')
+	echo "$(date +%H:%M:%S) thermal=$TH ap=$AP skin=$SK | $PERF | $AUTO" | tee -a /tmp/heat.log
 done
+adb shell "run-as $PKG rm files/autoplay.cfg"
+echo "PERF windows: $(wc -l < /tmp/heat_perf.log), fps per window:"
+grep -o "fps=[0-9]*" /tmp/heat_perf.log | sort | uniq -c | sort -rn | head -5
+echo "slow frames (over 25 ms) in all: $(grep -o "slow=[0-9]*" /tmp/heat_perf.log | cut -d= -f2 | awk "{s+=\$1} END {print s}")"
