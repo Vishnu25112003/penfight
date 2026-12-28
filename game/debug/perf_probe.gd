@@ -11,7 +11,7 @@ extends Node
 ## start = seconds to wait first (to open a match); push = flick every pen at each phase start.
 
 const PHASES := ["all", "no_ui", "no_room", "no_desk", "no_pens", "no_shadow", "no_3d",
-	"scale50", "linear", "no_env", "empty3d", "t120", "no_report"]
+	"scale50", "linear", "no_env", "empty3d", "t120", "no_report", "room_flat", "room_noaniso"]
 const SLOW_FRAME := 0.025
 
 var phases: Array[String] = ["all", "no_room", "no_3d"]
@@ -136,6 +136,55 @@ func _set_phase(n: String) -> void:
 			shadow.visible = n != "no_shadow"
 		if n == "no_report" or prev == "no_report":
 			pen.report_impacts = n != "no_report"
+	if room:
+		_room_materials(room, n)
 	if _env:
 		_env.tonemap_mode = Environment.TONE_MAPPER_LINEAR if n == "linear" else _tonemap
 		we.environment = null if n == "no_env" else _env
+
+
+## room_flat: the room in one flat unshaded colour (the cost of covering the screen).
+## room_noaniso: the room's own shader without anisotropic filtering.
+var _room_swaps := {}      # MeshInstance3D -> original surface override materials
+var _flat: StandardMaterial3D
+var _noaniso := {}         # original ShaderMaterial -> copy on the plain-filter shader
+
+
+func _room_materials(room: Node3D, n: String) -> void:
+	var model := room.get_node_or_null("Model")
+	if model == null:
+		return
+	for node in model.find_children("*", "MeshInstance3D", true, false):
+		var mi := node as MeshInstance3D
+		if not _room_swaps.has(mi):
+			var keep := []
+			for i in mi.mesh.get_surface_count():
+				keep.append(mi.get_surface_override_material(i))
+			_room_swaps[mi] = keep
+		for i in mi.mesh.get_surface_count():
+			var original: Material = _room_swaps[mi][i]
+			var used: Material = original if original else mi.mesh.surface_get_material(i)
+			if n == "room_flat":
+				mi.set_surface_override_material(i, _flat_material())
+			elif n == "room_noaniso" and used is ShaderMaterial:
+				mi.set_surface_override_material(i, _plain_filter(used as ShaderMaterial))
+			else:
+				mi.set_surface_override_material(i, original)
+
+
+func _flat_material() -> StandardMaterial3D:
+	if _flat == null:
+		_flat = StandardMaterial3D.new()
+		_flat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		_flat.albedo_color = Color(0.55, 0.5, 0.4)
+	return _flat
+
+
+func _plain_filter(m: ShaderMaterial) -> ShaderMaterial:
+	if not _noaniso.has(m):
+		var copy := m.duplicate() as ShaderMaterial
+		var shader := Shader.new()
+		shader.code = m.shader.code.replace("filter_linear_mipmap_anisotropic", "filter_linear_mipmap")
+		copy.shader = shader
+		_noaniso[m] = copy
+	return _noaniso[m]
