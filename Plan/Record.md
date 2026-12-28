@@ -19,6 +19,14 @@ What was done, newest first. Back to [[Start Here]]. Add one entry each time a p
 
 ## Entries
 
+### Info Pages (in review, waiting on the lead), 28 December 2026
+- By: Claude
+- Finished: How to Play, four picture cards drawn in code (knock theirs off, pull back and let go, one flick each, stay on the desk) with Next and Back, swipe and arrow keys; the last card opens Local. Credits, read from CREDITS.md, with each font's source and licence and the full licence text on request. The home screen has a footer with both links. CREDITS.md and the font licence files now ship in the Android build
+- Files added or changed: `game/screens/info_screen.gd`, `game/screens/how_to_play.tscn`, `game/screens/how_to_play.gd`, `game/screens/credits.tscn`, `game/screens/credits.gd`, `game/screens/home_screen.gd`, `game/export_presets.cfg`, `game/CREDITS.md`, `game/tests/suites/test_info_pages.gd`, Info Pages, File Register, Decisions and Doubts, Status
+- Tested on: this Linux machine (1,156 checks pass) and a recording at a phone shape
+- Compared with reference: no reference image; the site keeps these on web pages. Our words throughout
+- Left to do or known problems: the lead needs to supply terms, a privacy policy and a support address; then the links go in. Not tried on the phone yet
+
 ### Match Review (in review), 28 December 2026
 - By: Claude
 - Finished: the result sheet's Match Review button now shows and opens a review sheet over the same desk: "5 rounds · 77 flicks", each player's knocked off, went off and flicks, and round by round who took it, flicks, time and what happened. Long lines are cut with "…" and a tap shows them in full. Back (and Android back, Escape) returns to the result sheet; Rematch and the links work there too

@@ -171,6 +171,12 @@ For looking at only. Never copy these into the game.
 | `game/tests/suites/test_pause_menu.gd` | Pause Menu tests (card, freeze and resume, play this round again, sound, leave and carry on, mid-shot leave, losing focus, online, saved card, broken file) | [[Pause Menu]] | Claude | 26 Dec 2026 |
 | `sound_src/make_sounds.py` | makes every game sound (numpy and scipy, fixed seed) into `game/sound/` | [[Sound]] | Claude | 26 Dec 2026 |
 | `game/debug/perf_probe.gd` | phone performance probe (debug builds only): switches parts of the scene off in turn and logs graphics time and slow frames per phase | [[Phone Performance]] | Claude | 28 Dec 2026 |
+| `game/screens/info_screen.gd` | shared base for the info pages: page over the room, heading, "‹ back", scrolling, back goes home | [[Info Pages]] | Claude | 28 Dec 2026 |
+| `game/screens/how_to_play.tscn` | How to Play screen | [[Info Pages]] | Claude | 28 Dec 2026 |
+| `game/screens/how_to_play.gd` | How to Play: four picture cards drawn in code (goal, flick, turns, out), Next/Back, swipe | [[Info Pages]] | Claude | 28 Dec 2026 |
+| `game/screens/credits.tscn` | Credits screen | [[Info Pages]] | Claude | 28 Dec 2026 |
+| `game/screens/credits.gd` | Credits read from CREDITS.md, with each font licence on request | [[Info Pages]] | Claude | 28 Dec 2026 |
+| `game/tests/suites/test_info_pages.gd` | info page tests (cards, swipe, offline, fit on four screens, credits from the file, footer links) | [[Info Pages]] | Claude | 28 Dec 2026 |
 | `game/screens/match_review.tscn` | Match Review (its existence shows the result sheet's button) | [[Match Review]] | Claude | 28 Dec 2026 |
 | `game/screens/match_review.gd` | Match Review sheet: each player's knocked off, went off and flicks; round by round with time and what happened; long lines cut and shown in full on tap | [[Match Review]] | Claude | 28 Dec 2026 |
 | `game/tests/suites/test_match_review.gd` | Match Review tests (opens and goes back, totals equal the rounds, cut and full text, five screen shapes, names) | [[Match Review]] | Claude | 28 Dec 2026 |

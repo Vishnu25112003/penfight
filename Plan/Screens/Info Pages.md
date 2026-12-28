@@ -20,21 +20,21 @@ Write all text ourselves.
 
 ## To-do
 
-- [ ] How to Play: 4 picture cards (goal, flick, turns, out)
-- [ ] Credits screen from CREDITS.md
+- [x] How to Play: 4 picture cards (goal, flick, turns, out). Pictures drawn in code; Next and Back, swipe, arrow keys; the last card says "Let's play" and opens Local. Linked from the home screen's footer
+- [x] Credits screen from CREDITS.md (each font with source and licence, "licence ›" shows the full text; `CREDITS.md` and the font licences are added to the export so they ship)
 - [ ] Lead supplies terms, privacy policy and support address
-- [ ] Links to those pages
+- [ ] Links to those pages (ready to add: the home menu shows `privacy` and `support` rows once they have somewhere to go)
 
 ## Done when
 
-- [ ] How to Play works offline
+- [x] How to Play works offline
 - [ ] All links open on a phone
 
 ## Close this page
 
 - [ ] Checked against the reference image or the live site
 - [ ] Works on a real phone
-- [ ] New files added to [[File Register]]
-- [ ] Doubts and answers added to [[Decisions and Doubts]]
-- [ ] Entry written in [[Record]]
+- [x] New files added to [[File Register]]
+- [x] Doubts and answers added to [[Decisions and Doubts]]
+- [x] Entry written in [[Record]]
 - [ ] [[Status]] changed to **done**

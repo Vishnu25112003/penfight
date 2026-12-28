@@ -20,6 +20,9 @@ const HELP := "Bring your friends to the desk."
 const SECTION := "PLAY TOGETHER"
 const SCROLL_HINT := "scroll for more ↓"
 
+## Links at the foot of the page, shown once their screens exist.
+const FOOTER := [["how to play", &"how_to_play"], ["credits", &"credits"]]
+
 enum Icon { PEOPLE, GLOBE, LINK, CUP }
 ## The ways to play. A row shows only when App.has_screen(screen) is true.
 const ROWS := [
@@ -34,6 +37,7 @@ var scroll: ScrollContainer
 var column: VBoxContainer
 var page: NotebookPage
 var rows := {}                  # id -> HomeRow, visible rows only
+var footer_links := {}          # screen -> LinkButton
 var scroll_hint: Label
 var quit_card: PanelContainer
 var menu_button: IconButton
@@ -162,6 +166,29 @@ func _build_content() -> VBoxContainer:
 		rows[r.id] = row
 	box.add_child(list)
 	_show_kept_match()
+
+	# Footer: the info pages that are built (terms, privacy and support wait for the lead).
+	var footer := HFlowContainer.new()
+	footer.name = "Footer"
+	footer.alignment = FlowContainer.ALIGNMENT_CENTER
+	footer.add_theme_constant_override("h_separation", 40)
+	for f in FOOTER:
+		if not App.has_screen(f[1]):
+			continue
+		var link := LinkButton.new()
+		link.name = String(f[1]).capitalize().replace(" ", "")
+		link.text = f[0]
+		link.underline = LinkButton.UNDERLINE_MODE_ALWAYS
+		link.add_theme_color_override("font_color", Palette.INK_SOFT)
+		link.add_theme_font_size_override("font_size", Palette.TEXT_SMALL)
+		link.pressed.connect(App.show_screen.bind(f[1]))
+		footer.add_child(link)
+		footer_links[f[1]] = link
+	if footer.get_child_count() > 0:
+		var gap2 := Control.new()
+		gap2.custom_minimum_size = Vector2(0, 20)
+		box.add_child(gap2)
+		box.add_child(footer)
 	return box
 
 

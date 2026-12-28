@@ -10,4 +10,4 @@ Source and licence of every outside font, sound or texture used in Pen Fighters.
 
 Sounds: every file in `sound/` is ours, made from nothing by `sound_src/make_sounds.py` (no recordings or samples from anywhere). No outside sounds are used.
 
-The fonts are used unchanged. The licence files must ship with the game (the Info Pages credits screen should name them too).
+The fonts are used unchanged. Their licence texts ship with the game and can be read on the Credits page.
