@@ -3,8 +3,8 @@ class_name Portrait
 extends Control
 ## A player's portrait for the match desk corners: a card in the player's colour with a
 ## head-and-shoulders outline and their name on a strip below. The player whose turn it
-## is shows bright with a light edge; the others are dimmed. The Faces page will replace
-## the outline with the chosen face.
+## is shows bright with a light edge; the others are dimmed. With no face chosen it shows
+## the silhouette (art/faces/silhouette.png) in a darker tint of the player's colour.
 
 const DIM := 0.45
 const CORNER := 18.0
@@ -34,6 +34,14 @@ const CORNER := 18.0
 		out = v
 		queue_redraw()
 
+## The player's face (art/faces/*.png, 512 square), or null for the silhouette.
+@export var face: Texture2D:
+	set(v):
+		face = v
+		queue_redraw()
+
+const SILHOUETTE := preload("res://art/faces/silhouette.png")
+
 var _font: Font
 
 
@@ -57,28 +65,29 @@ func _draw() -> void:
 	card.shadow_size = 6
 	card.shadow_offset = Vector2(0, 4)
 	draw_style_box(card, r)
-	# Head and shoulders, in a lighter tint of the player's colour.
+	# The face, or the silhouette in a darker tint of the player's colour. Square pictures
+	# are cropped at the sides (tall cards) or the bottom (wide cards), never stretched.
 	var strip := size.y * 0.26 if show_name else 0.0
-	var body_area := Rect2(Vector2(8, 8), Vector2(size.x - 16, size.y - strip - 12))
-	var tint := color.lightened(0.45)
-	var cx := body_area.get_center().x
-	var head_r := body_area.size.x * 0.2
-	var head := Vector2(cx, body_area.position.y + body_area.size.y * 0.38)
-	var shoulders := PackedVector2Array()
-	var sw := body_area.size.x * 0.42
-	var top := head.y + head_r * 1.05
-	var bottom := body_area.end.y
-	for i in 13:
-		var a := PI + PI * i / 12.0
-		shoulders.append(Vector2(cx + cos(a) * sw, top + head_r * 0.9 + sin(a) * head_r * 0.9))
-	shoulders.append(Vector2(cx + sw, bottom))
-	shoulders.append(Vector2(cx - sw, bottom))
-	draw_colored_polygon(shoulders, tint)
-	draw_circle(head, head_r, tint)
+	var area := Rect2(Vector2(6, 6), Vector2(size.x - 12, size.y - strip - 8))
+	var pic: Texture2D = face if face else SILHOUETTE
+	var tint := Palette.WHITE if face else color.darkened(0.45)
+	draw_texture_rect_region(pic, area, crop_for(area.size, pic.get_size()), tint)
 	if show_name:
 		_draw_name_strip(strip)
 	if out:
 		_draw_out()
+
+
+## The part of a square picture that fills `area` without stretching: the middle when
+## the area is tall, the top when it is wide.
+static func crop_for(area: Vector2, tex: Vector2) -> Rect2:
+	if area.x <= 0.0 or area.y <= 0.0:
+		return Rect2(Vector2.ZERO, tex)
+	var a := area.x / area.y
+	if a < tex.x / tex.y:
+		var w := tex.y * a
+		return Rect2(Vector2((tex.x - w) * 0.5, 0.0), Vector2(w, tex.y))
+	return Rect2(Vector2.ZERO, Vector2(tex.x, tex.x / a))
 
 
 func _draw_out() -> void:

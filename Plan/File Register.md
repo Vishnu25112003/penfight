@@ -171,6 +171,10 @@ For looking at only. Never copy these into the game.
 | `game/tests/suites/test_pause_menu.gd` | Pause Menu tests (card, freeze and resume, play this round again, sound, leave and carry on, mid-shot leave, losing focus, online, saved card, broken file) | [[Pause Menu]] | Claude | 26 Dec 2026 |
 | `sound_src/make_sounds.py` | makes every game sound (numpy and scipy, fixed seed) into `game/sound/` | [[Sound]] | Claude | 26 Dec 2026 |
 | `game/debug/perf_probe.gd` | phone performance probe (debug builds only): switches parts of the scene off in turn and logs graphics time and slow frames per phase | [[Phone Performance]] | Claude | 28 Dec 2026 |
+| `tools/faces/make_faces.py` | draws the faces from our own vector shapes (skin, hair, expression, glasses, prop) and writes 512 PNGs | [[Faces]] | Claude | 28 Dec 2026 |
+| `game/art/faces/style_test_a.png`, `style_test_b.png` | the two style-test faces for the lead | [[Faces]] | Claude | 28 Dec 2026 |
+| `game/art/faces/silhouette.png` | no-face silhouette with a question mark, tinted per player | [[Faces]] | Claude | 28 Dec 2026 |
+| `Plan/Reference Images/faces style test.png` | the style test sheet for the lead (expressions, 60 px, silhouette) | [[Faces]] | Claude | 28 Dec 2026 |
 | `game/autoload/save_file.gd` | every save goes through here: JSON with a version, write then rename, one backup, fallback, value-check helpers | [[Save]] | Claude | 28 Dec 2026 |
 | `game/tests/suites/test_save.gd` | save tests (backup, killed at each step, broken files, damaged values refused, kept match after a turn, settings JSON) | [[Save]] | Claude | 28 Dec 2026 |
 | `game/screens/info_screen.gd` | shared base for the info pages: page over the room, heading, "‹ back", scrolling, back goes home | [[Info Pages]] | Claude | 28 Dec 2026 |

@@ -20,10 +20,10 @@ Mix genders, skin tones and hair. If an AI image tool is used, check its licence
 
 ## To-do
 
-- [ ] Style test with 2 faces, approved by the lead
+- [ ] Style test with 2 faces, approved by the lead (made 28 Dec: ![[faces style test.png]] Both drawn by `tools/faces/make_faces.py` from our own shapes, each shown in normal, happy and upset, and at 60 pixels. **Waiting for the lead's yes** before the 12 + 11)
 - [ ] 12 player faces
 - [ ] 11 rival faces, each with normal, happy and upset
-- [ ] Silhouette in six colours
+- [x] Silhouette in six colours (one white silhouette with the question mark cut out, tinted in each player's colour by the portrait; now on the desk corners, result and review)
 - [ ] Export at 512 square
 
 ## Done when

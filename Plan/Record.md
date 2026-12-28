@@ -19,6 +19,14 @@ What was done, newest first. Back to [[Start Here]]. Add one entry each time a p
 
 ## Entries
 
+### Faces (style test, waiting on the lead), 28 December 2026
+- By: Claude
+- Finished: a face maker of our own (`tools/faces/make_faces.py`) drawing half-body school portraits from vector shapes (navy waistcoat, white shirt and tie, soft shading, dark outline, a prop). Style test: two faces, each in normal, happy and upset, and at 60 pixels, on `Plan/Reference Images/faces style test.png`. The silhouette with a question mark now shows on every portrait in the player's colour
+- Files added or changed: `tools/faces/make_faces.py`, `game/art/faces/*.png`, `game/ui/portrait.gd`, `game/CREDITS.md`, Faces, File Register, Decisions and Doubts, Status
+- Tested on: this Linux machine (all checks pass) and a recording of the desk corners
+- Compared with reference: yes, same kind of portrait as the reference's face picker; our own drawing
+- Left to do or known problems: the lead approves the style (or asks for changes), then the 12 player faces and 11 rivals with three expressions each
+
 ### Save (in review), 28 December 2026
 - By: Claude
 - Finished: one writer for every save (`SaveFile`): JSON with a version, written to a temporary file then renamed, with the file before kept as a backup; a broken or wrong-version file falls back to the backup, then to a new game. The kept match now checks every value on loading (kinds, ranges, players at the desk, pen names) and is refused cleanly if damaged. Settings and the first-time tips moved from ConfigFile to JSON. The match is still kept at every turn and when the app goes to the background
