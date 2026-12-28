@@ -5,6 +5,7 @@ extends Node
 signal screen_changed(screen_name: StringName)
 
 const SCREENS_DIR := "res://screens/"
+const HOME := &"home_screen"
 
 var current_screen: Control = null
 var current_screen_name: StringName = &""
@@ -36,6 +37,20 @@ func _ready() -> void:
 	var win := get_window()
 	ScreenFit.apply(win)
 	win.size_changed.connect(func() -> void: ScreenFit.apply(win))
+
+
+## Android's back button (and the tests): the current screen's back() if it has one,
+## otherwise the home screen. Home asks before closing the game.
+func go_back() -> void:
+	if is_instance_valid(current_screen) and current_screen.has_method("back"):
+		current_screen.call("back")
+	elif current_screen_name != HOME and has_screen(HOME):
+		show_screen(HOME)
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
+		go_back()
 
 
 ## True when res://screens/<screen_name>.tscn exists (links to pages not built yet stay hidden).

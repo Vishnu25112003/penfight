@@ -1,7 +1,7 @@
 extends Node3D
 ## Root of the game. Holds the 3D classroom and the desk, and opens the first screen.
 
-const FIRST_SCREEN := &"match_desk"
+const FIRST_SCREEN := &"home_screen"
 ## Debug builds on phones print the frame rate to the log this often (seconds),
 ## so `adb logcat -s godot` shows it during phone tests.
 const FPS_LOG_EVERY := 5.0
@@ -15,8 +15,8 @@ var _slow := 0                     # frames over 25 ms since the last PERF line
 
 
 func _ready() -> void:
-	# An unfinished match comes first, so it can be carried on.
-	App.show_screen(&"saved_match" if MatchSave.exists() else FIRST_SCREEN)
+	# The home screen shows a kept match on its Local row ("continue").
+	App.show_screen(FIRST_SCREEN)
 	Sound.start_room()
 	DisplayRate.ask(60.0)
 	_log_perf = OS.is_debug_build() and OS.has_feature("mobile")

@@ -19,6 +19,14 @@ What was done, newest first. Back to [[Start Here]]. Add one entry each time a p
 
 ## Entries
 
+### Home Screen (in review), 28 December 2026
+- By: Claude
+- Finished: the game now opens on a home screen after loading: a notebook page over the darkened classroom with our logo ("PEN FIGHTERS"), heading and help line, and "PLAY TOGETHER" with the Local row. A kept match turns Local into "continue" with the score in red; it opens the "Not over yet" card. Other rows (Instant, Friend, Tournaments) are written in and appear once their screens exist. Page drop-in and row fade, none with reduce motion. Short screens get a tighter page. Android back asks "Leave the game?" on home, opens or closes the pause menu on the desk, and goes home elsewhere. "Leave the desk" in the pause menu and on the result sheet now go home
+- Files added or changed: `game/screens/home_screen.tscn`, `game/screens/home_screen.gd`, `game/main.gd`, `game/autoload/app.gd`, `game/screens/match_desk_screen.gd`, `game/screens/saved_match_screen.gd`, `game/project.godot`, `game/tests/suites/test_home_screen.gd`, `game/tests/suites/test_pause_menu.gd`, Home Screen, File Register, Decisions and Doubts, Status
+- Tested on: this Linux machine (979 checks pass) and recordings of the real start at a phone shape and 1280 x 800
+- Compared with reference: yes, same page-over-the-room layout, heading, help line and rows with an icon, name, line, kept match and red arrow; the solo card and the other rows wait for their pages; our words throughout
+- Left to do or known problems: not seen on the phone yet (no phone today), including the back button. The wide two-column layout comes with the solo card. The solo card needs [[Save]] and [[Solo Entry]]
+
 ### Loading Screen (in review), 28 December 2026
 - By: Claude
 - Finished: the game now starts on a loading screen: a torn notebook strip tilted 1 degree on a dark brown-grey background, our own words, and a pen that slides along under the strip with the real loading progress. The classroom and desk (`main.tscn`) load in the background; the game is put in the tree under the strip, which fades out after the game has drawn, so there is no flash. A failed load shows "Try again". The boot splash has the same colour and no image. Reduce motion skips the drop and fade

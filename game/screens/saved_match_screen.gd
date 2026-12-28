@@ -2,7 +2,7 @@ class_name SavedMatchScreen
 extends Control
 ## "Not over yet": shown when a local match was left unfinished (Pause Menu "leave the
 ## desk", or the phone closed the game). Score, whose flick it is, "Carry on" and
-## "new match". A stand-in until Local Players and Home Screen show it in their place.
+## "new match". The home screen's Local row opens it when a match is kept.
 
 var data := {}
 var setup: MatchSetup
@@ -79,6 +79,12 @@ func next_text() -> String:
 	if rules.state == MatchRules.State.AIM or rules.state == MatchRules.State.PENS_MOVING:
 		return "round %d · %s to flick" % [rules.round_number + 1, setup.names[rules.current_player]]
 	return "round %d next" % (rules.round_number + 1)
+
+
+## Android's back button: back to the home screen.
+func back() -> void:
+	if App.has_screen(App.HOME):
+		App.show_screen(App.HOME)
 
 
 func _carry_on() -> void:

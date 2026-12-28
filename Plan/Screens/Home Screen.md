@@ -31,28 +31,28 @@ The main menu: a notebook page lying over the classroom.
 
 ## To-do
 
-- [ ] Build the page for phone portrait
-- [ ] Name the screen `screens/home_screen.tscn`: the [[Result Screen]] link appears by itself once it exists
-- [ ] Add the wide layout
+- [x] Build the page for phone portrait (our words: "PEN FIGHTERS", "READY TO FLICK?", "Bring your friends to the desk.", "PLAY TOGETHER"; the site's words are not used)
+- [x] Name the screen `screens/home_screen.tscn`: the [[Result Screen]] link appears by itself once it exists
+- [ ] Add the wide layout (so far: from 1,250 px wide the page is wider, up to 1,100 px; short screens get a tighter page so Local shows without scrolling. The solo card on the left comes with [[Solo Entry]])
 - [ ] Solo card reads real progress from Save
-- [ ] Local row shows a saved match and its score
-- [ ] Hide rows whose feature is not built yet, instead of showing dead buttons
-- [ ] Add the page drop-in and small stagger for the rows
-- [ ] Leave out "Get the app" inside the app itself
-- [ ] Connect every row to its screen
+- [x] Local row shows a saved match and its score ("continue →", "2-player match kept" in red, "score 1 - 0"; it opens the "Not over yet" card with Carry on and new match)
+- [x] Hide rows whose feature is not built yet, instead of showing dead buttons (Instant, Friend and Tournaments are written in and show once their screens exist; the solo card, top buttons, pen tin and footer links wait for their pages)
+- [x] Add the page drop-in and small stagger for the rows (none with reduce motion)
+- [x] Leave out "Get the app" inside the app itself
+- [x] Connect every row to its screen (Local: the kept match, the player list once [[Local Players]] exists, or a new two-player match)
 
 ## Done when
 
 - [ ] Matches the reference images at 390 x 844 and 1280 x 800
-- [ ] No sideways scrolling, and all text is readable
-- [ ] Every visible button goes somewhere
-- [ ] Android back button asks before closing the game
+- [x] No sideways scrolling, and all text is readable (automatic test on six screen shapes)
+- [x] Every visible button goes somewhere
+- [x] Android back button asks before closing the game ("Leave the game?" with Stay focused; back again closes the question. On the desk back opens or closes the pause menu; elsewhere it goes home)
 
 ## Close this page
 
 - [ ] Checked against the reference image or the live site
 - [ ] Works on a real phone
-- [ ] New files added to [[File Register]]
-- [ ] Doubts and answers added to [[Decisions and Doubts]]
-- [ ] Entry written in [[Record]]
+- [x] New files added to [[File Register]]
+- [x] Doubts and answers added to [[Decisions and Doubts]]
+- [x] Entry written in [[Record]]
 - [ ] [[Status]] changed to **done**

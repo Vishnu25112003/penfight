@@ -190,8 +190,11 @@ func test_leave_and_carry_on_exactly() -> bool:
 	screen.pause_menu.leave_pressed.emit()
 	await t.process_frame
 	t.check(MatchSave.exists(), "leaving keeps the match")
-	t.check_eq(App.current_screen_name, &"saved_match", "leaving goes to the not-over-yet card")
+	t.check_eq(App.current_screen_name, &"home_screen", "leaving goes home")
 	t.check(not t.paused, "leaving unpauses")
+	t.check_eq(HomeScreen.local_target(), &"saved_match", "home's Local row continues the kept match")
+	App.show_screen(&"saved_match")
+	await t.process_frame
 	var saved_screen := App.current_screen as SavedMatchScreen
 	t.check(saved_screen != null and saved_screen.score_text() == "player 1   0 - 0   player 2" and saved_screen.next_text() == "round 1 · player 2 to flick", "card: score and whose flick")
 	App.show_screen(&"empty_screen")

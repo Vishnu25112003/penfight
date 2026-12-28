@@ -434,11 +434,22 @@ func _menu_sound() -> void:
 		Sound.play(&"tin")
 
 
-## Keeps the match and goes to the "not over yet" card.
+## Keeps the match and goes home (its Local row says "continue"), or to the
+## "not over yet" card if there is no home screen.
 func _menu_leave() -> void:
 	_keep()
 	_unpause()
-	App.show_screen(&"saved_match")
+	App.show_screen(App.HOME if App.has_screen(App.HOME) else &"saved_match")
+
+
+## Android's back button: opens the pause menu, or closes it; after the match, home.
+func back() -> void:
+	if pause_menu != null:
+		pause_menu.back_button.pressed.emit()
+	elif result != null:
+		App.show_screen(App.HOME if App.has_screen(App.HOME) else &"match_desk")
+	elif menu_button.visible:
+		menu_button.pressed.emit()
 
 
 func _unpause() -> void:
