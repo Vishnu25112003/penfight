@@ -5,8 +5,12 @@ ADB_BIN=~/.local/share/godot/android-sdk/platform-tools/adb
 PKG=com.penfighters.dev
 GAME_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../game" && pwd)"
 find_phone() {
+	# A phone already connected by address comes first; mdns can list stale ports.
+	[ -z "$PHONE" ] && PHONE=$($ADB_BIN devices | awk '$1 ~ /^[0-9.]+:[0-9]+$/ && $2 == "device" {print $1; exit}')
 	if [ -z "$PHONE" ]; then
-		PHONE=$($ADB_BIN mdns services | awk '/_adb-tls-connect/ {print $NF; exit}')
+		for p in $($ADB_BIN mdns services | awk '/_adb-tls-connect/ {print $NF}'); do
+			timeout 10 $ADB_BIN connect "$p" | grep -q "connected" && { PHONE=$p; break; }
+		done
 	fi
 	[ -n "$PHONE" ] || { echo "phone not found: turn on wireless debugging" >&2; exit 1; }
 	$ADB_BIN devices | grep -q "^$PHONE.*device$" || timeout 20 $ADB_BIN connect "$PHONE" >/dev/null

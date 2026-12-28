@@ -29,7 +29,19 @@ These are our targets, not measurements from the site.
   - Moving pens raise graphics time even with the pens hidden, and 120 physics steps a second instead of 240 gave fewer slow frames (0 to 18 against 33 to 43). Pen contact reports for sound made little difference
   - First try with the Compatibility renderer (`renderer/rendering_method.mobile="gl_compatibility"`): the empty 3D view drops to about 85, but the room costs about 330 instead of 90, so the whole scene was slightly worse (about 510). The picture looked right. Next: find why the room is so costly there (anisotropic filtering on the room textures, overdraw, texture compression), then compare again
   - The probe used is saved outside the repo; it is easy to rebuild: a `_probe()` in `main.gd` that switches parts off every 4 to 5 seconds and logs the graphics time, read together with the clock and busy files
-- [ ] Decide: Compatibility renderer with a cheaper room, or Mobile with fewer passes and 120 physics steps. Then check 20 minutes of play for heat
+- [x] Decide the renderer: **Mobile stays** (28 Dec 2026). Measured with `tools/phone/probe.sh` (million GPU cycles a second, at rest):
+
+  | | Mobile | Compatibility |
+  |---|---|---|
+  | whole scene | 355 | 465 |
+  | 2D only | 60 | 77 |
+  | empty 3D view | 180 | 95 |
+  | room | 110 | 355 |
+  | room in one flat colour | 35 | 230 |
+  | room without anisotropic filtering | same | same |
+
+  Compatibility saves Mobile's own full-screen passes (about 120 less for the empty 3D view), but the room costs three times as much, even in a flat colour, so the cost there is covering the screen (likely drawing the room's pixels several times, as it does not sort solid objects front to back), not the room's shader or its filtering. Mobile is cheaper overall
+- [ ] Pens moving on Mobile (28 Dec 2026, `push=1`): 1 to 14 slow frames in each 4 seconds (3 to 6 %); 120 physics steps gave a few fewer (1 and 8 against 6 and 14), not enough alone to change the feel the lead approved at 240
 - [x] Download size measured (28 Dec 2026): the debug APK is **48.2 MB**, under the 80 MB target. About 25 MB of it is the engine library (70 MB unpacked); the largest game files are the four baked light maps (2.8 MB each). A release build drops debug code from the engine, so it will be smaller
 - [ ] Start time: debug builds now log `FIRST_FRAME`; `tools/phone/start_time.sh` times three cold starts (needs the phone)
 - [x] Phone tools kept in the repo so they survive restarts: `tools/phone/run.sh` (build, install, screenshot), `probe.sh` (probe phases with clock x busy), `start_time.sh`, `heat.sh` (20 minutes of automatic play with thermal status each minute). The probe is `game/debug/perf_probe.gd`, started only in debug builds when `user://probe.cfg` exists. PERF lines now also count slow frames (over 25 ms)
