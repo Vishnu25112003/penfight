@@ -19,6 +19,14 @@ What was done, newest first. Back to [[Start Here]]. Add one entry each time a p
 
 ## Entries
 
+### Pen Box Model (in review), 28 December 2026
+- By: Claude
+- Finished: the orange tin, built from nothing by `blender/build_pen_box.py`: rounded tin with rolled rims, two hinges and a clasp, black foam with seven rounded slots (all pens fit), worn orange paint baked with bare metal and rust on the rubbed edges, and soft corner shading. Our print inside the lid ("PEN FIGHTERS" and the app icon's picture) is its own file for the logo swap. `PenBoxModel` puts our materials on it, swings the lid open (0.7 s) and shut (0.45 s), and gives the seven slot positions for Pen Box. The small closed tin is a 512 picture for the home screen corner
+- Files added or changed: `blender/build_pen_box.py`, `blender/pen_box.blend`, `tools/pen_box/make_lid_logo.py`, `game/room/pen_box/` (model, textures, print, closed picture, `pen_box.tscn`, `pen_box_model.gd`), `game/tests/suites/test_pen_box_model.gd`, `Plan/Reference Images/pen box ours.png`, Pen Box Model, File Register, Decisions and Doubts, Status
+- Tested on: this Linux machine (1,337 checks pass) and a recording of the tin opening and closing on the desk with all seven pens
+- Compared with reference: yes, same kind of tin, slots and printed lid; the print and drawing are ours
+- Left to do or known problems: the lead's logo when it comes (swap `lid_logo.png`); opening on the phone
+
 ### Rivals (in review), 28 December 2026
 - By: Claude
 - Finished: computer rivals. `RivalModel` guesses what a flick does from tables measured on the real physics (each pen's slide per pull, the push a hit gives, how a glancing hit sends the shooter sideways, and the jump of a full-power flick from very close). `RivalBrain` tries a rival's shots a few each frame, scores each over several wobbly guesses (knock-off, own fall, near the edge, middle) and adds the rival's aim and pull error. The match desk lets a seat be a rival: about one second of thinking, "… is thinking" on the chit, no aiming for the person, the flick goes through the same signal as a finger. Rival seats are kept in the saved match and checked on load. 11 rivals with our own names, lines, pens and habits, tuned by automatic play

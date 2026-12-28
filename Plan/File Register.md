@@ -181,6 +181,14 @@ For looking at only. Never copy these into the game.
 | `store/feature_graphic.png` | store feature graphic 1024 x 500, first draft | [[Paper and Icons]] | Claude | 28 Dec 2026 |
 | `game/tests/suites/test_paper_icons.gd` | logo in one place, icons draw, tape and torn edges stretch, app icon sizes | [[Paper and Icons]] | Claude | 28 Dec 2026 |
 | `Plan/Reference Images/app icon.png` | the app icon at several sizes and as an adaptive circle | [[Paper and Icons]] | Claude | 28 Dec 2026 |
+| `game/room/pen_box/pen_box.glb` | the tin: Base, Foam, Lid (with LidLogo) and Slot1 to Slot7 (from `blender/build_pen_box.py`) | [[Pen Box Model]] | Claude | 28 Dec 2026 |
+| `game/room/pen_box/tin_base_color.png`, `tin_lid_color.png`, `tin_base_rough.png`, `tin_lid_rough.png` | the tin's baked paint, wear, rust and shading, and roughness | [[Pen Box Model]] | Claude | 28 Dec 2026 |
+| `game/room/pen_box/lid_logo.png` | the print inside the lid; replace it (1024 x 704) for the lead's logo | [[Pen Box Model]] | Claude | 28 Dec 2026 |
+| `game/room/pen_box/pen_box_closed.png` | the small closed tin for the home screen corner (512, cut out) | [[Pen Box Model]] | Claude | 28 Dec 2026 |
+| `game/room/pen_box/pen_box.tscn`, `pen_box_model.gd` | PenBoxModel: our materials on the tin, lid open and close, slot positions | [[Pen Box Model]] | Claude | 28 Dec 2026 |
+| `tools/pen_box/make_lid_logo.py` | draws `lid_logo.png` (Anton words and our picture, two inks, a little worn): `uv run --with pillow --with numpy tools/pen_box/make_lid_logo.py` | [[Pen Box Model]] | Claude | 28 Dec 2026 |
+| `game/tests/suites/test_pen_box_model.gd` | pen box tests (parts and materials, pens fit the slots, lid opens and shuts, reduce motion, pictures) | [[Pen Box Model]] | Claude | 28 Dec 2026 |
+| `Plan/Reference Images/pen box ours.png` | our tin open on the desk with the seven pens, half open, and the small closed tin, to compare with `pen box.jpg` | [[Pen Box Model]] | Claude | 28 Dec 2026 |
 | `game/match/rival_model.gd` | RivalModel: quick guess of what a flick does (slide table per pen measured on the real physics, push, glancing hits, close-range jumps) | [[Rivals]] | Claude | 28 Dec 2026 |
 | `game/match/rival_brain.gd` | RivalBrain: lists a rival's shots, scores them a few a frame with the rival's wobble, picks one and adds aim error | [[Rivals]] | Claude | 28 Dec 2026 |
 | `game/match/rival_data.gd` | RivalData resource: a rival's name, line, pen, rank, aim and pull error, risk, shots considered, habit, points | [[Rivals]] | Claude | 28 Dec 2026 |
@@ -240,3 +248,5 @@ For looking at only. Never copy these into the game.
 | `blender/build_desk.py` | builds `desk.blend`, both desk models and their textures: `blender -b --python blender/build_desk.py` | [[Desk]] | Claude | 26 Dec 2026 |
 | `blender/desk.blend` | `game/room/desk/desk.glb`, `desk_wide.glb` | [[Desk]] | Claude | 26 Dec 2026 |
 | `blender/classroom.blend` | `game/room/classroom.glb` (backups `*.blend1` are ignored by Git) | [[Classroom]] | Claude | 26 Dec 2026 |
+| `blender/build_pen_box.py` | builds `pen_box.blend`, `game/room/pen_box/pen_box.glb`, its textures and the closed picture: `blender -b --python blender/build_pen_box.py` (add `-- --preview DIR` for open and half-open renders) | [[Pen Box Model]] | Claude | 28 Dec 2026 |
+| `blender/pen_box.blend` | `game/room/pen_box/pen_box.glb` | [[Pen Box Model]] | Claude | 28 Dec 2026 |
