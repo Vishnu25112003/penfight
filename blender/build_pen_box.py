@@ -506,6 +506,28 @@ def render_view(path, cam_pos, look_at, lens, size, open_angle, lid):
     print("RENDERED", path)
 
 
+def crop_square(path, size):
+    """Cuts the picture down to the tin (a square with a small margin), then scales it."""
+    img = bpy.data.images.load(path)
+    w, h = img.size
+    px = np.array(img.pixels[:], dtype=np.float32).reshape(h, w, 4)
+    ys, xs = np.nonzero(px[:, :, 3] > 0.02)
+    side = int(max(xs.max() - xs.min(), ys.max() - ys.min()) * 1.06)
+    cx, cy = (xs.max() + xs.min()) // 2, (ys.max() + ys.min()) // 2
+    x0, y0 = max(cx - side // 2, 0), max(cy - side // 2, 0)
+    out = np.zeros((side, side, 4), dtype=np.float32)
+    part = px[y0:y0 + side, x0:x0 + side]
+    out[:part.shape[0], :part.shape[1]] = part
+    bpy.data.images.remove(img)
+    small = bpy.data.images.new("crop", side, side, alpha=True)
+    small.pixels.foreach_set(out.ravel())
+    small.scale(size, size)
+    small.filepath_raw = path
+    small.file_format = "PNG"
+    small.save()
+    bpy.data.images.remove(small)
+
+
 def setup_render_light():
     sc = bpy.context.scene
     world = bpy.data.worlds.new("render_world")
@@ -576,7 +598,9 @@ def main():
     lid.data.materials[0] = textured_material("r_lid", os.path.join(OUT, "tin_lid_color.png"), os.path.join(OUT, "tin_lid_rough.png"), 0.25)
     logo.data.materials[0] = textured_material("r_logo", os.path.join(OUT, "lid_logo.png"), None, 0.0)
     sun = setup_render_light()
-    render_view(os.path.join(OUT, "pen_box_closed.png"), g2b(0.7, 3.3, 3.6), g2b(0.0, 0.1, 0.0), 50, (512, 512), 0, lid)
+    closed_path = os.path.join(OUT, "pen_box_closed.png")
+    render_view(closed_path, g2b(0.7, 3.3, 3.6), g2b(0.0, 0.1, 0.0), 50, (1024, 1024), 0, lid)
+    crop_square(closed_path, 512)
     if "--preview" in ARGS:
         d = ARGS[ARGS.index("--preview") + 1]
         os.makedirs(d, exist_ok=True)

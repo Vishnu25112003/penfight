@@ -39,6 +39,9 @@ var footer_links := {}          # screen -> LinkButton
 var scroll_hint: Label
 var quit_card: PanelContainer
 var menu_button: IconButton
+## The small closed tin at the bottom left: opens the Pen Box.
+var box_button: TextureButton
+const BOX_SIZE := 280.0
 var menu: HomeMenu
 var wide := false
 ## Short screens (landscape phones, small tablets) get a tighter page, so Local shows
@@ -93,10 +96,27 @@ func _ready() -> void:
 	menu_button.pressed.connect(open_menu)
 	add_child(menu_button)
 
+	if App.has_screen(&"pen_box"):
+		box_button = TextureButton.new()
+		box_button.name = "BoxButton"
+		box_button.texture_normal = load("res://room/pen_box/pen_box_closed.png")
+		box_button.ignore_texture_size = true
+		box_button.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
+		box_button.tooltip_text = "your pens"
+		box_button.focus_mode = Control.FOCUS_ALL
+		box_button.pressed.connect(open_pen_box)
+		box_button.button_down.connect(func() -> void: Sound.play(&"tin"))
+		add_child(box_button)
+
 	resized.connect(_layout)
 	_layout()
 	_animate_in()
 	_focus_first.call_deferred()
+
+
+## The small tin: opens the Pen Box (it comes back here when shut).
+func open_pen_box() -> void:
+	App.show_screen(&"pen_box")
 
 
 ## Gives the first row focus (gamepad and keyboard), if the screen is still shown.
@@ -317,6 +337,9 @@ func _layout() -> void:
 		var bottom := Control.new()
 		bottom.custom_minimum_size = Vector2(0, EDGE)
 		column.add_child(bottom)
+	if box_button:
+		box_button.size = Vector2(BOX_SIZE, BOX_SIZE)
+		box_button.position = Vector2(insets.x + EDGE * 0.5, view.y - insets.w - BOX_SIZE - EDGE * 0.5)
 	scroll_hint.size = Vector2(view.x, 60)
 	scroll_hint.position = Vector2(0, view.y - insets.w - 70)
 	if quit_card:

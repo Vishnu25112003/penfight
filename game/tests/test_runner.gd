@@ -37,6 +37,9 @@ func _initialize() -> void:
 	var settings := root.get_node_or_null("Settings")
 	if settings:
 		settings.call("use_file", "user://test_settings.json")
+	# Nor the player's own pens.
+	SaveFile.remove("user://test_pens.json")
+	PenCollection.use_file("user://test_pens.json")
 	for t: String in TESTS:
 		if await call(t) != true:
 			failed += 1

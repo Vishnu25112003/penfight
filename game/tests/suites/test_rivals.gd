@@ -48,6 +48,7 @@ func settle(desk: MatchDesk) -> void:
 
 func test_rivals_are_written() -> bool:
 	t.check_eq(IDS.size(), 11, "eleven rivals")
+	t.check_eq(RivalData.LADDER.map(func(x: StringName) -> String: return String(x)), IDS, "the game's ladder list matches")
 	var ranks := []
 	var last_error := 99.0
 	for id in IDS:

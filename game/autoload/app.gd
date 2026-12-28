@@ -9,6 +9,8 @@ const HOME := &"home_screen"
 
 var current_screen: Control = null
 var current_screen_name: StringName = &""
+## The screen shown before this one (the Pen Box goes back to where it was opened from).
+var previous_screen_name: StringName = &""
 ## Who plays the next match (MatchSetup), set by the screens before the match desk.
 ## The match desk takes it and clears it; null means the default two players.
 var next_match: RefCounted = null
@@ -74,6 +76,7 @@ func show_screen(screen_name: StringName) -> bool:
 		_layer.remove_child(current_screen)
 		current_screen.queue_free()
 	current_screen = screen
+	previous_screen_name = current_screen_name
 	current_screen_name = screen_name
 	_layer.add_child(screen)
 	screen_changed.emit(screen_name)

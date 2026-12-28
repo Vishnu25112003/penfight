@@ -5,6 +5,7 @@ extends RefCounted
 ## Every rival plays the REFERENCE player (a middling player with the First Bench, the
 ## pen a new player starts with) PF_LADDER times and prints how often the rival wins.
 ## PF_LADDER_PAIRS=1 plays neighbours on the ladder against each other instead.
+## PF_LADDER_ONLY=<id> measures just that rival.
 
 var t: SceneTree
 
@@ -66,7 +67,10 @@ func test_ladder() -> bool:
 					wins[w] += 1
 			report.append("LADDER %s %d - %d %s" % [ids[i], wins[0], wins[1], ids[i + 1]])
 	else:
+		var only := OS.get_environment("PF_LADDER_ONLY")
 		for r in rivals:
+			if only != "" and String(r.id) != only:
+				continue
 			var won := 0
 			for k in n:
 				won += 1 if await _play(r, null, 2000 + k) == 0 else 0

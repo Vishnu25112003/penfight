@@ -49,6 +49,14 @@ var _status := ""                  # chit text after a round, instead of the tur
 var _crossed: Array[int] = []      # players struck through on the board after a round
 
 
+## A match nobody set up (Local from home for now): two players, and player 1 plays with
+## the pen chosen in the Pen Box.
+static func default_setup() -> MatchSetup:
+	var s := MatchSetup.default_for(2)
+	s.pen_ids[0] = PenCollection.chosen()
+	return s
+
+
 func _ready() -> void:
 	theme = load("res://ui/theme.tres")
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -56,7 +64,7 @@ func _ready() -> void:
 	if world == null:
 		world = get_tree().current_scene as Node3D
 	if setup == null:
-		setup = App.next_match as MatchSetup if App.next_match != null else MatchSetup.default_for(2)
+		setup = App.next_match as MatchSetup if App.next_match != null else default_setup()
 		App.next_match = null
 	if resume.is_empty():
 		resume = App.resume_match

@@ -9,6 +9,7 @@ Back to [[Start Here]]. When a question is answered, write the answer and date h
 
 | Question | Suggested answer | Needed before |
 |---|---|---|
+| The tin has 7 slots and there are 7 pens. If more pens come later, how should the box hold them? | A second tray under the first (lift the top tray), rather than a scrolling foam | more than 7 pens |
 | None open. The questions below were decided on 26 Dec 2026 by taking the suggested answers, on the user's instruction ("don't wait for me, take your suggestion"). The lead can still change any of them | | |
 
 
@@ -22,6 +23,10 @@ Back to [[Start Here]]. When a question is answered, write the answer and date h
 
 | Decision | Date |
 |---|---|
+| A new player's box holds only the First Bench (the starting pen, never at stake); the other pens are won in solo, the Triangle Crown by winning the championship. Local play is not limited by the box | 28 December 2026 |
+| The box keeps one of each pen, not copies: winning a pen already in the box adds nothing to it ([[Solo Championship]] decides what it gives instead) | 28 December 2026 |
+| Lunchbox Lata plays the Needle, so every pen but the prize has a rival to win it from, and the first win gives a new pen | 28 December 2026 |
+| The Pen Box opens from the small tin in the home screen's corner; from the desk once an empty desk exists ([[Solo Entry]]) | 28 December 2026 |
 | The pen box lid opens flat (180°) as in the reference picture. It swings smoothly and falls shut without bounce, because an overshoot at 180° would push the lid through the desk | 28 December 2026 |
 | The tin's paint and wear are baked into its texture in Blender (no special shader), so it costs the phone no more than plain textures | 28 December 2026 |
 | Rivals guess shots with a small model measured from the real physics, not by running the physics ahead: thinking stays under 1 ms a frame, and a test re-measures the model's numbers so it notices if the physics changes | 28 December 2026 |

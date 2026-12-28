@@ -3,6 +3,12 @@ extends Resource
 ## One computer rival (Plan/Solo/Rivals.md): who they are, their pen, how well they aim
 ## and how much risk they take, and one habit. Files in data/rivals/.
 
+## Every rival, first to last on the ladder (data/rivals/<id>.tres). A list, because an
+## exported game cannot list its own folders reliably.
+const LADDER: Array[StringName] = [&"lunchbox_lata", &"sleepy_siddhu", &"monitor_meena", &"doodle_divya",
+	&"backbench_babu", &"captain_karthik", &"quiz_queen_zoya", &"silent_sam", &"fast_faiz",
+	&"head_girl_hema", &"champion_chitra"]
+
 enum Habit {
 	NONE,
 	HARD_HITTER,     ## always flicks hard
@@ -30,3 +36,7 @@ enum Habit {
 @export var habit := Habit.NONE
 ## Points for beating them (Solo Championship).
 @export var points := 10
+
+
+static func load_rival(rival_id: StringName) -> RivalData:
+	return load("res://data/rivals/%s.tres" % rival_id) as RivalData

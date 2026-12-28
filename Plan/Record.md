@@ -19,6 +19,14 @@ What was done, newest first. Back to [[Start Here]]. Add one entry each time a p
 
 ## Entries
 
+### Pen Box (in review), 28 December 2026
+- By: Claude
+- Finished: the Pen Box screen. The tin opens in its own small 3D view over the darkened room; pens in the player's box are bright and the rest are dark shapes. Tap a pen: it lifts and its paper card shows the picture, name, kind and status ("The reserve. Never at stake.", "Playing this next match.", or how to win it). Tap again or "This is your pen" to play with it; "Shut the box" (or back) closes the lid and returns. Card under the tin on phones, beside it on wide screens. The player's pens are saved (`PenCollection`); a new player has the First Bench, which can never be lost. A new local match gives player 1 the chosen pen. The home screen has the small closed tin in its corner. Lunchbox Lata now plays the Needle, so every pen but the prize can be won
+- Files added or changed: `game/match/pen_collection.gd`, `game/screens/pen_box_screen.gd`, `game/screens/pen_box.tscn`, `game/screens/home_screen.gd`, `game/screens/match_desk_screen.gd`, `game/autoload/app.gd`, `game/match/rival_data.gd`, `game/data/rivals/lunchbox_lata.tres`, `game/tests/test_runner.gd`, `game/tests/suites/test_pen_box.gd`, `game/tests/suites/test_rivals.gd`, `game/tests/suites/test_rival_ladder.gd`, `Plan/Reference Images/pen box screen ours.png`, Pen Box, Rivals, File Register, Decisions and Doubts, Status
+- Tested on: this Linux machine (1,408 checks pass) and recordings at phone shape and 1280 x 800
+- Compared with reference: yes, same layout and flow; our words
+- Left to do or known problems: opening from the empty desk (Solo Entry); more than 7 pens (a second tray, suggested); share, ranking and community tabs when those screens exist; phone check
+
 ### Pen Box Model (in review), 28 December 2026
 - By: Claude
 - Finished: the orange tin, built from nothing by `blender/build_pen_box.py`: rounded tin with rolled rims, two hinges and a clasp, black foam with seven rounded slots (all pens fit), worn orange paint baked with bare metal and rust on the rubbed edges, and soft corner shading. Our print inside the lid ("PEN FIGHTERS" and the app icon's picture) is its own file for the logo swap. `PenBoxModel` puts our materials on it, swings the lid open (0.7 s) and shut (0.45 s), and gives the seven slot positions for Pen Box. The small closed tin is a 512 picture for the home screen corner

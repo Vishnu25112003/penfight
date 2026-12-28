@@ -181,6 +181,10 @@ For looking at only. Never copy these into the game.
 | `store/feature_graphic.png` | store feature graphic 1024 x 500, first draft | [[Paper and Icons]] | Claude | 28 Dec 2026 |
 | `game/tests/suites/test_paper_icons.gd` | logo in one place, icons draw, tape and torn edges stretch, app icon sizes | [[Paper and Icons]] | Claude | 28 Dec 2026 |
 | `Plan/Reference Images/app icon.png` | the app icon at several sizes and as an adaptive circle | [[Paper and Icons]] | Claude | 28 Dec 2026 |
+| `game/match/pen_collection.gd` | PenCollection: the player's pens and chosen pen, saved in `user://pens.json`; how to win each pen; card lines | [[Pen Box]] | Claude | 28 Dec 2026 |
+| `game/screens/pen_box.tscn`, `pen_box_screen.gd` | the Pen Box screen: the tin in its own 3D view, pens bright or dark, tap to see and choose, card and buttons, phone and wide layouts | [[Pen Box]] | Claude | 28 Dec 2026 |
+| `game/tests/suites/test_pen_box.gd` | Pen Box tests (collection and saving, how to win, taps, choosing reaches the next match, shut and back, five screen shapes) | [[Pen Box]] | Claude | 28 Dec 2026 |
+| `Plan/Reference Images/pen box screen ours.png` | our Pen Box screen at 1280 x 800, to compare with `pen box.jpg` | [[Pen Box]] | Claude | 28 Dec 2026 |
 | `game/room/pen_box/pen_box.glb` | the tin: Base, Foam, Lid (with LidLogo) and Slot1 to Slot7 (from `blender/build_pen_box.py`) | [[Pen Box Model]] | Claude | 28 Dec 2026 |
 | `game/room/pen_box/tin_base_color.png`, `tin_lid_color.png`, `tin_base_rough.png`, `tin_lid_rough.png` | the tin's baked paint, wear, rust and shading, and roughness | [[Pen Box Model]] | Claude | 28 Dec 2026 |
 | `game/room/pen_box/lid_logo.png` | the print inside the lid; replace it (1024 x 704) for the lead's logo | [[Pen Box Model]] | Claude | 28 Dec 2026 |

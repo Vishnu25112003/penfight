@@ -24,23 +24,25 @@ The orange tin that holds the player's pens.
 
 ## To-do
 
-- [ ] Tin opening and closing animation
-- [ ] Slots filled from Save
-- [ ] Tap a pen to see its card, tap again to choose it
-- [ ] Locked pens say how to win them
-- [ ] Phone layout with the card under the tin
-- [ ] Open from home and from the empty desk
+- [x] Tin opening and closing animation (the lid swings open as the screen opens and shuts before it leaves; the tin sound plays)
+- [x] Slots filled from Save (`PenCollection`, `user://pens.json` through SaveFile: pens in the box and the chosen pen. A new player has the First Bench)
+- [x] Tap a pen to see its card, tap again to choose it (the pen lifts out of its slot; "This is your pen" does the same; up and down keys move between pens)
+- [x] Locked pens say how to win them ("Beat Lunchbox Lata to win it.", "Win the championship to earn it.")
+- [x] Phone layout with the card under the tin (beside it on wide screens; a smaller card on short screens)
+- [ ] Open from home and from the empty desk (home: the small closed tin in the bottom left corner. The empty desk comes with [[Solo Entry]])
 
 ## Done when
 
-- [ ] Choosing a pen changes it in the next match
-- [ ] A long list of pens scrolls smoothly
+- [x] Choosing a pen changes it in the next match (player 1's pen in a new local match now; solo matches will use it from [[Solo Championship]])
+- [ ] A long list of pens scrolls smoothly (all 7 pens fit the tin's 7 slots, so nothing scrolls yet. Suggested: a second tray when there are more pens; see [[Decisions and Doubts]])
+
+![[pen box screen ours.png]]
 
 ## Close this page
 
-- [ ] Checked against the reference image or the live site
+- [x] Checked against the reference image or the live site (same layout: open tin, dark shapes for pens not won, paper card with the pen, name and status, "This is your pen" and "Shut the box". The tabs show once their screens exist)
 - [ ] Works on a real phone
-- [ ] New files added to [[File Register]]
-- [ ] Doubts and answers added to [[Decisions and Doubts]]
-- [ ] Entry written in [[Record]]
+- [x] New files added to [[File Register]]
+- [x] Doubts and answers added to [[Decisions and Doubts]]
+- [x] Entry written in [[Record]]
 - [ ] [[Status]] changed to **done**
