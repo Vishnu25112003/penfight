@@ -19,6 +19,14 @@ What was done, newest first. Back to [[Start Here]]. Add one entry each time a p
 
 ## Entries
 
+### Phone: 20-minute heat run, and the backend comparison, 28 December 2026
+- By: Claude
+- Finished: the full 20 minutes of self-play on the Galaxy. The chip stayed flat at about 41.5 °C and the game held 55 to 60 fps. Android's thermal status was 1 (light) from the first minute, as the phone was warm from an hour of builds, and it never rose. The self-play now starts its own two-player match from the home screen and presses "Got it" on the first-time card (it stopped there after the home screen arrived); its matches go in their own save file. The [[Backend]] page now compares Supabase plus our own Godot match server with Nakama, with monthly costs; the choice waits for the lead
+- Files added or changed: `game/debug/auto_play.gd`, `tools/phone/heat.sh`, Phone Performance, Backend, Decisions and Doubts, Status
+- Tested on: the Galaxy F17 and this Linux machine (all tests pass)
+- Compared with reference: not needed
+- Left to do or known problems: run the heat check once more from a cool phone
+
 ### Phone: start-up freeze and slow start fixed, 28 December 2026
 - By: Claude
 - Finished: the game froze on a plain dark brown screen on the Galaxy at every start: the loading screen loaded the classroom on a background thread, and on this phone that hung the first frame for good (the build from this morning was older than the loading screen, so it had never run there). The classroom now loads on the main thread once the strip shows. Start-up then took 8.5 s: Godot's saved pipeline cache came out about 20 KB too long on this phone and was thrown away every start. `PipelineCacheFix` trims it, and the cache is saved in small steps; start is now 4.0 to 4.3 s (14.5 s the very first time after install). The lead played solo against Lunchbox Lata on the phone: works fine

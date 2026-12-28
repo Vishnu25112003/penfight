@@ -66,7 +66,7 @@ These are our targets, not measurements from the site.
 ## Done when
 
 - [ ] All three targets are met on the named phone (28 Dec 2026: download 48.2 MB is met; start 4.0 to 4.3 s to the home screen is at the 4 s line, the first start after install 14.5 s; play averages 58.5 fps with about 2 % of frames slow, close to 60 but not every frame)
-- [ ] No heat warning after 20 minutes of play (28 Dec 2026: 13.5 minutes of self-play, thermal status 0 throughout, chip flat at 40 °C from minute 2; the run was cut short when another app came to the front, so run the full 20 again)
+- [ ] No heat warning after 20 minutes of play (28 Dec 2026, afternoon: 13.5 minutes, thermal status 0 throughout, chip flat at 40 °C. 28 Dec 2026, 15:36 to 15:56: the full 20 minutes of self-play, 60 fps in most 5-second windows and never below 55, 1.75 % of frames slow; the chip went from 42.7 to 41.5 °C, skin 38 °C. Android's thermal status was **1 (light)** the whole run, but it was already 1 at the start, after an hour of builds and start-up timing, and it never rose. Run it once more from a cool phone before ticking)
 
 ## Close this page
 

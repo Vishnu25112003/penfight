@@ -4,7 +4,8 @@ extends Node
 ## when user://autoplay.cfg exists (tools/phone/heat.sh puts it there). Every `every`
 ## seconds, when a pen may be aimed, it flicks the current pen at another pen in play with a
 ## random strength and a little aiming error, and presses Rematch on a settled result sheet,
-## so whole matches run with their moments, sounds and screens.
+## so whole matches run with their moments, sounds and screens. It starts from the home
+## screen with a two-player local match, kept in its own file.
 
 var every := 4.0
 var _t := 0.0
@@ -25,6 +26,8 @@ var _scale := 1.0
 
 
 func _ready() -> void:
+	# Its matches are kept in their own file, so a match the player kept is never touched.
+	MatchSave.path = "user://autoplay_match.json"
 	if _scale != 1.0:
 		get_viewport().scaling_3d_scale = _scale
 	print("AUTOPLAY start every=%.1f ticks=%d scale=%.2f" % [every, Engine.physics_ticks_per_second, _scale])
@@ -34,8 +37,17 @@ func _process(delta: float) -> void:
 	_t += delta
 	if _t < every:
 		return
+	# The game opens on the home screen: start a two-player local match from there.
+	if App.current_screen is HomeScreen:
+		App.next_match = null
+		App.show_screen(&"match_desk")
+		return
 	var screen := App.current_screen as MatchDeskScreen
 	if screen == null or screen.desk == null:
+		return
+	# The first-time "goes first" card: Got it.
+	if screen.card != null and screen.pause_menu == null:
+		screen._first_card_done()
 		return
 	if screen.result != null:
 		if screen.is_still():

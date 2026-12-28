@@ -9,6 +9,8 @@ Back to [[Start Here]]. When a question is answered, write the answer and date h
 
 | Question | Suggested answer | Needed before |
 |---|---|---|
+| Which backend: Supabase plus our own Godot match server, or Nakama? (comparison and monthly costs on [[Backend]]) | Supabase plus our own Godot match server: about $5 to $45 a month at 100 players, $70 to $170 at 10,000; free plan while testing | anything online |
+| Players are school children: start online play without accounts (a made-up name and a code) and add sign-in later, to keep parent consent (DPDP Act) and Play Families rules simple? | Yes | [[Sign In]] |
 | May Claude play the first solo rivals on the reference site to compare? It puts a made-up name on the site's public board | Yes, with a made-up name, watching only, nothing taken | closing [[Solo Championship]] |
 | The rude-word list for names is short and our own. Should someone who speaks the class's languages add to it? | Yes: add words as they come up; names are only on the phone until online play | online names |
 | The tin has 7 slots and there are 7 pens. If more pens come later, how should the box hold them? | A second tray under the first (lift the top tray), rather than a scrolling foam | more than 7 pens |

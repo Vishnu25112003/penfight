@@ -10,7 +10,6 @@ EXTRA=${2:-}
 printf 'every=4\n%s\n' "$(echo "$EXTRA" | tr ' ' '\n')" | adb shell "run-as $PKG sh -c 'cat > files/autoplay.cfg'"
 adb logcat -c
 start_game
-sleep 8; adb shell input tap 540 1400
 END=$(( $(date +%s) + MIN * 60 ))
 : > /tmp/heat.log; : > /tmp/heat_perf.log
 while [ "$(date +%s)" -lt "$END" ]; do
