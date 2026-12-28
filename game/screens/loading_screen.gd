@@ -1,8 +1,11 @@
 class_name LoadingScreen
 extends CanvasLayer
 ## The first thing a player sees (Plan/Screens/Loading Screen.md). A torn notebook strip on
-## a dark background while the classroom loads in the background; a pen slides along under
-## the strip as the progress bar. When loading ends it puts the game in the tree, waits
+## a dark background while the classroom loads; a pen slides along under the strip as the
+## progress bar. The classroom loads on the main thread once the strip is showing: loading
+## it on a background thread froze the Galaxy test phone (Mali-G68) for good on its first
+## frame, so the pen runs to a third, the screen holds still while the room loads, and the
+## pen then runs to the end. When loading ends it puts the game in the tree, waits
 ## until the game has drawn, then fades away, so there is no flash between the two.
 ## It is the project's main scene (loading.tscn). It sits on a layer above the game's
 ## screens until it has faded out.
@@ -45,6 +48,12 @@ var shown := 0.0                # where the pen is, 0 to 1
 var failed := false
 var _loading := false
 var _done := false
+var _scene: PackedScene
+## Where the pen waits while the room loads, and how many frames it waits there first, so
+## the strip and pen are on the screen before the screen holds still.
+const LOAD_AT := 0.35
+const SETTLE_FRAMES := 3
+var _settle := 0
 
 
 func _ready() -> void:
@@ -125,14 +134,15 @@ func _build() -> void:
 	Motion.slide_in(strip, Vector2(0, -root.size.y * 0.5))
 
 
-## Starts (or restarts) loading target_path in the background.
+## Starts (or restarts) loading target_path.
 func start() -> void:
 	failed = false
 	progress = 0.0
 	_done = false
-	var err := ResourceLoader.load_threaded_request(target_path)
-	if err != OK:
-		_fail("request: %s" % error_string(err))
+	_scene = null
+	_settle = 0
+	if not ResourceLoader.exists(target_path):
+		_fail("missing")
 		return
 	_loading = true
 
@@ -147,16 +157,16 @@ func retry() -> void:
 
 func _process(delta: float) -> void:
 	if _loading:
-		var p := []
-		match ResourceLoader.load_threaded_get_status(target_path, p):
-			ResourceLoader.THREAD_LOAD_IN_PROGRESS:
-				progress = maxf(progress, float(p[0]) if not p.is_empty() else 0.0)
-			ResourceLoader.THREAD_LOAD_LOADED:
-				progress = 1.0
-				_loading = false
-			_:
-				_loading = false
+		progress = LOAD_AT
+		if shown >= LOAD_AT:
+			_settle += 1
+		if _settle > SETTLE_FRAMES:
+			_loading = false
+			_scene = load(target_path) as PackedScene
+			if _scene == null:
 				_fail("loading")
+			else:
+				progress = 1.0
 	shown = move_toward(shown, progress, PEN_SPEED * delta)
 	_place_pen()
 	if not failed and not _loading and not _done and progress >= 1.0 and shown >= 1.0:
@@ -176,7 +186,7 @@ func _fail(why: String) -> void:
 
 
 func _enter() -> void:
-	var scene := ResourceLoader.load_threaded_get(target_path) as PackedScene
+	var scene := _scene
 	if scene == null:
 		_done = false
 		_fail("not a scene")
