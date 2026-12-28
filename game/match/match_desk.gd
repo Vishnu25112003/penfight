@@ -56,6 +56,13 @@ var _round_rules := {}
 ## The match as the current turn began (rules, pens, clock), for saving: a match can be
 ## kept at the start of any turn, so leaving mid-shot keeps the turn before the shot.
 var _turn_state := {}
+## The rival's thinking for this turn, and how long it still waits before flicking.
+## Each seat's computer rival, or null for a person (from the setup; tests may swap them).
+var rivals: Array[RivalData] = []
+var _rival: RivalBrain
+var _rival_wait := 0.0
+## About a second to think: long enough to read as thinking, short enough not to bore.
+const RIVAL_THINK := 1.0
 
 
 ## Starts the match. world must hold Room (with Camera) and Desk/Desk, as main.tscn does.
@@ -86,6 +93,9 @@ func begin(the_world: Node3D, the_aim: FlickAim, the_setup: MatchSetup, saved :=
 		_pens_root.add_child(pen)
 		pen.band_color = setup.colors[p]
 		pens.append(pen)
+
+	for p in setup.player_count():
+		rivals.append(setup.rival_data(p))
 
 	sounds = MatchSounds.new()
 	sounds.name = "MatchSounds"
@@ -144,7 +154,17 @@ func block_aim(on: bool) -> void:
 
 func can_aim() -> bool:
 	return rules != null and rules.state == MatchRules.State.AIM and not paused and _blocked == 0 \
-		and not camera.is_walking()
+		and not camera.is_walking() and not is_rival(rules.current_player)
+
+
+## True when the computer plays this seat.
+func is_rival(player: int) -> bool:
+	return player >= 0 and player < rivals.size() and rivals[player] != null
+
+
+## True while a computer rival is thinking about its shot.
+func rival_thinking() -> bool:
+	return _rival != null
 
 
 func walk_round() -> void:
@@ -305,6 +325,8 @@ func _announce_turn(opens: bool) -> void:
 		clock = clock,
 	}
 	aim.active_pen = current_pen()
+	_rival = null
+	_rival_wait = RIVAL_THINK
 	_update_aim()
 	turn_started.emit(rules.current_player, opens)
 
@@ -328,6 +350,7 @@ func _process(delta: float) -> void:
 	if rules == null or paused:
 		return
 	clock += delta
+	_rival_turn(delta)
 	if _wait >= 0.0:
 		_wait -= delta
 		if _wait <= 0.0:
@@ -336,6 +359,31 @@ func _process(delta: float) -> void:
 				rules.next_round()
 			if rules.state == MatchRules.State.ROUND_START:
 				_start_round()
+
+
+## A rival's turn: once nothing blocks play, think a few shots each frame for about a
+## second, then flick, the same way a finger does (through aim.flicked).
+func _rival_turn(delta: float) -> void:
+	if rules.state != MatchRules.State.AIM or not is_rival(rules.current_player):
+		return
+	if _blocked > 0 or camera.is_walking():
+		return
+	var player := rules.current_player
+	if _rival == null:
+		var states := []
+		for p in pens.size():
+			states.append(RivalModel.pen_state(pens[p]) if rules.in_play[p] else null)
+		var size := PenPhysics.DESK_SIZE_WIDE if desk.wide else PenPhysics.DESK_SIZE
+		_rival = RivalBrain.new(rivals[player], states, player, size)
+	_rival.step(8)
+	_rival_wait -= delta
+	if _rival_wait > 0.0 or not _rival.done():
+		return
+	var shot := _rival.chosen()
+	_rival = null
+	var pen := current_pen()
+	var d: Vector2 = shot.dir
+	aim.flicked.emit(pen, pen.balance_point(), Vector3(d.x, 0.0, d.y), float(shot.pull))
 
 
 func _physics_process(delta: float) -> void:

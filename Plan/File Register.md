@@ -181,6 +181,12 @@ For looking at only. Never copy these into the game.
 | `store/feature_graphic.png` | store feature graphic 1024 x 500, first draft | [[Paper and Icons]] | Claude | 28 Dec 2026 |
 | `game/tests/suites/test_paper_icons.gd` | logo in one place, icons draw, tape and torn edges stretch, app icon sizes | [[Paper and Icons]] | Claude | 28 Dec 2026 |
 | `Plan/Reference Images/app icon.png` | the app icon at several sizes and as an adaptive circle | [[Paper and Icons]] | Claude | 28 Dec 2026 |
+| `game/match/rival_model.gd` | RivalModel: quick guess of what a flick does (slide table per pen measured on the real physics, push, glancing hits, close-range jumps) | [[Rivals]] | Claude | 28 Dec 2026 |
+| `game/match/rival_brain.gd` | RivalBrain: lists a rival's shots, scores them a few a frame with the rival's wobble, picks one and adds aim error | [[Rivals]] | Claude | 28 Dec 2026 |
+| `game/match/rival_data.gd` | RivalData resource: a rival's name, line, pen, rank, aim and pull error, risk, shots considered, habit, points | [[Rivals]] | Claude | 28 Dec 2026 |
+| `game/data/rivals/*.tres` | the 11 rivals, Lunchbox Lata (1) to Champion Chitra (11); replaced `data/rivals/.gitkeep` | [[Rivals]] | Claude | 28 Dec 2026 |
+| `game/tests/suites/test_rivals.gd` | rival tests (11 rivals, slide table against the physics, knock-off guesses, choices, no freezing, a rival's turn, saving) | [[Rivals]] | Claude | 28 Dec 2026 |
+| `game/tests/suites/test_rival_ladder.gd` | the champion beats the first rival; with `PF_LADDER=n`, every rival against a middling reference player to measure the ladder | [[Rivals]] | Claude | 28 Dec 2026 |
 | `tools/faces/make_faces.py` | draws the faces from our own vector shapes (skin, hair, expression, glasses, prop) and writes 512 PNGs | [[Faces]] | Claude | 28 Dec 2026 |
 | `game/art/faces/style_test_a.png`, `style_test_b.png` | the two style-test faces for the lead | [[Faces]] | Claude | 28 Dec 2026 |
 | `game/art/faces/silhouette.png` | no-face silhouette with a question mark, tinted per player | [[Faces]] | Claude | 28 Dec 2026 |

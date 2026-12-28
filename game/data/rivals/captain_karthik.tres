@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="RivalData" format=3]
+
+[ext_resource type="Script" path="res://match/rival_data.gd" id="1_rd"]
+
+[resource]
+script = ExtResource("1_rd")
+id = &"captain_karthik"
+display_name = "Captain Karthik"
+line = "Always goes for whoever is closest. No waiting."
+pen_id = &"first_bench"
+rank = 6
+aim_error = 3.6
+pull_error = 0.19
+risk = 0.4
+considered = 24
+habit = 3
+points = 40

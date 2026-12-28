@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="RivalData" format=3]
+
+[ext_resource type="Script" path="res://match/rival_data.gd" id="1_rd"]
+
+[resource]
+script = ExtResource("1_rd")
+id = &"head_girl_hema"
+display_name = "Head Girl Hema"
+line = "Careful, clever, and always hunting the edge."
+pen_id = &"steel_sir"
+rank = 10
+aim_error = 1.4
+pull_error = 0.06
+risk = 0.7
+considered = 104
+habit = 4
+points = 90

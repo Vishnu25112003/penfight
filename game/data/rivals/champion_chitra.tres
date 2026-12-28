@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="RivalData" format=3]
+
+[ext_resource type="Script" path="res://match/rival_data.gd" id="1_rd"]
+
+[resource]
+script = ExtResource("1_rd")
+id = &"champion_chitra"
+display_name = "Champion Chitra"
+line = "Last year's champion. Beat her for the Triangle Crown."
+pen_id = &"top_heavy"
+rank = 11
+aim_error = 1.0
+pull_error = 0.03
+risk = 0.75
+considered = 150
+habit = 0
+points = 120

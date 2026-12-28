@@ -22,6 +22,9 @@ Back to [[Start Here]]. When a question is answered, write the answer and date h
 
 | Decision | Date |
 |---|---|
+| Rivals guess shots with a small model measured from the real physics, not by running the physics ahead: thinking stays under 1 ms a frame, and a test re-measures the model's numbers so it notices if the physics changes | 28 December 2026 |
+| Rival difficulty is measured against a middling player with the First Bench (the pen a new player starts with), 40 matches each; it reads 22 % for the first rival up to 65 % for the champion. More is hard to get: the physics carries a lot of luck | 28 December 2026 |
+| Silent Sam has the First Bench, not the Needle or Rubber Dada: with the Needle he fell off too often, with Rubber Dada he jumped to 68 %. Doodle Divya lost her end-catching habit and plays the Gel Gundu for the same reason | 28 December 2026 |
 | Result badge order: came from behind, then last-round win, then clean sweep, then quick finish (6 flicks a round or fewer); "steady hand" when none fits | 26 December 2026 |
 | Rematch: the next player along opens round 1 | 26 December 2026 |
 | Result links (change pens, change players, leave the desk) and Match Review stay hidden until their screens exist, instead of dead buttons | 26 December 2026 |

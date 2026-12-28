@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="RivalData" format=3]
+
+[ext_resource type="Script" path="res://match/rival_data.gd" id="1_rd"]
+
+[resource]
+script = ExtResource("1_rd")
+id = &"sleepy_siddhu"
+display_name = "Sleepy Siddhu"
+line = "Wakes up, hits as hard as he can, and goes back to sleep."
+pen_id = &"rubber_dada"
+rank = 2
+aim_error = 14
+pull_error = 0.32
+risk = 0.15
+considered = 6
+habit = 1
+points = 15

@@ -11,6 +11,9 @@ var pen_ids: Array[StringName] = []
 var opener := -1
 ## Online matches do not freeze when paused and cannot replay a round (Pause Menu).
 var online := false
+## A computer rival's id (data/rivals/<id>.tres) for each seat, or &"" for a person.
+## Empty means everyone is a person.
+var rivals: Array[StringName] = []
 
 ## Pens handed out in seat order when nobody has picked yet (all different shapes).
 const DEFAULT_PENS: Array[StringName] = [&"first_bench", &"needle", &"rubber_dada", &"top_heavy", &"gel_gundu", &"steel_sir"]
@@ -34,6 +37,14 @@ func is_valid() -> bool:
 	return GameRules.is_valid_player_count(n) and colors.size() == n and pen_ids.size() == n
 
 
+func is_rival(player: int) -> bool:
+	return player >= 0 and player < rivals.size() and rivals[player] != &""
+
+
+func rival_data(player: int) -> RivalData:
+	return load("res://data/rivals/%s.tres" % rivals[player]) as RivalData if is_rival(player) else null
+
+
 func pen_data(player: int) -> PenData:
 	return load("res://data/pens/%s.tres" % pen_ids[player]) as PenData
 
@@ -46,6 +57,7 @@ func to_dict() -> Dictionary:
 		pen_ids = pen_ids.map(func(id: StringName) -> String: return String(id)),
 		opener = opener,
 		online = online,
+		rivals = rivals.map(func(id: StringName) -> String: return String(id)),
 	}
 
 
@@ -60,12 +72,17 @@ static func from_dict(d: Dictionary) -> MatchSetup:
 		s.colors.append(Color.html(String(c)))
 	for id in d.get("pen_ids", []):
 		s.pen_ids.append(StringName(id))
+	for id in d.get("rivals", []):
+		s.rivals.append(StringName(id))
 	s.opener = int(d.get("opener", -1))
 	s.online = bool(d.get("online", false))
 	if not s.is_valid():
 		return null
 	for id in s.pen_ids:
 		if not ResourceLoader.exists("res://data/pens/%s.tres" % id):
+			return null
+	for id in s.rivals:
+		if id != &"" and not ResourceLoader.exists("res://data/rivals/%s.tres" % id):
 			return null
 	return s
 
@@ -90,4 +107,10 @@ static func check_dict(d: Dictionary) -> bool:
 			return false
 	if not SaveFile.is_int(d, "opener", -1, n - 1):
 		return false
+	var rv: Variant = d.get("rivals", [])
+	if not rv is Array or not (rv.is_empty() or rv.size() == n):
+		return false
+	for v: Variant in rv:
+		if not v is String or (v != "" and ok_id.search(v) == null):
+			return false
 	return d.get("online", false) is bool

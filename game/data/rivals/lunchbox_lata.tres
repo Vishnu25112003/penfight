@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="RivalData" format=3]
+
+[ext_resource type="Script" path="res://match/rival_data.gd" id="1_rd"]
+
+[resource]
+script = ExtResource("1_rd")
+id = &"lunchbox_lata"
+display_name = "Lunchbox Lata"
+line = "Flicks between bites, and somehow always clips the end of your pen."
+pen_id = &"first_bench"
+rank = 1
+aim_error = 24
+pull_error = 0.35
+risk = 0.1
+considered = 4
+habit = 5
+points = 10

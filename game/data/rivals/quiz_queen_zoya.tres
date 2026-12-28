@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="RivalData" format=3]
+
+[ext_resource type="Script" path="res://match/rival_data.gd" id="1_rd"]
+
+[resource]
+script = ExtResource("1_rd")
+id = &"quiz_queen_zoya"
+display_name = "Quiz Queen Zoya"
+line = "Spots the pen nearest the edge before you do."
+pen_id = &"gel_gundu"
+rank = 7
+aim_error = 3.0
+pull_error = 0.16
+risk = 0.5
+considered = 35
+habit = 4
+points = 50

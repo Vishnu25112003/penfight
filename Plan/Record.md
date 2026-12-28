@@ -19,6 +19,14 @@ What was done, newest first. Back to [[Start Here]]. Add one entry each time a p
 
 ## Entries
 
+### Rivals (in review), 28 December 2026
+- By: Claude
+- Finished: computer rivals. `RivalModel` guesses what a flick does from tables measured on the real physics (each pen's slide per pull, the push a hit gives, how a glancing hit sends the shooter sideways, and the jump of a full-power flick from very close). `RivalBrain` tries a rival's shots a few each frame, scores each over several wobbly guesses (knock-off, own fall, near the edge, middle) and adds the rival's aim and pull error. The match desk lets a seat be a rival: about one second of thinking, "… is thinking" on the chit, no aiming for the person, the flick goes through the same signal as a finger. Rival seats are kept in the saved match and checked on load. 11 rivals with our own names, lines, pens and habits, tuned by automatic play
+- Files added or changed: `game/match/rival_model.gd`, `game/match/rival_brain.gd`, `game/match/rival_data.gd`, `game/data/rivals/*.tres`, `game/match/match_desk.gd`, `game/match/match_setup.gd`, `game/screens/match_desk_screen.gd`, `game/tests/suites/test_rivals.gd`, `game/tests/suites/test_rival_ladder.gd`, Rivals, File Register, Decisions and Doubts, Status
+- Tested on: this Linux machine (1,285 checks pass) and about 2,000 automatic rival matches
+- Compared with reference: yes, the site's rivals pause briefly and then flick; ours do the same with our own people
+- Left to do or known problems: the middle of the ladder is flat within chance; short-sliding pens are strong (for Pen Box Model); the rival faces wait on the Faces style test; phone check
+
 ### Paper and Icons (in review), 28 December 2026
 - By: Claude
 - Finished: the logo in one file (`Logo`: the Needle and "PEN FIGHTERS" in Anton until the lead's logo; one line swaps it everywhere). One icon set drawn in code: Local, Instant, Friend, Tournaments, menu, camera, arrows, crown, podium, trophy; the home rows and desk buttons use it. Stamp (the portrait's OUT) and tape. The app icon: our pen knocking another away on notebook paper, in every Android size, adaptive and themed; until now builds showed Godot's icon. A first-draft store feature graphic

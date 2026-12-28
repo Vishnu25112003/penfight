@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="RivalData" format=3]
+
+[ext_resource type="Script" path="res://match/rival_data.gd" id="1_rd"]
+
+[resource]
+script = ExtResource("1_rd")
+id = &"fast_faiz"
+display_name = "Fast Faiz"
+line = "The hardest flick in the school, and he knows it."
+pen_id = &"first_bench"
+rank = 9
+aim_error = 2.0
+pull_error = 0.09
+risk = 0.4
+considered = 73
+habit = 1
+points = 75

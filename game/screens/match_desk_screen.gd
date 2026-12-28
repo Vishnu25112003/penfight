@@ -223,6 +223,8 @@ func _refresh() -> void:
 		chit.text = _status
 	else:
 		var line := "%s's turn · %s" % [setup.names[p], setup.pen_data(p).display_name]
+		if desk.is_rival(p):
+			line = "%s is thinking… · %s" % [setup.names[p], setup.pen_data(p).display_name]
 		chit.text = line + (" · they open" if _opens else "")
 
 

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="RivalData" format=3]
+
+[ext_resource type="Script" path="res://match/rival_data.gd" id="1_rd"]
+
+[resource]
+script = ExtResource("1_rd")
+id = &"doodle_divya"
+display_name = "Doodle Divya"
+line = "Draws in the margins all day, then lands one clean hit."
+pen_id = &"gel_gundu"
+rank = 4
+aim_error = 6
+pull_error = 0.25
+risk = 0.3
+considered = 12
+habit = 0
+points = 30

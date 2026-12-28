@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="RivalData" format=3]
+
+[ext_resource type="Script" path="res://match/rival_data.gd" id="1_rd"]
+
+[resource]
+script = ExtResource("1_rd")
+id = &"monitor_meena"
+display_name = "Monitor Meena"
+line = "Never leaves the middle of the desk. Rules are rules."
+pen_id = &"gel_gundu"
+rank = 3
+aim_error = 9
+pull_error = 0.29
+risk = 0.25
+considered = 8
+habit = 2
+points = 20
