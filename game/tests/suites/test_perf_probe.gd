@@ -35,6 +35,6 @@ func test_display_rate_picks_60() -> bool:
 		"120 Hz (an exact multiple) beats 90 Hz for 60 fps")
 	t.check_eq(DisplayRate.pick_mode([[1, 1080, 2340, 90.0]], [1, 1080, 2340, 90.0], 60.0), 1,
 		"one mode only: keep it (the preferred refresh rate then picks 60)")
-	t.check_eq(ProjectSettings.get_setting("threading/worker_pool/max_threads"), 2,
-		"two worker threads: eight woke thousands of times a second for two pens")
+	t.check_eq(ProjectSettings.get_setting("threading/worker_pool/max_threads"), 1,
+		"one worker thread: eight woke thousands of times a second for two pens")
 	return true

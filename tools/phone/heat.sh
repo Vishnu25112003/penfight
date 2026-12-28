@@ -23,7 +23,8 @@ while [ "$(date +%s)" -lt "$END" ]; do
 	echo "$LOG" | grep PERF >> /tmp/heat_perf.log
 	PERF=$(echo "$LOG" | grep PERF | tail -1 | sed 's/.*PERF //')
 	AUTO=$(echo "$LOG" | grep AUTOPLAY | tail -1 | sed 's/.*AUTOPLAY //')
-	echo "$(date +%H:%M:%S) thermal=$TH ap=$AP skin=$SK | $PERF | $AUTO" | tee -a /tmp/heat.log
+	FOCUS=$(adb shell dumpsys window | grep -m1 mCurrentFocus | grep -q "$PKG" && echo game || echo "OTHER APP")
+	echo "$(date +%H:%M:%S) [$FOCUS] thermal=$TH ap=$AP skin=$SK | $PERF | $AUTO" | tee -a /tmp/heat.log
 done
 adb shell "run-as $PKG rm files/autoplay.cfg"
 echo "PERF windows: $(wc -l < /tmp/heat_perf.log), fps per window:"

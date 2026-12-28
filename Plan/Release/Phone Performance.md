@@ -47,11 +47,12 @@ These are our targets, not measurements from the site.
   |---|---|
   | as before (8 worker threads, 240 physics steps) | about 45 (15 %) |
   | 3D at 75 % resolution | worse (about 80 to 90) |
-  | **2 worker threads** (kept) | **15 (5 %)** |
+  | 2 worker threads | 15 (5 %) |
+  | **1 worker thread** (kept) | **6.5 (2 %), 57.4 fps on average** |
   | 2 worker threads and 120 physics steps | 5 (under 2 %), 58 fps on average, a whole match played |
 
-  An Android system trace (Perfetto, 12 s of play) showed why: the GPU took 17.3 ms a frame on average, and Godot's 8 worker threads (Jolt's physics jobs) woke about 830 times a second each and used about 8 s of CPU in 12 s on the small cores, for two pens. Phone CPU and GPU share one power budget. `threading/worker_pool/max_threads=2` is now set. 1 worker thread is not measured yet (the run was cut short)
-- [ ] 120 physics steps a second: the lead must feel it first (Pen Physics was tuned and approved at 240; damping depends on the step rate). If approved, re-run the Pen Physics tests and tune
+  An Android system trace (Perfetto, 12 s of play) showed why: the GPU took 17.3 ms a frame on average, and Godot's 8 worker threads (Jolt's physics jobs) woke about 830 times a second each and used about 8 s of CPU in 12 s on the small cores, for two pens. Phone CPU and GPU share one power budget. `threading/worker_pool/max_threads=1` is now set: nearly as good as 120 physics steps with 2 threads, and the pen physics stay as approved
+- [ ] 120 physics steps a second (only if still needed after the heat check): the lead must feel it first (Pen Physics was tuned and approved at 240; damping depends on the step rate). If approved, re-run the Pen Physics tests and tune
 - [ ] Pens moving on Mobile (28 Dec 2026, `push=1`): 1 to 14 slow frames in each 4 seconds (3 to 6 %); 120 physics steps gave a few fewer (1 and 8 against 6 and 14), not enough alone to change the feel the lead approved at 240
 - [x] Download size measured (28 Dec 2026): the debug APK is **48.2 MB**, under the 80 MB target. About 25 MB of it is the engine library (70 MB unpacked); the largest game files are the four baked light maps (2.8 MB each). A release build drops debug code from the engine, so it will be smaller
 - [x] Start time measured (28 Dec 2026): **2.8 to 2.95 s** from launch to the first drawn screen ("Not over yet"), six starts of the debug build after a force stop, against the 4 s target. There is no home screen yet; measure again when [[Home Screen]] exists. `tools/phone/start_time.sh` reads the `FIRST_FRAME` log line
