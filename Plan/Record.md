@@ -19,6 +19,14 @@ What was done, newest first. Back to [[Start Here]]. Add one entry each time a p
 
 ## Entries
 
+### Phone: back button, a killed match and still menus checked, 28 December 2026
+- By: Claude
+- Finished: on the Galaxy, one press of Android's back button reached the game twice (the ladder went home and at once asked "Leave the game?"). App now treats back requests within 0.25 s as one press, and it works one step a press on the phone. A force stop in the middle of a match keeps it ("continue, score 1 - 0", then "Not over yet" carries on). Still menus really drop to 30 fps on the phone and go back to 60
+- Files added or changed: `game/autoload/app.gd`, `game/tests/suites/test_home_screen.gd`, Phone Performance, Status
+- Tested on: the Galaxy F17 and this Linux machine (all tests pass)
+- Compared with reference: not needed
+- Left to do or known problems: an open bug, seen 4 times and then not again: "Not over yet" over a plain dark background instead of the classroom, soon after a new install or a cold start (details on Phone Performance)
+
 ### Phone: 20-minute heat run, and the backend comparison, 28 December 2026
 - By: Claude
 - Finished: the full 20 minutes of self-play on the Galaxy. The chip stayed flat at about 41.5 °C and the game held 55 to 60 fps. Android's thermal status was 1 (light) from the first minute, as the phone was warm from an hour of builds, and it never rose. The self-play now starts its own two-player match from the home screen and presses "Got it" on the first-time card (it stopped there after the home screen arrived); its matches go in their own save file. The [[Backend]] page now compares Supabase plus our own Godot match server with Nakama, with monthly costs; the choice waits for the lead

@@ -61,7 +61,10 @@ These are our targets, not measurements from the site.
 - [ ] Measure before changing anything
 - [ ] Check shadows, clear materials and texture sizes first
 - [ ] Lower-quality setting for weak phones
-- [ ] Limit to 30 fps on still menus to save battery. Built 28 Dec 2026: a screen with `is_still()` true gets 30 fps (`App.STILL_FPS`): the "Not over yet" card once it has popped in, the pause menu, and the result sheet 1.5 s after it comes up. Tested on this machine; check on the phone that the rate really drops (PERF fps=30) and comes back
+- [x] Limit to 30 fps on still menus to save battery. Built 28 Dec 2026: a screen with `is_still()` true gets 30 fps (`App.STILL_FPS`): the "Not over yet" card once it has popped in, the pause menu, and the result sheet 1.5 s after it comes up. Checked on the Galaxy (28 Dec, evening): PERF fps=30 on "Not over yet", 60 again as soon as Carry on opens the desk
+- [x] Android's back button, checked on the Galaxy (28 Dec, evening): one press arrived twice, so the ladder went home and at once asked "Leave the game?", and a second press could not close the question. App now takes back requests closer than 0.25 s as one press; on the phone it is ladder, home, the question, closed, one step a press
+- [x] The game killed in the middle of a match (force stop, 28 Dec): the home screen still says "continue, score 1 - 0" and "Not over yet" carries on at round 2
+- [ ] **Open bug:** a few times "Not over yet" showed over a plain dark green, then grey, background instead of the classroom (the desk sometimes still showing), for at least 6 s. It came within about a minute of a new install or a cold start, and not once the game had run a few minutes: 4 times in 10 tries, then not at all in 5 tries with extra logging. The camera does not move and there are no errors in the log. Guess: the graphics driver still building the room shader's pipelines in the background. Not seen on this machine
 
 ## Done when
 

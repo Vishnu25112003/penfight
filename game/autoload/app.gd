@@ -20,6 +20,9 @@ var resume_match := {}
 ## Still menus (nothing moving behind them) draw at this rate to save battery.
 ## A screen says it is still through an `is_still() -> bool` method.
 const STILL_FPS := 30
+## Back requests closer together than this are one press of the back button.
+const BACK_GAP_MS := 250
+var _last_back_ms := -1
 ## Seconds between checks of the pipeline cache file.
 const CACHE_CHECK_EVERY := 5.0
 
@@ -64,6 +67,13 @@ func go_back() -> void:
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
+		# On the phone one press of Android's back button arrived twice (seen on the Galaxy:
+		# the ladder went home and at once asked "Leave the game?"), so a second request
+		# within BACK_GAP_MS of the first is the same press.
+		var now := Time.get_ticks_msec()
+		if _last_back_ms >= 0 and now - _last_back_ms < BACK_GAP_MS:
+			return
+		_last_back_ms = now
 		go_back()
 	elif what == NOTIFICATION_APPLICATION_PAUSED or what == NOTIFICATION_APPLICATION_FOCUS_OUT:
 		PipelineCacheFix.trim()

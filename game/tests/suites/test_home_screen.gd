@@ -125,6 +125,28 @@ func test_back_asks_before_closing() -> bool:
 	return true
 
 
+func test_one_back_press_is_one_step() -> bool:
+	var m := _make()
+	var screen: HomeScreen = m.screen
+	await t.process_frame
+	var old: Control = App.current_screen
+	App.current_screen = screen
+	App._last_back_ms = -1
+	# One press of the back button that arrives twice, as it did on the phone.
+	App._notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST)
+	App._notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST)
+	await t.process_frame
+	t.check(screen.quit_card != null, "a doubled back request asks once and leaves the question up")
+	App._last_back_ms -= App.BACK_GAP_MS + 1
+	App._notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST)
+	await t.process_frame
+	t.check(screen.quit_card == null, "a later press closes the question")
+	App.current_screen = old
+	App._last_back_ms = -1
+	m.vp.free()
+	return true
+
+
 func test_starts_on_home() -> bool:
 	var main_script: GDScript = load("res://main.gd")
 	t.check_eq(main_script.get_script_constant_map().get("FIRST_SCREEN"), &"home_screen", "the game opens on the home screen")
