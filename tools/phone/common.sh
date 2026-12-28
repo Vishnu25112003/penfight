@@ -1,0 +1,20 @@
+# Shared settings for the phone scripts. Source it: . "$(dirname "$0")/common.sh"
+# The phone's wireless-debugging port changes when debugging restarts; set PHONE to the
+# address `adb mdns services` shows (_adb-tls-connect), or let find_phone look it up.
+ADB_BIN=~/.local/share/godot/android-sdk/platform-tools/adb
+PKG=com.penfighters.dev
+GAME_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../game" && pwd)"
+find_phone() {
+	if [ -z "$PHONE" ]; then
+		PHONE=$($ADB_BIN mdns services | awk '/_adb-tls-connect/ {print $NF; exit}')
+	fi
+	[ -n "$PHONE" ] || { echo "phone not found: turn on wireless debugging" >&2; exit 1; }
+	$ADB_BIN devices | grep -q "^$PHONE.*device$" || timeout 20 $ADB_BIN connect "$PHONE" >/dev/null
+	$ADB_BIN devices | grep -q "^$PHONE.*device$" || { echo "cannot connect to $PHONE" >&2; exit 1; }
+}
+adb() { $ADB_BIN -s "$PHONE" "$@"; }
+start_game() {
+	adb shell input keyevent KEYCODE_WAKEUP
+	adb shell am force-stop $PKG
+	adb shell am start -n $PKG/com.godot.game.GodotAppLauncher >/dev/null
+}

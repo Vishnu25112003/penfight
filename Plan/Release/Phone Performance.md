@@ -30,6 +30,9 @@ These are our targets, not measurements from the site.
   - First try with the Compatibility renderer (`renderer/rendering_method.mobile="gl_compatibility"`): the empty 3D view drops to about 85, but the room costs about 330 instead of 90, so the whole scene was slightly worse (about 510). The picture looked right. Next: find why the room is so costly there (anisotropic filtering on the room textures, overdraw, texture compression), then compare again
   - The probe used is saved outside the repo; it is easy to rebuild: a `_probe()` in `main.gd` that switches parts off every 4 to 5 seconds and logs the graphics time, read together with the clock and busy files
 - [ ] Decide: Compatibility renderer with a cheaper room, or Mobile with fewer passes and 120 physics steps. Then check 20 minutes of play for heat
+- [x] Download size measured (28 Dec 2026): the debug APK is **48.2 MB**, under the 80 MB target. About 25 MB of it is the engine library (70 MB unpacked); the largest game files are the four baked light maps (2.8 MB each). A release build drops debug code from the engine, so it will be smaller
+- [ ] Start time: debug builds now log `FIRST_FRAME`; `tools/phone/start_time.sh` times three cold starts (needs the phone)
+- [x] Phone tools kept in the repo so they survive restarts: `tools/phone/run.sh` (build, install, screenshot), `probe.sh` (probe phases with clock x busy), `start_time.sh`, `heat.sh` (20 minutes of automatic play with thermal status each minute). The probe is `game/debug/perf_probe.gd`, started only in debug builds when `user://probe.cfg` exists. PERF lines now also count slow frames (over 25 ms)
 - [ ] Measure before changing anything
 - [ ] Check shadows, clear materials and texture sizes first
 - [ ] Lower-quality setting for weak phones
