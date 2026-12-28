@@ -40,6 +40,8 @@ func _initialize() -> void:
 	# Nor the player's own pens.
 	SaveFile.remove("user://test_pens.json")
 	PenCollection.use_file("user://test_pens.json")
+	SaveFile.remove("user://test_profile.json")
+	PlayerProfile.use_file("user://test_profile.json")
 	for t: String in TESTS:
 		if await call(t) != true:
 			failed += 1

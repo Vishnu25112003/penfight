@@ -29,7 +29,7 @@ The orange tin that holds the player's pens.
 - [x] Tap a pen to see its card, tap again to choose it (the pen lifts out of its slot; "This is your pen" does the same; up and down keys move between pens)
 - [x] Locked pens say how to win them ("Beat Lunchbox Lata to win it.", "Win the championship to earn it.")
 - [x] Phone layout with the card under the tin (beside it on wide screens; a smaller card on short screens)
-- [ ] Open from home and from the empty desk (home: the small closed tin in the bottom left corner. The empty desk comes with [[Solo Entry]])
+- [x] Open from home and from the empty desk (the small closed tin in the bottom left corner of the home screen and of the Solo Entry sheet; shutting the box goes back to where it was opened)
 
 ## Done when
 

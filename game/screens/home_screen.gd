@@ -7,6 +7,10 @@ extends Control
 ## (that card offers Carry on and new match). Android's back button asks before closing.
 
 const PAGE_MAX := 1100.0
+## With the solo card beside the list the page may grow to this.
+const PAGE_MAX_SIDE := 1500.0
+## The space inside the page needed to put the solo card beside the list.
+const SIDE_BY_SIDE_FROM := 1150.0
 ## Screens this wide get the wide layout (a wider page; the solo card will sit on the
 ## left of the list once Solo Entry exists).
 const WIDE_FROM := 1250.0
@@ -51,6 +55,10 @@ const COMPACT_BELOW := 1100.0
 var heading: Label
 var section: Label
 var gap: Control
+## The solo card (when Solo Entry exists) and the ways to play with people: side by side
+## on wide screens, one above the other on phones.
+var body: BoxContainer
+var solo_card: SoloCard
 
 
 func _ready() -> void:
@@ -114,6 +122,11 @@ func _ready() -> void:
 	_focus_first.call_deferred()
 
 
+## The solo card's button: Solo Entry for a new player, else straight on.
+func start_solo() -> void:
+	SoloEntryScreen.open_solo()
+
+
 ## The small tin: opens the Pen Box (it comes back here when shut).
 func open_pen_box() -> void:
 	App.show_screen(&"pen_box")
@@ -121,7 +134,11 @@ func open_pen_box() -> void:
 
 ## Gives the first row focus (gamepad and keyboard), if the screen is still shown.
 func _focus_first() -> void:
-	if is_inside_tree() and not rows.is_empty():
+	if not is_inside_tree():
+		return
+	if solo_card:
+		solo_card.button.grab_focus()
+	elif not rows.is_empty():
 		(rows.values()[0] as Control).grab_focus()
 
 
@@ -149,12 +166,33 @@ func _build_content() -> VBoxContainer:
 	help.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	box.add_child(help)
 
+	body = BoxContainer.new()
+	body.name = "Body"
+	body.vertical = true
+	body.add_theme_constant_override("separation", 40)
+	box.add_child(body)
+	if App.has_screen(&"solo_entry"):
+		var solo_column := VBoxContainer.new()
+		solo_column.name = "SoloColumn"
+		solo_column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		var solo_gap := Control.new()
+		solo_gap.custom_minimum_size = Vector2(0, 14)
+		solo_column.add_child(solo_gap)
+		solo_card = SoloCard.new()
+		solo_card.name = "SoloCard"
+		solo_card.start.connect(start_solo)
+		solo_column.add_child(solo_card)
+		body.add_child(solo_column)
+	var people := VBoxContainer.new()
+	people.name = "People"
+	people.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	body.add_child(people)
 	gap = Control.new()
 	gap.custom_minimum_size = Vector2(0, 30)
-	box.add_child(gap)
+	people.add_child(gap)
 	section = _label(SECTION, 60, Palette.INK)
 	section.name = "Section"
-	box.add_child(section)
+	people.add_child(section)
 
 	var list := VBoxContainer.new()
 	list.name = "Rows"
@@ -168,7 +206,7 @@ func _build_content() -> VBoxContainer:
 		row.pressed.connect(_open.bind(r.id))
 		list.add_child(row)
 		rows[r.id] = row
-	box.add_child(list)
+	people.add_child(list)
 	_show_kept_match()
 
 	# Footer: the info pages that are built (terms, privacy and support wait for the lead).
@@ -311,16 +349,22 @@ func _layout() -> void:
 	heading.add_theme_font_size_override("font_size", 70 if compact else 96)
 	section.add_theme_font_size_override("font_size", 46 if compact else 60)
 	gap.custom_minimum_size.y = 0.0 if compact else 30.0
+	if solo_card:
+		solo_card.compact = compact
 	page.padding = Vector4(110, 36, 48, 40) if compact else Vector4(110, 70, 48, 80)
 	# ≡ at the top right. Where the page would sit under it (phones), the page starts below.
 	var bsize := menu_button.get_combined_minimum_size()
 	menu_button.size = bsize
 	menu_button.position = Vector2(view.x - insets.z - EDGE - bsize.x, insets.y + EDGE)
-	var w := minf(view.x - insets.x - insets.z - EDGE * 2.0, PAGE_MAX)
+	var w := minf(view.x - insets.x - insets.z - EDGE * 2.0, PAGE_MAX_SIDE if wide and solo_card else PAGE_MAX)
 	# Wide enough: narrow the page a little so ≡ sits beside it instead of above it.
 	var beside_w := view.x - 2.0 * (bsize.x + EDGE * 2.0)
 	if beside_w >= 760.0:
 		w = minf(w, beside_w)
+	var inside := w - page.padding.x - page.padding.z
+	body.vertical = not (wide and solo_card and inside >= SIDE_BY_SIDE_FROM)
+	if body.vertical:
+		w = minf(w, PAGE_MAX)
 	var beside := (view.x - w) * 0.5 >= bsize.x + EDGE * 2.0 - 0.5
 	var page_top := insets.y + (0.0 if beside else bsize.y + EDGE)
 	scroll.position = Vector2(insets.x, page_top)

@@ -19,6 +19,14 @@ What was done, newest first. Back to [[Start Here]]. Add one entry each time a p
 
 ## Entries
 
+### Solo Entry (in review), 28 December 2026
+- By: Claude
+- Finished: the solo card on the home screen ("PLAY SOLO", the prize pen, "0 OF 11 BEATEN" stamp, 11 dots and a trophy, red "Start solo"); beside the list on big screens, above it elsewhere. The sign-up sheet ("BEAT THE CLASS"): the Triangle Crown, eleven classmates in the way, how points work, the name line and "I'M IN". The name is checked (`NameCheck`: length, characters of any script, no links, rude words through dots, spaces, repeats and number swaps) and kept on the phone (`PlayerProfile`); the sheet says so. I'M IN starts the match against Lunchbox Lata with the player's name and chosen pen; next time Start solo skips the sheet. The tin in the sheet's corner opens the Pen Box and comes back
+- Files added or changed: `game/match/name_check.gd`, `game/match/player_profile.gd`, `game/screens/solo_entry.tscn`, `game/screens/solo_entry_screen.gd`, `game/screens/solo_card.gd`, `game/screens/home_screen.gd`, `game/screens/info_screen.gd`, `game/tests/test_runner.gd`, `game/tests/suites/test_solo_entry.gd`, `game/tests/suites/test_home_screen.gd`, `Plan/Reference Images/solo entry ours.png`, Solo Entry, Home Screen, Pen Box, File Register, Decisions and Doubts, Status
+- Tested on: this Linux machine (1,511 checks pass) and recordings at phone shape, 1280 x 800 and 1920 x 1080
+- Compared with reference: yes, same order on the sheet; our words
+- Left to do or known problems: the ladder page, stakes, points and the real beaten count ([[Solo Championship]]); a solo match that is left half way shows under Local as a kept match until Solo Championship gives solo its own save; typing a name with the phone keyboard to check on the phone
+
 ### Pen Box (in review), 28 December 2026
 - By: Claude
 - Finished: the Pen Box screen. The tin opens in its own small 3D view over the darkened room; pens in the player's box are bright and the rest are dark shapes. Tap a pen: it lifts and its paper card shows the picture, name, kind and status ("The reserve. Never at stake.", "Playing this next match.", or how to win it). Tap again or "This is your pen" to play with it; "Shut the box" (or back) closes the lid and returns. Card under the tin on phones, beside it on wide screens. The player's pens are saved (`PenCollection`); a new player has the First Bench, which can never be lost. A new local match gives player 1 the chosen pen. The home screen has the small closed tin in its corner. Lunchbox Lata now plays the Needle, so every pen but the prize can be won

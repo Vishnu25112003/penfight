@@ -78,7 +78,8 @@ func test_layout_on_six_screens() -> bool:
 		var page := screen.page
 		var pr := Rect2(page.global_position, page.size)
 		t.check(pr.position.x >= -1.0 and pr.end.x <= size.x + 1.0, "%s: the page fits across, no sideways scrolling" % size)
-		t.check(page.size.x <= HomeScreen.PAGE_MAX + 1.0, "%s: the page is at most %d wide" % [size, HomeScreen.PAGE_MAX])
+		var most := HomeScreen.PAGE_MAX if screen.body.vertical else HomeScreen.PAGE_MAX_SIDE
+		t.check(page.size.x <= most + 1.0, "%s: the page is at most %d wide" % [size, most])
 		var bad := []
 		for l in page.find_children("*", "Label", true, false):
 			var lab := l as Label
@@ -93,8 +94,14 @@ func test_layout_on_six_screens() -> bool:
 		t.check(bad.is_empty(), "%s: all text inside the page and readable %s" % [size, bad])
 		t.check_eq(screen.wide, size.x >= HomeScreen.WIDE_FROM, "%s: wide layout from %d" % [size, HomeScreen.WIDE_FROM])
 		var focus: Control = m.vp.gui_get_focus_owner()
-		t.check(focus == screen.rows[&"local"], "%s: Local has focus for a gamepad" % size)
-		t.check(view.encloses(Rect2(screen.rows[&"local"].global_position, screen.rows[&"local"].size)), "%s: Local is on screen" % size)
+		t.check(focus == screen.solo_card.button, "%s: Start solo has focus for a gamepad" % size)
+		t.check_eq(not screen.body.vertical, size.x >= 1920, "%s: the solo card beside the list only where there is room" % size)
+		# The first way to play shows without scrolling; anything below says "scroll for more".
+		var start := screen.solo_card.button
+		t.check(view.encloses(start.get_global_rect()), "%s: Start solo is on screen" % size)
+		var local_seen := view.encloses(Rect2(screen.rows[&"local"].global_position, screen.rows[&"local"].size))
+		screen._process(0.0)
+		t.check(local_seen or screen.scroll_hint.visible, "%s: Local is on screen, or the page says scroll for more" % size)
 		m.vp.free()
 	MatchSave.clear()
 	return true

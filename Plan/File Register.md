@@ -181,6 +181,12 @@ For looking at only. Never copy these into the game.
 | `store/feature_graphic.png` | store feature graphic 1024 x 500, first draft | [[Paper and Icons]] | Claude | 28 Dec 2026 |
 | `game/tests/suites/test_paper_icons.gd` | logo in one place, icons draw, tape and torn edges stretch, app icon sizes | [[Paper and Icons]] | Claude | 28 Dec 2026 |
 | `Plan/Reference Images/app icon.png` | the app icon at several sizes and as an adaptive circle | [[Paper and Icons]] | Claude | 28 Dec 2026 |
+| `game/match/name_check.gd` | NameCheck: is a player's name fine (length, characters of any script, links, rude words) and the tidy form to keep | [[Solo Entry]] | Claude | 28 Dec 2026 |
+| `game/match/player_profile.gd` | PlayerProfile: the player's own name, saved in `user://profile.json` | [[Solo Entry]] | Claude | 28 Dec 2026 |
+| `game/screens/solo_entry.tscn`, `solo_entry_screen.gd` | the Solo Entry sheet: prize pen, name line, I'M IN to the first rival, the tin to the Pen Box; skipped once there is a name | [[Solo Entry]] | Claude | 28 Dec 2026 |
+| `game/screens/solo_card.gd` | SoloCard: the home screen's solo card (prize pen, beaten stamp, dots and trophy, Start solo) | [[Home Screen]] | Claude | 28 Dec 2026 |
+| `game/tests/suites/test_solo_entry.gd` | Solo Entry tests (name check, saved name, five screen shapes, our words, two taps to the first rival, skip with a name, tin and back) | [[Solo Entry]] | Claude | 28 Dec 2026 |
+| `Plan/Reference Images/solo entry ours.png` | our home screen with the solo card and our sign-up sheet at phone shape, to compare with `solo entry.jpg` | [[Solo Entry]] | Claude | 28 Dec 2026 |
 | `game/match/pen_collection.gd` | PenCollection: the player's pens and chosen pen, saved in `user://pens.json`; how to win each pen; card lines | [[Pen Box]] | Claude | 28 Dec 2026 |
 | `game/screens/pen_box.tscn`, `pen_box_screen.gd` | the Pen Box screen: the tin in its own 3D view, pens bright or dark, tap to see and choose, card and buttons, phone and wide layouts | [[Pen Box]] | Claude | 28 Dec 2026 |
 | `game/tests/suites/test_pen_box.gd` | Pen Box tests (collection and saving, how to win, taps, choosing reaches the next match, shut and back, five screen shapes) | [[Pen Box]] | Claude | 28 Dec 2026 |

@@ -85,6 +85,11 @@ func _ready() -> void:
 	_focus_first.call_deferred()
 
 
+## Override: a narrower page.
+func _page_max() -> float:
+	return PAGE_MAX
+
+
 ## The first thing to focus for a gamepad; override to choose another.
 func _focus_target() -> Control:
 	return back_link
@@ -118,7 +123,7 @@ func _layout() -> void:
 	scroll.position = Vector2(insets.x, insets.y)
 	scroll.size = Vector2(size.x - insets.x - insets.z, size.y - insets.y - insets.w)
 	column.custom_minimum_size = Vector2(scroll.size.x, 0)
-	var w := minf(scroll.size.x - EDGE * 2.0, PAGE_MAX)
+	var w := minf(scroll.size.x - EDGE * 2.0, _page_max())
 	page.custom_minimum_size = Vector2(w, scroll.size.y - EDGE * 2.0)
 
 

@@ -9,6 +9,7 @@ Back to [[Start Here]]. When a question is answered, write the answer and date h
 
 | Question | Suggested answer | Needed before |
 |---|---|---|
+| The rude-word list for names is short and our own. Should someone who speaks the class's languages add to it? | Yes: add words as they come up; names are only on the phone until online play | online names |
 | The tin has 7 slots and there are 7 pens. If more pens come later, how should the box hold them? | A second tray under the first (lift the top tray), rather than a scrolling foam | more than 7 pens |
 | None open. The questions below were decided on 26 Dec 2026 by taking the suggested answers, on the user's instruction ("don't wait for me, take your suggestion"). The lead can still change any of them | | |
 
@@ -23,6 +24,10 @@ Back to [[Start Here]]. When a question is answered, write the answer and date h
 
 | Decision | Date |
 |---|---|
+| The solo name stays on the phone and nobody else sees it until online play exists; the sheet says so. Changing a name once, and names on a board, come with [[Sign In]] and [[Backend]] | 28 December 2026 |
+| Names: 2 to 16 characters, letters of any script (Tamil, Hindi and others), numbers, spaces and . _ -, at least one letter, no links, no rude words (a short list of our own in English and Indian languages written in English letters) | 28 December 2026 |
+| Until the ladder page exists, I'M IN goes straight to a match against the first rival, the player opening | 28 December 2026 |
+| The home screen's solo card comes first and has the first focus; the solo card sits beside the list only where the page has room, otherwise above it with "scroll for more" | 28 December 2026 |
 | A new player's box holds only the First Bench (the starting pen, never at stake); the other pens are won in solo, the Triangle Crown by winning the championship. Local play is not limited by the box | 28 December 2026 |
 | The box keeps one of each pen, not copies: winning a pen already in the box adds nothing to it ([[Solo Championship]] decides what it gives instead) | 28 December 2026 |
 | Lunchbox Lata plays the Needle, so every pen but the prize has a rival to win it from, and the first win gives a new pen | 28 December 2026 |

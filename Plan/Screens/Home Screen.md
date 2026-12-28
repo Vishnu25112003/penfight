@@ -33,8 +33,8 @@ The main menu: a notebook page lying over the classroom.
 
 - [x] Build the page for phone portrait (our words: "PEN FIGHTERS", "READY TO FLICK?", "Bring your friends to the desk.", "PLAY TOGETHER"; the site's words are not used)
 - [x] Name the screen `screens/home_screen.tscn`: the [[Result Screen]] link appears by itself once it exists
-- [ ] Add the wide layout (so far: from 1,250 px wide the page is wider, up to 1,100 px; short screens get a tighter page so Local shows without scrolling. The solo card on the left comes with [[Solo Entry]])
-- [ ] Solo card reads real progress from Save
+- [x] Add the wide layout (from 1,250 px wide the page is wider; where the page has room (about 1,900 px screens) it grows to 1,500 px with the solo card on the left and the list on the right; otherwise the card sits above the list and "scroll for more" shows. Short screens get a smaller card so Start solo shows without scrolling)
+- [ ] Solo card reads real progress from Save (the card is built: "PLAY SOLO", the prize pen, a "0 OF 11 BEATEN" stamp, 11 dots and a trophy, red "Start solo". The count comes from [[Solo Championship]])
 - [x] Local row shows a saved match and its score ("continue →", "2-player match kept" in red, "score 1 - 0"; it opens the "Not over yet" card with Carry on and new match)
 - [x] Hide rows whose feature is not built yet, instead of showing dead buttons (Instant, Friend and Tournaments are written in and show once their screens exist; the solo card, top buttons, pen tin and footer links wait for their pages)
 - [x] Add the page drop-in and small stagger for the rows (none with reduce motion)
