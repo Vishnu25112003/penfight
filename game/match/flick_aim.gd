@@ -173,7 +173,7 @@ func _vibrate_for(p: float) -> void:
 			step = i + 1
 	if step > _last_step:
 		vibration_ticks += 1
-		if vibration:
+		if vibration and Settings.is_on(&"vibration"):
 			Input.vibrate_handheld(10 + 6 * step, 0.2 + 0.15 * step)
 	_last_step = step
 

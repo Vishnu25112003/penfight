@@ -428,7 +428,7 @@ func _menu_replay() -> void:
 
 
 func _menu_sound() -> void:
-	Sound.set_all_on(not Sound.is_all_on())
+	Settings.set_on(&"sound", not Sound.is_all_on())
 	pause_menu.set_sound_on(Sound.is_all_on())
 	if Sound.is_all_on():
 		Sound.play(&"tin")

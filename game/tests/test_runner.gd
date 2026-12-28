@@ -33,6 +33,10 @@ var failed := 0
 
 func _initialize() -> void:
 	await process_frame
+	# The player's own switches (sound off, reduce motion) must not change the tests.
+	var settings := root.get_node_or_null("Settings")
+	if settings:
+		settings.call("use_file", "user://test_settings.cfg")
 	for t: String in TESTS:
 		if await call(t) != true:
 			failed += 1

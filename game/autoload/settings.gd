@@ -1,0 +1,80 @@
+extends Node
+## The player's switches (Plan/Screens/Home Menu.md), kept in user://settings.cfg and put
+## to work at start: the three sound groups, all sound (the pause menu's switch), reduce
+## motion and vibration. Registered after Sound, so the buses exist when it applies them.
+
+signal changed(key: StringName, value: bool)
+
+const DEFAULTS := {
+	&"room": true,          # Room bus: fans, chatter, the bell
+	&"game": true,          # Game bus: pens, chalk, paper
+	&"crowd": true,         # Crowd bus: cheers, groans, whispers
+	&"sound": true,         # everything (pause menu)
+	&"reduce_motion": false,
+	&"vibration": true,
+}
+const BUS_OF := {&"room": &"Room", &"game": &"Game", &"crowd": &"Crowd"}
+
+## Tests point this elsewhere.
+static var path := "user://settings.cfg"
+
+var values := DEFAULTS.duplicate()
+
+
+func _ready() -> void:
+	load_file()
+
+
+func is_on(key: StringName) -> bool:
+	return bool(values.get(key, DEFAULTS.get(key, false)))
+
+
+## Changes one switch, puts it to work and saves the file.
+func set_on(key: StringName, on: bool) -> void:
+	if not DEFAULTS.has(key):
+		push_error("Settings: no switch %s" % key)
+		return
+	values[key] = on
+	_apply(key)
+	save_file()
+	changed.emit(key, on)
+
+
+func load_file() -> void:
+	values = DEFAULTS.duplicate()
+	var cfg := ConfigFile.new()
+	if cfg.load(path) == OK:
+		for key: StringName in DEFAULTS:
+			values[key] = bool(cfg.get_value("switches", String(key), DEFAULTS[key]))
+	for key: StringName in DEFAULTS:
+		_apply(key)
+
+
+func save_file() -> bool:
+	var cfg := ConfigFile.new()
+	for key: StringName in values:
+		cfg.set_value("switches", String(key), values[key])
+	return cfg.save(path) == OK
+
+
+## Keeps the switches in another file from now on, starting from the defaults (tests).
+func use_file(file: String) -> void:
+	path = file
+	reset()
+
+
+## Back to the defaults (tests).
+func reset() -> void:
+	values = DEFAULTS.duplicate()
+	for key: StringName in DEFAULTS:
+		_apply(key)
+
+
+func _apply(key: StringName) -> void:
+	var on := is_on(key)
+	if BUS_OF.has(key):
+		Sound.set_bus_on(BUS_OF[key], on)
+	elif key == &"sound":
+		Sound.set_all_on(on)
+	elif key == &"reduce_motion":
+		Motion.reduce_motion = on

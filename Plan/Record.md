@@ -19,6 +19,14 @@ What was done, newest first. Back to [[Start Here]]. Add one entry each time a p
 
 ## Entries
 
+### Home Menu (in review), 28 December 2026
+- By: Claude
+- Finished: ≡ at the top right of the home screen drops a torn paper panel with switches for room sound, game sounds, crowd, reduce motion and vibration. Each takes effect at once and is kept after a restart (`Settings`). The pause menu's sound switch is kept as well. The panel closes on a tap outside, back and Escape; on short screens its list scrolls. Rows for class ranking, feedback, privacy and support appear once their pages are built
+- Files added or changed: `game/autoload/settings.gd`, `game/screens/home_menu.gd`, `game/screens/home_screen.gd`, `game/match/flick_aim.gd`, `game/screens/match_desk_screen.gd`, `game/project.godot`, `game/tests/test_runner.gd`, `game/tests/suites/test_home_menu.gd`, Home Menu, File Register, Decisions and Doubts, Status
+- Tested on: this Linux machine (1,028 checks pass) and recordings at a phone shape and 1280 x 800
+- Compared with reference: yes, same drop-down under ≡ with sound in three switches; our own lines under each; reduce motion and vibration added
+- Left to do or known problems: not tried on the phone yet (no phone today), including whether the vibration switch stops the buzz
+
 ### Home Screen (in review), 28 December 2026
 - By: Claude
 - Finished: the game now opens on a home screen after loading: a notebook page over the darkened classroom with our logo ("PEN FIGHTERS"), heading and help line, and "PLAY TOGETHER" with the Local row. A kept match turns Local into "continue" with the score in red; it opens the "Not over yet" card. Other rows (Instant, Friend, Tournaments) are written in and appear once their screens exist. Page drop-in and row fade, none with reduce motion. Short screens get a tighter page. Android back asks "Leave the game?" on home, opens or closes the pause menu on the desk, and goes home elsewhere. "Leave the desk" in the pause menu and on the result sheet now go home

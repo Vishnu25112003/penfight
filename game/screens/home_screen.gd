@@ -36,6 +36,8 @@ var page: NotebookPage
 var rows := {}                  # id -> HomeRow, visible rows only
 var scroll_hint: Label
 var quit_card: PanelContainer
+var menu_button: IconButton
+var menu: HomeMenu
 var wide := false
 ## Short screens (landscape phones, small tablets) get a tighter page, so Local shows
 ## without scrolling.
@@ -81,6 +83,13 @@ func _ready() -> void:
 	scroll_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	scroll_hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(scroll_hint)
+
+	menu_button = IconButton.new()
+	menu_button.name = "MenuButton"
+	menu_button.icon_kind = IconButton.Icon.MENU
+	menu_button.tooltip_text = "settings"
+	menu_button.pressed.connect(open_menu)
+	add_child(menu_button)
 
 	resized.connect(_layout)
 	_layout()
@@ -195,9 +204,28 @@ func _open(id: StringName) -> void:
 			App.show_screen(r.screen)
 
 
-## Android's back button (App.go_back): asks before closing the game.
+## The ≡ drop-down: sound, reduce motion, vibration (HomeMenu).
+func open_menu() -> void:
+	if menu != null:
+		return
+	menu = HomeMenu.new()
+	menu.name = "Menu"
+	menu.anchor_top_right = menu_button.position + Vector2(menu_button.size.x, menu_button.size.y + 12)
+	menu.closed.connect(_on_menu_closed)
+	add_child(menu)
+
+
+func _on_menu_closed() -> void:
+	menu = null
+	if is_inside_tree():
+		menu_button.grab_focus.call_deferred()
+
+
+## Android's back button (App.go_back): closes the menu, or asks before closing the game.
 func back() -> void:
-	if quit_card != null:
+	if menu != null:
+		menu.close()
+	elif quit_card != null:
 		_close_quit_card()
 	else:
 		ask_quit()
@@ -253,9 +281,19 @@ func _layout() -> void:
 	section.add_theme_font_size_override("font_size", 46 if compact else 60)
 	gap.custom_minimum_size.y = 0.0 if compact else 30.0
 	page.padding = Vector4(110, 36, 48, 40) if compact else Vector4(110, 70, 48, 80)
-	scroll.position = Vector2(insets.x, insets.y)
-	scroll.size = Vector2(view.x - insets.x - insets.z, view.y - insets.y - insets.w)
-	var w := minf(scroll.size.x - EDGE * 2.0, PAGE_MAX)
+	# ≡ at the top right. Where the page would sit under it (phones), the page starts below.
+	var bsize := menu_button.get_combined_minimum_size()
+	menu_button.size = bsize
+	menu_button.position = Vector2(view.x - insets.z - EDGE - bsize.x, insets.y + EDGE)
+	var w := minf(view.x - insets.x - insets.z - EDGE * 2.0, PAGE_MAX)
+	# Wide enough: narrow the page a little so ≡ sits beside it instead of above it.
+	var beside_w := view.x - 2.0 * (bsize.x + EDGE * 2.0)
+	if beside_w >= 760.0:
+		w = minf(w, beside_w)
+	var beside := (view.x - w) * 0.5 >= bsize.x + EDGE * 2.0 - 0.5
+	var page_top := insets.y + (0.0 if beside else bsize.y + EDGE)
+	scroll.position = Vector2(insets.x, page_top)
+	scroll.size = Vector2(view.x - insets.x - insets.z, view.y - page_top - insets.w)
 	page.custom_minimum_size = Vector2(w, scroll.size.y - EDGE * 2.0)
 	column.add_theme_constant_override("separation", 0)
 	column.custom_minimum_size = Vector2(scroll.size.x, 0)
@@ -282,7 +320,7 @@ func _process(_delta: float) -> void:
 
 
 func is_still() -> bool:
-	return quit_card != null
+	return quit_card != null or menu != null
 
 
 func _animate_in() -> void:

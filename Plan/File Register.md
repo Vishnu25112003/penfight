@@ -171,6 +171,9 @@ For looking at only. Never copy these into the game.
 | `game/tests/suites/test_pause_menu.gd` | Pause Menu tests (card, freeze and resume, play this round again, sound, leave and carry on, mid-shot leave, losing focus, online, saved card, broken file) | [[Pause Menu]] | Claude | 26 Dec 2026 |
 | `sound_src/make_sounds.py` | makes every game sound (numpy and scipy, fixed seed) into `game/sound/` | [[Sound]] | Claude | 26 Dec 2026 |
 | `game/debug/perf_probe.gd` | phone performance probe (debug builds only): switches parts of the scene off in turn and logs graphics time and slow frames per phase | [[Phone Performance]] | Claude | 28 Dec 2026 |
+| `game/autoload/settings.gd` | the player's switches (room, game, crowd, all sound, reduce motion, vibration), kept in `user://settings.cfg` and put to work at start | [[Home Menu]] | Claude | 28 Dec 2026 |
+| `game/screens/home_menu.gd` | the ≡ drop-down on the home screen: torn paper with sound, reduce motion and vibration switches; links to pages once built | [[Home Menu]] | Claude | 28 Dec 2026 |
+| `game/tests/suites/test_home_menu.gd` | home menu and settings tests (kept after restart, each switch only its own bus, open and close, fits the screen) | [[Home Menu]] | Claude | 28 Dec 2026 |
 | `game/screens/home_screen.tscn` | the home screen | [[Home Screen]] | Claude | 28 Dec 2026 |
 | `game/screens/home_screen.gd` | home screen: notebook page over the darkened room, logo, heading, the ways to play (rows show once their screens exist), kept match on Local, leave-the-game question on Android back | [[Home Screen]] | Claude | 28 Dec 2026 |
 | `game/tests/suites/test_home_screen.gd` | home screen tests (our words, rows, kept match, six screen shapes, row size, back button, opens first) | [[Home Screen]] | Claude | 28 Dec 2026 |

@@ -23,23 +23,23 @@ The paper drop-down under ≡.
 
 ## To-do
 
-- [ ] Build the paper panel with rows and switches
-- [ ] Three sound switches change their audio buses at once
-- [ ] Add reduce motion and vibration switches
-- [ ] Save every switch
-- [ ] Close on outside tap, back button and Escape
-- [ ] Show Class Ranking only when it is built
+- [x] Build the paper panel with rows and switches (torn paper under ≡ at the top right of the home screen; the list scrolls inside the paper on short screens)
+- [x] Three sound switches change their audio buses at once (room, game sounds, crowd; our own lines under each)
+- [x] Add reduce motion and vibration switches (language waits for a second language; privacy and support links wait for Info Pages)
+- [x] Save every switch (`autoload/settings.gd`, `user://settings.cfg`; the pause menu's sound switch is kept too)
+- [x] Close on outside tap, back button and Escape
+- [x] Show Class Ranking only when it is built (feedback, privacy and support the same way)
 
 ## Done when
 
-- [ ] Switches keep their values after a restart
-- [ ] Each switch changes only its own sounds
+- [x] Switches keep their values after a restart
+- [x] Each switch changes only its own sounds
 
 ## Close this page
 
-- [ ] Checked against the reference image or the live site
+- [x] Checked against the reference image or the live site
 - [ ] Works on a real phone
-- [ ] New files added to [[File Register]]
-- [ ] Doubts and answers added to [[Decisions and Doubts]]
-- [ ] Entry written in [[Record]]
+- [x] New files added to [[File Register]]
+- [x] Doubts and answers added to [[Decisions and Doubts]]
+- [x] Entry written in [[Record]]
 - [ ] [[Status]] changed to **done**
