@@ -19,6 +19,18 @@ What was done, newest first. Back to [[Start Here]]. Add one entry each time a p
 
 ## Entries
 
+### Phone Performance (in review), 26 to 28 December 2026
+- By: Claude
+- Finished: found the slow frames and cut them from about 15 % to 2 % of frames in real play, without changing the pen physics:
+  - the game asks Android for a 60 Hz screen while it runs (the test phone's 90 Hz screen left every other 60 fps frame only 11.1 ms), through Godot's AndroidRuntime bridge, no plugin;
+  - Godot's worker pool cut to 1 thread: an Android system trace showed 8 threads waking about 830 times a second each to run the physics jobs for two pens, taking power the GPU needed;
+  - still menus (Not over yet, pause menu, settled result sheet) draw at 30 fps;
+  - the Mobile renderer stays (Compatibility draws the room at three times the cost)
+- Files added or changed: `game/platform/display_rate.gd`, `game/debug/perf_probe.gd`, `game/debug/auto_play.gd`, `game/main.gd`, `game/autoload/app.gd`, `game/screens/saved_match_screen.gd`, `game/screens/match_desk_screen.gd`, `game/project.godot`, `game/tests/suites/test_perf_probe.gd` and new checks in the pause menu and result tests, `tools/phone/` (run, probe, start time, heat check), Phone Performance, Decisions and Doubts, File Register, Status
+- Tested on: this Linux machine (897 checks pass) and the test phone: download 48.2 MB (target 80); start to first screen 2.8 to 2.95 s (target 4); the game playing itself for 13.5 minutes: 58.5 fps on average, 90 of 160 five-second windows at a full 60, about 2 % of frames over 25 ms; thermal status 0 throughout, chip steady at 40.0 to 40.4 °C from minute 2, skin 37 °C
+- Compared with reference: no (targets are ours)
+- Left to do or known problems: the heat run stopped at 13.5 of 20 minutes when another app came to the front; run the last minutes again with the phone left alone. 60 fps is met on average but about 2 % of frames still take 33 ms; 120 physics steps would cut that further but needs the lead's feel test. The lower-quality setting for weaker phones is not built. Start time and download size should be measured again on a release build and once the Home Screen exists
+
 ### Result Screen (done), 26 December 2026
 - By: Claude, with the lead
 - Finished: the lead played a full match on the phone and the result sheet worked

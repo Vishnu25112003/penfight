@@ -64,8 +64,8 @@ These are our targets, not measurements from the site.
 
 ## Done when
 
-- [ ] All three targets are met on the named phone
-- [ ] No heat warning after 20 minutes of play
+- [ ] All three targets are met on the named phone (28 Dec 2026: download 48.2 MB and start 2.9 s are met; play averages 58.5 fps with about 2 % of frames slow, close to 60 but not every frame)
+- [ ] No heat warning after 20 minutes of play (28 Dec 2026: 13.5 minutes of self-play, thermal status 0 throughout, chip flat at 40 °C from minute 2; the run was cut short when another app came to the front, so run the full 20 again)
 
 ## Close this page
 
