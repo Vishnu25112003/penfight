@@ -97,7 +97,7 @@ For looking at only. Never copy these into the game.
 | File | What it does | Page | Added by | Date |
 |---|---|---|---|---|
 | `.gitattributes` | Git LFS tracking for art, sound and fonts (not the Plan images) | [[Setup]] | Claude | 25 Dec 2026 |
-| `game/project.godot` | project settings: name, Mobile renderer, Jolt (contact cache off), 240 Hz, gravity 98, layers, stretch, room shader globals (sun, ambient, desk edges for pen shadows); phones capped at 60 fps with frame pacing mode 0 | [[Project Structure]] | Claude | 25 Dec 2026 |
+| `game/project.godot` | project settings: name, Mobile renderer, Jolt (contact cache off), 240 Hz, gravity 98, layers, stretch, room shader globals (sun, ambient, desk edges for pen shadows); phones capped at 60 fps with frame pacing mode 0; starts on `loading.tscn`; boot splash in the loading colour with no image; 1 worker thread | [[Project Structure]] | Claude | 25 Dec 2026 |
 | `game/export_presets.cfg` | Android debug export (arm64, temporary package ID `com.penfighters.dev`, leaves out `tests/`); builds go to `game/builds/` (not in Git) | [[Setup]] | Claude | 26 Dec 2026 |
 | `game/main.tscn` | start scene: the classroom, the placeholder desk, and the first screen | [[Project Structure]] | Claude | 25 Dec 2026 |
 | `game/main.gd` | opens the first screen ("Not over yet" when a match is kept, else the match desk, until [[Home Screen]] exists); in phone debug builds logs fps, frame times and slow frames every 5 s (`PERF` lines in logcat), the first drawn frame (`FIRST_FRAME`), and starts the performance probe when `user://probe.cfg` exists | [[Project Structure]] | Claude | 25 Dec 2026 |
@@ -171,6 +171,9 @@ For looking at only. Never copy these into the game.
 | `game/tests/suites/test_pause_menu.gd` | Pause Menu tests (card, freeze and resume, play this round again, sound, leave and carry on, mid-shot leave, losing focus, online, saved card, broken file) | [[Pause Menu]] | Claude | 26 Dec 2026 |
 | `sound_src/make_sounds.py` | makes every game sound (numpy and scipy, fixed seed) into `game/sound/` | [[Sound]] | Claude | 26 Dec 2026 |
 | `game/debug/perf_probe.gd` | phone performance probe (debug builds only): switches parts of the scene off in turn and logs graphics time and slow frames per phase | [[Phone Performance]] | Claude | 28 Dec 2026 |
+| `game/loading.tscn` | the game's main scene: the loading screen | [[Loading Screen]] | Claude | 28 Dec 2026 |
+| `game/screens/loading_screen.gd` | loading screen: torn strip, pen as progress bar, loads `main.tscn` in the background, Try again, fades into the game | [[Loading Screen]] | Claude | 28 Dec 2026 |
+| `game/tests/suites/test_loading_screen.gd` | loading screen tests (words, layout, pen follows loading, error and Try again, boot splash colour, main scene) | [[Loading Screen]] | Claude | 28 Dec 2026 |
 | `game/platform/display_rate.gd` | asks Android for the screen rate that matches the frame cap (60 Hz), through Godot's AndroidRuntime bridge | [[Phone Performance]] | Claude | 28 Dec 2026 |
 | `game/debug/auto_play.gd` | plays the game by itself for the heat check (debug builds only, started by `user://autoplay.cfg`) | [[Phone Performance]] | Claude | 28 Dec 2026 |
 | `game/tests/suites/test_perf_probe.gd` | probe tests (config read, no probe without the file), 60 Hz mode choice, worker threads | [[Phone Performance]] | Claude | 28 Dec 2026 |

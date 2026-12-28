@@ -8,7 +8,7 @@ The one place that shows where the project stands. Back to [[Start Here]].
 Use only these words: **not started**, **in progress**, **blocked**, **review**, **done**.
 
 **Current stage:** Local game
-**Last updated:** 26 December 2026, Phone Performance is in progress: download 48.2 MB and start 2.9 s meet their targets; the screen now runs at 60 Hz in the game and the worker pool is cut to 1 thread, which took slow frames in play from 15 % to 2 % with the pen physics unchanged. A 13.5-minute self-play run stayed at 58.5 fps and 40 °C with no heat warning. Left: the full 20 minutes with the phone left alone, and the lead's call on the remaining 2 % slow frames. Result Screen is done: the lead played a full match to the sheet. Slow frames around knockouts were measured and written on Phone Performance. Match Moments is done: the lead played a full match on the phone (3 - 2). Sound is done: the lead heard it on the phone. Real recordings of pens on a desk can replace the made sounds later. Pause Menu is done: pause, play this round again, sound off, leave and carry on, all working on the phone. Match Desk is done (the lead played a full match on the phone). The lead approved the feel and the Foundation stage. Setup is done. Test Plan is in review (automatic tests done; the by-hand phone checks run before each release). Pens is in review (the lead can still change the designs and names); phones now run at 60 fps. Earlier, 25 December 2026: Flick and Aim is in review (first-time players, phone, camera framing). Turn and Round Flow is in review (phone check only). Game Rules is in review: the lead needs to confirm the choices. Pen Physics is in review: it needs the lead's feel test and a phone. Setup is waiting only on the Android checks on the lead machine
+**Last updated:** 28 December 2026, Loading Screen is in review: built and tested on this machine; the phone check waits for the phone. Phone Performance is in review (phone checks left): download 48.2 MB and start 2.9 s meet their targets; the screen now runs at 60 Hz in the game and the worker pool is cut to 1 thread, which took slow frames in play from 15 % to 2 % with the pen physics unchanged. A 13.5-minute self-play run stayed at 58.5 fps and 40 °C with no heat warning. Left: the full 20 minutes with the phone left alone, and the lead's call on the remaining 2 % slow frames. Result Screen is done: the lead played a full match to the sheet. Slow frames around knockouts were measured and written on Phone Performance. Match Moments is done: the lead played a full match on the phone (3 - 2). Sound is done: the lead heard it on the phone. Real recordings of pens on a desk can replace the made sounds later. Pause Menu is done: pause, play this round again, sound off, leave and carry on, all working on the phone. Match Desk is done (the lead played a full match on the phone). The lead approved the feel and the Foundation stage. Setup is done. Test Plan is in review (automatic tests done; the by-hand phone checks run before each release). Pens is in review (the lead can still change the designs and names); phones now run at 60 fps. Earlier, 25 December 2026: Flick and Aim is in review (first-time players, phone, camera framing). Turn and Round Flow is in review (phone check only). Game Rules is in review: the lead needs to confirm the choices. Pen Physics is in review: it needs the lead's feel test and a phone. Setup is waiting only on the Android checks on the lead machine
 
 ## Foundation
 
@@ -36,7 +36,7 @@ A complete 2 to 6 player game on one phone. This is the first release.
 
 | Page | Needs first | Owner | Status |
 |---|---|---|---|
-| [[Loading Screen]] | [[Look and Feel]], [[Project Structure]] | | not started |
+| [[Loading Screen]] | [[Look and Feel]], [[Project Structure]] | Claude | review |
 | [[Home Screen]] | [[Look and Feel]], [[Classroom]], [[Loading Screen]] | | not started |
 | [[Home Menu]] | [[Home Screen]], [[Sound]] | | not started |
 | [[Local Players]] | [[Home Screen]], [[Player Card]] | | not started |
@@ -53,7 +53,7 @@ A complete 2 to 6 player game on one phone. This is the first release.
 | [[Sound]] | [[Project Structure]] | Claude | done |
 | [[Faces]] | [[Look and Feel]] | | not started |
 | [[Paper and Icons]] | [[Look and Feel]] | | not started |
-| [[Phone Performance]] | [[Match Desk]] | Claude | in progress |
+| [[Phone Performance]] | [[Match Desk]] | Claude | review |
 | [[Android Release]] | [[Test Plan]], [[Phone Performance]], [[Info Pages]] | | not started |
 
 - [ ] Local game stage approved by the lead

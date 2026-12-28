@@ -11,9 +11,11 @@ config_version=5
 [application]
 
 config/name="Pen Fighters"
-run/main_scene="res://main.tscn"
+run/main_scene="res://loading.tscn"
 run/max_fps.mobile=60
 config/features=PackedStringArray("4.8", "Mobile")
+boot_splash/bg_color=Color(0.2196, 0.2039, 0.1725, 1)
+boot_splash/show_image=false
 
 [autoload]
 

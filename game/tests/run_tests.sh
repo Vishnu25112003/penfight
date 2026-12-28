@@ -13,7 +13,9 @@ LOGS="$(mktemp -d)"
 STATUS=0
 
 # Error lines that a test causes on purpose.
-EXPECTED='App: no screen at res://screens/no_such_screen.tscn'
+EXPECTED='App: no screen at res://screens/no_such_screen.tscn
+Cannot open file '"'"'res://no_such_scene_for_loading_test.tscn'"'"'.
+Failed loading resource: res://no_such_scene_for_loading_test.tscn.'
 
 scan() {  # scan LOG NAME: fail on error lines that are not expected
 	local bad

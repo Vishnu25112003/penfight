@@ -19,6 +19,14 @@ What was done, newest first. Back to [[Start Here]]. Add one entry each time a p
 
 ## Entries
 
+### Loading Screen (in review), 28 December 2026
+- By: Claude
+- Finished: the game now starts on a loading screen: a torn notebook strip tilted 1 degree on a dark brown-grey background, our own words, and a pen that slides along under the strip with the real loading progress. The classroom and desk (`main.tscn`) load in the background; the game is put in the tree under the strip, which fades out after the game has drawn, so there is no flash. A failed load shows "Try again". The boot splash has the same colour and no image. Reduce motion skips the drop and fade
+- Files added or changed: `game/loading.tscn`, `game/screens/loading_screen.gd`, `game/project.godot` (main scene, boot splash), `game/tests/suites/test_loading_screen.gd`, `game/tests/run_tests.sh` (the forced error's log lines are expected), Loading Screen, File Register, Decisions and Doubts, Status
+- Tested on: this Linux machine (916 checks pass, 19 new) and a frame-by-frame recording of the start at phone size: strip drops in, pen slides, the game fades in under it
+- Compared with reference: yes, same layout; ours adds the moving pen
+- Left to do or known problems: not yet seen on the phone (no phone today): smoothness, and whether Android's own start-up splash flashes another colour before ours. Start time should be measured again with it
+
 ### Phone Performance (in review), 26 to 28 December 2026
 - By: Claude
 - Finished: found the slow frames and cut them from about 15 % to 2 % of frames in real play, without changing the pen physics:
