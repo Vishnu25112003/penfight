@@ -41,6 +41,8 @@ var tip: Control
 var moments: MatchMoments
 ## The sheet after a won match.
 var result: ResultSheet
+## What a solo match changed (SoloProgress.finish): pens, points, the title.
+var solo_result := {}
 var review: MatchReview         # in place of the result sheet while open
 var _result_age := 0.0           # seconds since the result sheet came up
 
@@ -287,7 +289,9 @@ func _on_round_over(entry: Dictionary) -> void:
 
 
 func _on_match_over(winner: int) -> void:
-	MatchSave.clear()
+	MatchSave.clear(setup.solo)
+	if setup.solo:
+		solo_result = SoloProgress.finish(winner == 0)
 	_update_board()
 	Sound.play(&"stamp")
 	# The desk clears for the winner: no portraits, buttons or chit.
@@ -322,6 +326,9 @@ func _show_result() -> void:
 		return
 	var sheet := ResultSheet.new()
 	sheet.name = "ResultSheet"
+	if setup.solo:
+		sheet.solo_lines = SoloProgress.result_lines(solo_result)
+		sheet.next_text = "Certificate" if solo_result.get("new_champion", false) else "To the ladder"
 	var insets := ScreenFit.safe_insets(get_window())
 	var width := minf(size.x - EDGE * 2 - insets.x - insets.z, 1500.0)
 	sheet.build(desk, width, size.y)
@@ -391,6 +398,9 @@ func rematch_setup() -> MatchSetup:
 
 
 func _rematch() -> void:
+	if setup.solo:
+		App.show_screen(&"certificate" if solo_result.get("new_champion", false) and App.has_screen(&"certificate") else &"solo_ladder")
+		return
 	MatchSave.clear()
 	App.next_match = rematch_setup()
 	App.show_screen(&"match_desk")
@@ -485,6 +495,9 @@ func _menu_sound() -> void:
 func _menu_leave() -> void:
 	_keep()
 	_unpause()
+	if setup.solo:
+		App.show_screen(&"solo_ladder")
+		return
 	App.show_screen(App.HOME if App.has_screen(App.HOME) else &"saved_match")
 
 
@@ -495,6 +508,9 @@ func back() -> void:
 	elif review != null:
 		close_review()
 	elif result != null:
+		if setup.solo:
+			_rematch()
+			return
 		App.show_screen(App.HOME if App.has_screen(App.HOME) else &"match_desk")
 	elif menu_button.visible:
 		menu_button.pressed.emit()
@@ -512,7 +528,7 @@ func _keep() -> void:
 		return
 	var data := desk.build_save()
 	if not data.is_empty():
-		MatchSave.store(data)
+		MatchSave.store(data, setup.solo)
 
 
 func _notification(what: int) -> void:

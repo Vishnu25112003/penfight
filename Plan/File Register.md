@@ -181,6 +181,12 @@ For looking at only. Never copy these into the game.
 | `store/feature_graphic.png` | store feature graphic 1024 x 500, first draft | [[Paper and Icons]] | Claude | 28 Dec 2026 |
 | `game/tests/suites/test_paper_icons.gd` | logo in one place, icons draw, tape and torn edges stretch, app icon sizes | [[Paper and Icons]] | Claude | 28 Dec 2026 |
 | `Plan/Reference Images/app icon.png` | the app icon at several sizes and as an adaptive circle | [[Paper and Icons]] | Claude | 28 Dec 2026 |
+| `game/match/solo_progress.gd` | SoloProgress: the Solo Championship's saved state (beaten, points, title, defences, the match at stake) and its rules; results written so a pen is never copied or lost | [[Solo Championship]] | Claude | 28 Dec 2026 |
+| `game/match/solo_rules.gd`, `game/data/solo/solo_rules.tres` | SoloRules: points per rival, what a loss costs, defence pay and challengers, in one file | [[Solo Championship]] | Claude | 28 Dec 2026 |
+| `game/screens/solo_ladder.tscn`, `solo_ladder_screen.gd` | the ladder: eleven rivals, rival card with the stake and its warning, carry on or give up a kept match, challenger and certificate link for champions | [[Solo Championship]] | Claude | 28 Dec 2026 |
+| `game/screens/certificate.tscn`, `certificate_screen.gd` | the champion's certificate and Save picture | [[Solo Championship]] | Claude | 28 Dec 2026 |
+| `game/tests/suites/test_solo_championship.gd` | Solo Championship tests (points file, stakes, pens and points moving, closing the app at each step, title and defences, ladder screen, card fits, certificate) | [[Solo Championship]] | Claude | 28 Dec 2026 |
+| `Plan/Reference Images/solo ladder ours.png`, `certificate ours.png` | our ladder with the first rival's card, and the certificate on screen and as the saved picture | [[Solo Championship]] | Claude | 28 Dec 2026 |
 | `game/match/name_check.gd` | NameCheck: is a player's name fine (length, characters of any script, links, rude words) and the tidy form to keep | [[Solo Entry]] | Claude | 28 Dec 2026 |
 | `game/match/player_profile.gd` | PlayerProfile: the player's own name, saved in `user://profile.json` | [[Solo Entry]] | Claude | 28 Dec 2026 |
 | `game/screens/solo_entry.tscn`, `solo_entry_screen.gd` | the Solo Entry sheet: prize pen, name line, I'M IN to the first rival, the tin to the Pen Box; skipped once there is a name | [[Solo Entry]] | Claude | 28 Dec 2026 |

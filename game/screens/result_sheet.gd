@@ -28,6 +28,10 @@ var links: Array[LinkButton] = []
 var _seed := 0
 ## Tighter rows and smaller marks, for many players on a short screen.
 var compact := false
+## Solo matches: what moved (pens, points, the title), shown above everything, and the
+## words on the main button, which then goes on instead of a rematch.
+var solo_lines: Array[String] = []
+var next_text := ""
 
 
 ## Fills the sheet from a won match. width: the space it may take; screen_height: the
@@ -53,6 +57,15 @@ func build(desk: MatchDesk, width: float, screen_height := 2340.0) -> void:
 	var page := VBoxContainer.new()
 	page.add_theme_constant_override("separation", 12 if compact else 26)
 	margin.add_child(page)
+	for i in solo_lines.size():
+		var l := Label.new()
+		l.name = "SoloLine%d" % i
+		l.text = solo_lines[i]
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		l.add_theme_font_size_override("font_size", Palette.TEXT_BODY if i == 0 else Palette.TEXT_SMALL)
+		l.add_theme_color_override("font_color", Palette.RED_INK if i == 0 else Palette.INK)
+		page.add_child(l)
 
 	var top: BoxContainer = HBoxContainer.new() if wide else VBoxContainer.new()
 	top.add_theme_constant_override("separation", 40 if wide else 26)
@@ -110,7 +123,7 @@ func build(desk: MatchDesk, width: float, screen_height := 2340.0) -> void:
 	rematch_button = PaperButton.new()
 	rematch_button.name = "RematchButton"
 	rematch_button.kind = PaperButton.Kind.MAIN
-	rematch_button.text = "Rematch"
+	rematch_button.text = next_text if next_text != "" else "Rematch"
 	rematch_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	if wide and not side_buttons:
 		# On a wide sheet the buttons keep to the right, as on the reference.

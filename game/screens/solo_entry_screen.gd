@@ -2,15 +2,14 @@ class_name SoloEntryScreen
 extends InfoScreen
 ## Solo Entry (Plan/Screens/Solo Entry.md): the sign-up sheet for the class ladder. The prize
 ## pen, who stands in the way, how points work, and a name field. "I'm in" keeps the name
-## and goes on to the first rival. A player who already has a name never sees this page:
+## and goes on to the ladder, with the first rival's card open. A player who already has a
+## name never sees this page:
 ## open_solo() goes straight on. The small tin in the corner opens the Pen Box.
 ## The name stays on this phone; the page says so. Sign in shows once Sign In is built.
 
 const PAGE_W := 860.0
 const BOX_SIZE := 220.0
 const NOTE_LOCAL := "Your name stays on this phone. Nobody else sees it."
-## Where the match is played (tests point this at an empty screen: the desk needs the room).
-static var match_screen := &"match_desk"
 
 var name_field: LineEdit
 var note: Label
@@ -32,26 +31,9 @@ static func open_solo() -> void:
 		App.show_screen(&"solo_entry")
 
 
-## The ladder once it exists; until then, a match against the first rival.
+## On to the ladder.
 static func go_on() -> void:
-	if App.has_screen(&"solo_ladder"):
-		App.show_screen(&"solo_ladder")
-		return
-	App.next_match = first_match()
-	App.show_screen(match_screen)
-
-
-## The player (their name and chosen pen) against the first rival on the ladder.
-static func first_match() -> MatchSetup:
-	var s := MatchSetup.default_for(2)
-	var rival := RivalData.load_rival(RivalData.LADDER[0])
-	s.names[0] = PlayerProfile.player_name()
-	s.pen_ids[0] = PenCollection.chosen()
-	s.names[1] = rival.display_name
-	s.pen_ids[1] = rival.pen_id
-	s.rivals = [&"", rival.id] as Array[StringName]
-	s.opener = 0
-	return s
+	App.show_screen(&"solo_ladder")
 
 
 func _title() -> String:

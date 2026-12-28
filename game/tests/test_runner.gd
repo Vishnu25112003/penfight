@@ -42,6 +42,12 @@ func _initialize() -> void:
 	PenCollection.use_file("user://test_pens.json")
 	SaveFile.remove("user://test_profile.json")
 	PlayerProfile.use_file("user://test_profile.json")
+	SaveFile.remove("user://test_solo.json")
+	# Loaded by path: these scripts need the autoloads, which this runner compiles before.
+	load("res://match/solo_progress.gd").call("use_file", "user://test_solo.json")
+	var match_save: GDScript = load("res://match/match_save.gd")
+	match_save.set("solo_path", "user://test_saved_solo_match.json")
+	SaveFile.remove("user://test_saved_solo_match.json")
 	for t: String in TESTS:
 		if await call(t) != true:
 			failed += 1

@@ -61,8 +61,8 @@ func build(desk: MatchDesk, sound_on: bool) -> void:
 	box.add_child(grid)
 	replay_button = _small("play this round again", replay_pressed)
 	replay_button.name = "ReplayButton"
-	# Online matches cannot replay a round; between rounds there is nothing to replay.
-	replay_button.visible = not setup.online
+	# Online and solo matches cannot replay a round; between rounds there is nothing to replay.
+	replay_button.visible = not setup.online and not setup.solo
 	replay_button.disabled = not desk.can_restart_round()
 	grid.add_child(replay_button)
 	sound_button = _small("sound off" if sound_on else "sound on", sound_pressed)

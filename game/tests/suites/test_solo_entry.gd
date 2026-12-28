@@ -73,7 +73,6 @@ func test_name_then_first_rival() -> bool:
 	PenCollection.use_file("user://test_pens.json")
 	SaveFile.remove(PenCollection.path)
 	PenCollection.load_file()
-	SoloEntryScreen.match_screen = &"empty_screen"
 	App.show_screen(App.HOME)
 	await t.process_frame
 	var home := App.current_screen as HomeScreen
@@ -92,19 +91,27 @@ func test_name_then_first_rival() -> bool:
 	screen.name_field.text = "Kavya"
 	screen.deal_button.pressed.emit()                  # tap 2
 	await t.process_frame
-	t.check_eq(App.current_screen_name, &"empty_screen", "I'm in: straight to the first rival")
+	t.check_eq(App.current_screen_name, &"solo_ladder", "I'm in: on to the ladder")
+	await t.process_frame
+	var ladder := App.current_screen as SoloLadderScreen
+	t.check(ladder.card != null and ladder.card.find_child("RivalName", true, false).text == "LUNCHBOX LATA", "with the first rival's card open")
+	SoloLadderScreen.match_screen = &"empty_screen"
+	ladder.flick_off_button.pressed.emit()             # tap 3
+	t.check_eq(App.current_screen_name, &"empty_screen", "Flick off: the match against the first rival")
 	var setup := App.next_match as MatchSetup
 	t.check(setup != null and setup.names[0] == "Kavya" and setup.pen_ids[0] == &"first_bench", "the player, with their name and chosen pen")
 	t.check(setup != null and setup.rivals[1] == RivalData.LADDER[0] and setup.names[1] == "Lunchbox Lata", "against the first rival, who plays her own pen")
-	t.check(setup != null and setup.pen_ids[1] == &"needle", "Lata's pen")
+	t.check(setup != null and setup.pen_ids[1] == &"needle" and setup.solo, "Lata's pen; a solo match")
+	SoloProgress.give_up()
 	# Next time the sheet is skipped.
 	App.show_screen(App.HOME)
 	await t.process_frame
 	(App.current_screen as HomeScreen).start_solo()
 	await t.process_frame
-	t.check_eq(App.current_screen_name, &"empty_screen", "a player with a name skips the sheet")
+	t.check_eq(App.current_screen_name, &"solo_ladder", "a player with a name skips the sheet")
+	t.check((App.current_screen as SoloLadderScreen).card == null, "and no card opens by itself then")
 	App.next_match = null
-	SoloEntryScreen.match_screen = &"match_desk"
+	SoloLadderScreen.match_screen = &"match_desk"
 	App.show_screen(App.HOME)
 	await t.process_frame
 	_no_name()

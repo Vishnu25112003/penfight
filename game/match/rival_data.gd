@@ -34,8 +34,6 @@ enum Habit {
 ## How many shots they think about (more = better choices).
 @export_range(4, 200) var considered := 30
 @export var habit := Habit.NONE
-## Points for beating them (Solo Championship).
-@export var points := 10
 
 
 static func load_rival(rival_id: StringName) -> RivalData:

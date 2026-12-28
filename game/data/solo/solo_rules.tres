@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="SoloRules" format=3]
+
+[ext_resource type="Script" path="res://match/solo_rules.gd" id="1_rules"]
+
+[resource]
+script = ExtResource("1_rules")
+win_points = {
+&"backbench_babu": 35,
+&"captain_karthik": 40,
+&"champion_chitra": 120,
+&"doodle_divya": 30,
+&"fast_faiz": 75,
+&"head_girl_hema": 90,
+&"lunchbox_lata": 10,
+&"monitor_meena": 20,
+&"quiz_queen_zoya": 50,
+&"silent_sam": 60,
+&"sleepy_siddhu": 15
+}
+loss_share = 0.5
+defence_share = 0.5
+challengers_from = 6

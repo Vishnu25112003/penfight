@@ -14,6 +14,9 @@ var online := false
 ## A computer rival's id (data/rivals/<id>.tres) for each seat, or &"" for a person.
 ## Empty means everyone is a person.
 var rivals: Array[StringName] = []
+## A Solo Championship match (player 1 against a rival, a pen at stake): kept in its own
+## save, and its result goes to SoloProgress.
+var solo := false
 
 ## Pens handed out in seat order when nobody has picked yet (all different shapes).
 const DEFAULT_PENS: Array[StringName] = [&"first_bench", &"needle", &"rubber_dada", &"top_heavy", &"gel_gundu", &"steel_sir"]
@@ -58,6 +61,7 @@ func to_dict() -> Dictionary:
 		opener = opener,
 		online = online,
 		rivals = rivals.map(func(id: StringName) -> String: return String(id)),
+		solo = solo,
 	}
 
 
@@ -76,6 +80,7 @@ static func from_dict(d: Dictionary) -> MatchSetup:
 		s.rivals.append(StringName(id))
 	s.opener = int(d.get("opener", -1))
 	s.online = bool(d.get("online", false))
+	s.solo = bool(d.get("solo", false))
 	if not s.is_valid():
 		return null
 	for id in s.pen_ids:
@@ -113,4 +118,4 @@ static func check_dict(d: Dictionary) -> bool:
 	for v: Variant in rv:
 		if not v is String or (v != "" and ok_id.search(v) == null):
 			return false
-	return d.get("online", false) is bool
+	return d.get("online", false) is bool and d.get("solo", false) is bool

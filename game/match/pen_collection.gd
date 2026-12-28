@@ -85,11 +85,14 @@ static func choose(pen_id: StringName) -> bool:
 
 
 ## A pen won (Solo Championship).
-static func add(pen_id: StringName) -> void:
+## Returns true when the pen was not in the box before.
+static func add(pen_id: StringName) -> bool:
 	_ensure()
 	if pen_id in ORDER and not pen_id in _owned:
 		_owned.append(pen_id)
 		save_file()
+		return true
+	return false
 
 
 ## A pen lost on a stake. The reserve can never be lost; losing the chosen pen falls back
@@ -127,7 +130,7 @@ static func status_line(pen_id: StringName) -> String:
 		return how_to_win(pen_id)
 	var lines: Array[String] = []
 	if pen_id == RESERVE:
-		lines.append("The reserve. Never at stake.")
+		lines.append("The reserve. It can never be lost.")
 	else:
 		lines.append("In your box. You can stake it.")
 	if pen_id == _chosen:

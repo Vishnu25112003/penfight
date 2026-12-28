@@ -3,7 +3,7 @@ extends PanelContainer
 ## The solo card on the home screen (Plan/Screens/Home Screen.md): a card taped to the page
 ## with the prize pen, how many rivals are beaten (a stamp and a row of dots ending in a
 ## trophy) and a red button that opens Solo Entry, or goes straight on for a player who
-## already has a name. Progress comes from Solo Championship; until then it is 0.
+## already has a name. Progress comes from SoloProgress.
 
 const TITLE := "PLAY SOLO"
 const LINE := "Eleven classmates stand between you and the prize pen."
@@ -75,7 +75,7 @@ func _ready() -> void:
 	button.text = "Start solo"
 	button.pressed.connect(func() -> void: start.emit())
 	box.add_child(button)
-	_refresh()
+	beaten = SoloProgress.beaten()
 
 
 func _refresh() -> void:
@@ -85,7 +85,7 @@ func _refresh() -> void:
 		dots.custom_minimum_size.y = 44.0 if compact else 60.0
 		stamp_view.custom_minimum_size.y = 52.0 if compact else 64.0
 	if stamp_view:
-		stamp_view.text = "%d OF %d BEATEN" % [beaten, RivalData.LADDER.size()]
+		stamp_view.text = "CHAMPION" if SoloProgress.is_champion() else "%d OF %d BEATEN" % [beaten, RivalData.LADDER.size()]
 		stamp_view.queue_redraw()
 	if dots:
 		dots.beaten = beaten

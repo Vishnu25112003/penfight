@@ -23,7 +23,7 @@ Each rival also gets one habit, such as always hitting hard, or hiding in the mi
 ## To-do
 
 - [x] Shot scoring without freezing the game (`RivalModel` guesses a shot's result from tables measured on the real physics, with no physics run; `RivalBrain` scores 8 shots a frame, at most about 1 ms each)
-- [x] Rival data files with error, risk and habit (`RivalData`, `game/data/rivals/*.tres`: aim error, pull error, risk, shots considered, habit, pen, points)
+- [x] Rival data files with error, risk and habit (`RivalData`, `game/data/rivals/*.tres`: aim error, pull error, risk, shots considered, habit, pen. Points moved to one file with Solo Championship: `game/data/solo/solo_rules.tres`; Backbench Babu pays 35, so each rival pays more than the one before)
 - [x] Thinking pause of about one second (the chit says "… is thinking"; the person cannot aim on the rival's turn)
 - [x] Play rival against rival automatically to measure difficulty (`test_rival_ladder.gd`, see below)
 - [x] Write 11 rivals with our own names and lines

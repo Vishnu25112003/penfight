@@ -66,7 +66,7 @@ func test_collection_starts_with_the_reserve() -> bool:
 
 func test_locked_pens_say_how_to_win_them() -> bool:
 	_fresh()
-	t.check_eq(PenCollection.status_line(&"first_bench"), "The reserve. Never at stake.\nPlaying this next match.", "the reserve's card")
+	t.check_eq(PenCollection.status_line(&"first_bench"), "The reserve. It can never be lost.\nPlaying this next match.", "the reserve's card")
 	t.check_eq(PenCollection.how_to_win(&"triangle_crown"), "Win the championship to earn it.", "the prize")
 	t.check_eq(PenCollection.how_to_win(&"top_heavy"), "Beat Backbench Babu to win it.", "the first rival who has it")
 	for id in PenCollection.ORDER:
@@ -84,7 +84,7 @@ func test_box_opens_with_the_chosen_pen() -> bool:
 	t.check_eq(screen.pens.size(), 7, "a slot for every pen")
 	t.check_eq(screen.selected, 0, "the chosen pen is picked")
 	t.check_eq(screen.name_label.text, "FIRST BENCH", "its card")
-	t.check(screen.status_label.text.contains("Never at stake"), "the reserve's line")
+	t.check(screen.status_label.text.contains("never be lost"), "the reserve's line")
 	t.check(screen.choose_button.disabled and screen.choose_button.text == "Your pen", "already your pen")
 	var bright := func(i: int) -> bool:
 		for mi: MeshInstance3D in screen.pens[i].find_children("*", "MeshInstance3D", true, false):

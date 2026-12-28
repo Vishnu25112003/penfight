@@ -9,6 +9,7 @@ Back to [[Start Here]]. When a question is answered, write the answer and date h
 
 | Question | Suggested answer | Needed before |
 |---|---|---|
+| May Claude play the first solo rivals on the reference site to compare? It puts a made-up name on the site's public board | Yes, with a made-up name, watching only, nothing taken | closing [[Solo Championship]] |
 | The rude-word list for names is short and our own. Should someone who speaks the class's languages add to it? | Yes: add words as they come up; names are only on the phone until online play | online names |
 | The tin has 7 slots and there are 7 pens. If more pens come later, how should the box hold them? | A second tray under the first (lift the top tray), rather than a scrolling foam | more than 7 pens |
 | None open. The questions below were decided on 26 Dec 2026 by taking the suggested answers, on the user's instruction ("don't wait for me, take your suggestion"). The lead can still change any of them | | |
@@ -24,6 +25,11 @@ Back to [[Start Here]]. When a question is answered, write the answer and date h
 
 | Decision | Date |
 |---|---|
+| Solo stakes: you play with the pen you stake. Win: their pen and points. Lose: the stake and half their points (never below 0). The First Bench can be staked but only points go, so the choice is your best pen at a risk or the safe one | 28 December 2026 |
+| Champions defend against a challenger from the top six (half their points); losing a defence loses the title, won back by beating the eleventh again. The certificate stays | 28 December 2026 |
+| A solo match is kept in its own file (never in place of a local match); left half way it waits on the ladder to carry on or give up (a loss); a match never kept is called off. No replaying a round in solo | 28 December 2026 |
+| Points per rival live in one file (`data/solo/solo_rules.tres`), no longer in each rival's file; Backbench Babu pays 35 so each rival pays more than the one before | 28 December 2026 |
+| The certificate's Save picture writes a PNG on the phone; sharing straight from it waits for the Android share sheet | 28 December 2026 |
 | The solo name stays on the phone and nobody else sees it until online play exists; the sheet says so. Changing a name once, and names on a board, come with [[Sign In]] and [[Backend]] | 28 December 2026 |
 | Names: 2 to 16 characters, letters of any script (Tamil, Hindi and others), numbers, spaces and . _ -, at least one letter, no links, no rude words (a short list of our own in English and Indian languages written in English letters) | 28 December 2026 |
 | Until the ladder page exists, I'M IN goes straight to a match against the first rival, the player opening | 28 December 2026 |
