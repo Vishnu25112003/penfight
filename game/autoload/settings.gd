@@ -1,5 +1,5 @@
 extends Node
-## The player's switches (Plan/Screens/Home Menu.md), kept in user://settings.cfg and put
+## The player's switches (Plan/Screens/Home Menu.md), kept in user://settings.json and put
 ## to work at start: the three sound groups, all sound (the pause menu's switch), reduce
 ## motion and vibration. Registered after Sound, so the buses exist when it applies them.
 
@@ -16,7 +16,8 @@ const DEFAULTS := {
 const BUS_OF := {&"room": &"Room", &"game": &"Game", &"crowd": &"Crowd"}
 
 ## Tests point this elsewhere.
-static var path := "user://settings.cfg"
+static var path := "user://settings.json"
+const VERSION := 1
 
 var values := DEFAULTS.duplicate()
 
@@ -42,19 +43,22 @@ func set_on(key: StringName, on: bool) -> void:
 
 func load_file() -> void:
 	values = DEFAULTS.duplicate()
-	var cfg := ConfigFile.new()
-	if cfg.load(path) == OK:
+	var d := SaveFile.read(path, VERSION)
+	var saved: Variant = d.get("switches", {})
+	if saved is Dictionary:
 		for key: StringName in DEFAULTS:
-			values[key] = bool(cfg.get_value("switches", String(key), DEFAULTS[key]))
+			# Only known switches, and only true or false; anything else keeps its default.
+			if saved.get(String(key)) is bool:
+				values[key] = saved[String(key)]
 	for key: StringName in DEFAULTS:
 		_apply(key)
 
 
 func save_file() -> bool:
-	var cfg := ConfigFile.new()
+	var switches := {}
 	for key: StringName in values:
-		cfg.set_value("switches", String(key), values[key])
-	return cfg.save(path) == OK
+		switches[String(key)] = values[key]
+	return SaveFile.write(path, {switches = switches}, VERSION)
 
 
 ## Keeps the switches in another file from now on, starting from the defaults (tests).

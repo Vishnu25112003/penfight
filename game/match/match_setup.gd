@@ -51,6 +51,8 @@ func to_dict() -> Dictionary:
 
 ## Rebuilds a setup from to_dict(), also after a trip through JSON. Null if not usable.
 static func from_dict(d: Dictionary) -> MatchSetup:
+	if not check_dict(d):
+		return null
 	var s := MatchSetup.new()
 	for n in d.get("names", []):
 		s.names.append(String(n))
@@ -66,3 +68,26 @@ static func from_dict(d: Dictionary) -> MatchSetup:
 		if not ResourceLoader.exists("res://data/pens/%s.tres" % id):
 			return null
 	return s
+
+
+## True when d looks like to_dict(): names (short text), html colours, known pen ids.
+static func check_dict(d: Dictionary) -> bool:
+	for key in ["names", "colors", "pen_ids"]:
+		if not d.get(key) is Array:
+			return false
+	var n: int = d.names.size()
+	if not GameRules.is_valid_player_count(n) or d.colors.size() != n or d.pen_ids.size() != n:
+		return false
+	for v: Variant in d.names:
+		if not v is String or v.length() > 40:
+			return false
+	for v: Variant in d.colors:
+		if not v is String or not Color.html_is_valid(v):
+			return false
+	var ok_id := RegEx.create_from_string("^[a-z0-9_]{1,40}$")
+	for v: Variant in d.pen_ids:
+		if not v is String or ok_id.search(v) == null:
+			return false
+	if not SaveFile.is_int(d, "opener", -1, n - 1):
+		return false
+	return d.get("online", false) is bool

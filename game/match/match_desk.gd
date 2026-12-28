@@ -232,6 +232,29 @@ func build_save() -> Dictionary:
 	return d
 
 
+## True when d is a usable build_save(): a good setup and rules, and pen poses that are
+## seven numbers each.
+static func check_save(d: Dictionary) -> bool:
+	if not SaveFile.is_int(d, "version", SAVE_VERSION, SAVE_VERSION):
+		return false
+	if not d.get("setup") is Dictionary or not MatchSetup.check_dict(d.setup):
+		return false
+	if not d.get("rules") is Dictionary or not MatchRules.check_dict(d.rules):
+		return false
+	if int(d.rules.player_count) != d.setup.names.size():
+		return false
+	var rr: Variant = d.get("round_rules", {})
+	if not rr is Dictionary or (not rr.is_empty() and not MatchRules.check_dict(rr)):
+		return false
+	var pens: Variant = d.get("pens", [])
+	if not pens is Array or not (pens.is_empty() or pens.size() == d.setup.names.size()):
+		return false
+	for a: Variant in pens:
+		if not a is Array or a.size() != 7 or not a.all(func(v: Variant) -> bool: return (v is float or v is int) and absf(float(v)) < 1000.0):
+			return false
+	return d.get("opens", false) is bool and (not d.has("clock") or SaveFile.is_num(d, "clock", 0.0))
+
+
 func _restore(d: Dictionary) -> bool:
 	var r := MatchRules.from_dict(d.get("rules", {}))
 	if r == null or r.player_count != setup.player_count():

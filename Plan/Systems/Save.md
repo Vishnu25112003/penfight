@@ -16,21 +16,21 @@ Write to a temporary file, then rename it, and keep one backup. Include a versio
 
 ## To-do
 
-- [ ] Save and load with a version number (the unfinished match is already kept in `user://saved_match.json` by `MatchSave`, written then renamed, with a version; fold it in)
-- [ ] Backup and recovery
-- [ ] Save after each turn, and when the app goes to the background
-- [ ] Check values when loading
+- [x] Save and load with a version number (`SaveFile`: plain JSON with a version, written to .tmp then renamed. Used by the kept match, the settings and the first-time tips; players, solo progress, owned pens and points will use it when their pages are built)
+- [x] Backup and recovery (the file before is kept as `.bak`; a broken or wrong-version file falls back to it, then to a new game)
+- [x] Save after each turn, and when the app goes to the background (switches save as soon as they change)
+- [x] Check values when loading (every value of a kept match is checked for kind and range, pen ids must be plain names; settings take only true or false for known switches)
 
 ## Done when
 
-- [ ] Killing the app at any moment never loses the save
-- [ ] A broken file falls back to the backup, then to a new game
+- [x] Killing the app at any moment never loses the save (tested at each step of a write on this machine; on the phone still to try)
+- [x] A broken file falls back to the backup, then to a new game
 
 ## Close this page
 
 - [ ] Checked against the reference image or the live site
 - [ ] Works on a real phone
-- [ ] New files added to [[File Register]]
-- [ ] Doubts and answers added to [[Decisions and Doubts]]
-- [ ] Entry written in [[Record]]
+- [x] New files added to [[File Register]]
+- [x] Doubts and answers added to [[Decisions and Doubts]]
+- [x] Entry written in [[Record]]
 - [ ] [[Status]] changed to **done**

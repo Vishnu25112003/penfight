@@ -202,11 +202,9 @@ func to_dict() -> Dictionary:
 ## Restores a match from to_dict(), also after a trip through JSON (where every
 ## number comes back as a float). Returns null if the data is not usable.
 static func from_dict(d: Dictionary) -> MatchRules:
-	if int(d.get("version", 0)) != SAVE_VERSION:
+	if not check_dict(d):
 		return null
 	var count := int(d.get("player_count", 0))
-	if not GameRules.is_valid_player_count(count):
-		return null
 	var m := MatchRules.new()
 	m.player_count = count
 	m.state = int(d.state) as State
@@ -231,6 +229,39 @@ static func from_dict(d: Dictionary) -> MatchRules:
 	if m.round_wins.size() != count or m.flicks.size() != count:
 		return null
 	return m
+
+
+## True when d has every value to_dict() writes, each of the right kind and in range, so
+## a damaged or edited file is refused instead of breaking the match.
+static func check_dict(d: Dictionary) -> bool:
+	var S := SaveFile
+	if not S.is_int(d, "version", SAVE_VERSION, SAVE_VERSION) or not S.is_int(d, "player_count", GameRules.MIN_PLAYERS, GameRules.MAX_PLAYERS):
+		return false
+	var n := int(d.player_count)
+	if not (S.is_int(d, "state", State.ROUND_START, State.MATCH_WON) and int(d.state) != State.PENS_MOVING
+			and S.is_int(d, "first_opener", 0, n - 1) and S.is_int(d, "round_number", 0, 1000)
+			and S.is_int(d, "current_player", -1, n - 1) and S.is_int(d, "round_flicks", 0, 100000)
+			and S.is_num(d, "round_started_at", 0.0)):
+		return false
+	var need := GameRules.rounds_to_win(n)
+	# in_play and round_flicks_by are empty until the first round is set out.
+	var empty := func(key: String) -> bool: return d.get(key) is Array and d[key].is_empty()
+	if not (S.is_int_list(d, "round_wins", n, 0, need) and (S.is_bool_list(d, "in_play", n) or empty.call("in_play"))
+			and S.is_int_list(d, "flicks", n) and S.is_int_list(d, "knocked_off", n)
+			and S.is_int_list(d, "went_off", n) and (S.is_int_list(d, "round_flicks_by", n) or empty.call("round_flicks_by"))):
+		return false
+	var h: Variant = d.get("history")
+	if not h is Array or h.size() > 1000:
+		return false
+	for e: Variant in h:
+		if not e is Dictionary:
+			return false
+		if not (S.is_int(e, "number", 1, 1000) and S.is_int(e, "winner", -1, n - 1) and S.is_bool(e, "replay")
+				and S.is_int(e, "flicks", 0, 100000) and S.is_int_list(e, "flicks_by", n)
+				and S.is_num(e, "started_at", 0.0) and S.is_num(e, "ended_at", 0.0)
+				and S.is_int(e, "shooter", 0, n - 1) and S.is_int_list(e, "fell", -1, 0, n - 1)):
+			return false
+	return true
 
 
 # --- Inside -----------------------------------------------------------------

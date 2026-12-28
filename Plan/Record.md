@@ -19,6 +19,14 @@ What was done, newest first. Back to [[Start Here]]. Add one entry each time a p
 
 ## Entries
 
+### Save (in review), 28 December 2026
+- By: Claude
+- Finished: one writer for every save (`SaveFile`): JSON with a version, written to a temporary file then renamed, with the file before kept as a backup; a broken or wrong-version file falls back to the backup, then to a new game. The kept match now checks every value on loading (kinds, ranges, players at the desk, pen names) and is refused cleanly if damaged. Settings and the first-time tips moved from ConfigFile to JSON. The match is still kept at every turn and when the app goes to the background
+- Files added or changed: `game/autoload/save_file.gd`, `game/match/match_save.gd`, `game/match/match_rules.gd`, `game/match/match_setup.gd`, `game/match/match_desk.gd`, `game/autoload/settings.gd`, `game/screens/match_desk_screen.gd`, `game/tests/suites/test_save.gd`, tests that used the old file names, Save, File Register, Decisions and Doubts, Status
+- Tested on: this Linux machine (1,200 checks pass), including a kill at each step of a write and over 100 damaged saves
+- Compared with reference: no reference (a system page)
+- Left to do or known problems: killing the app on the phone still to try. Players, solo progress, owned pens and points get saved when their pages are built
+
 ### Info Pages (in review, waiting on the lead), 28 December 2026
 - By: Claude
 - Finished: How to Play, four picture cards drawn in code (knock theirs off, pull back and let go, one flick each, stay on the desk) with Next and Back, swipe and arrow keys; the last card opens Local. Credits, read from CREDITS.md, with each font's source and licence and the full licence text on request. The home screen has a footer with both links. CREDITS.md and the font licence files now ship in the Android build

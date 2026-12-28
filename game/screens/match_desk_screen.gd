@@ -7,7 +7,7 @@ extends Control
 ## then a tip on taking a pull back. MatchDesk runs the match itself.
 
 ## Remembers which first-time cards were seen. The Save page will take this over.
-static var first_time_path := "user://first_time.cfg"
+static var first_time_path := "user://first_time.json"
 
 const EDGE := 24.0                 # gap from the screen edges
 const GAP := 14.0
@@ -619,13 +619,15 @@ func _close_tip() -> void:
 
 # --- First-time flags ---------------------------------------------------------
 
+## Which first-time tips have been seen, kept through SaveFile as {"seen": {key: true}}.
 static func seen(key: String) -> bool:
-	var cfg := ConfigFile.new()
-	return cfg.load(first_time_path) == OK and cfg.get_value("seen", key, false)
+	var d := SaveFile.read(first_time_path, 1)
+	var s: Variant = d.get("seen", {})
+	return s is Dictionary and s.get(key) == true
 
 
 static func mark_seen(key: String) -> void:
-	var cfg := ConfigFile.new()
-	cfg.load(first_time_path)
-	cfg.set_value("seen", key, true)
-	cfg.save(first_time_path)
+	var s: Variant = SaveFile.read(first_time_path, 1).get("seen", {})
+	var marks: Dictionary = s if s is Dictionary else {}
+	marks[key] = true
+	SaveFile.write(first_time_path, {seen = marks}, 1)

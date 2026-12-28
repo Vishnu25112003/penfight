@@ -20,7 +20,7 @@ func _home(size := Vector2i(1080, 2340)) -> Dictionary:
 
 func test_switches_are_kept() -> bool:
 	var s := _settings()
-	s.call("use_file", "user://test_settings_keep.cfg")
+	s.call("use_file", "user://test_settings_keep.json")
 	s.call("set_on", &"room", false)
 	s.call("set_on", &"reduce_motion", true)
 	s.call("set_on", &"vibration", false)
@@ -34,8 +34,8 @@ func test_switches_are_kept() -> bool:
 	t.check(s.call("is_on", &"game") and s.call("is_on", &"crowd"), "the other switches stay on")
 	t.check(Motion.reduce_motion, "reduce motion is put to work at load")
 	t.check(not Sound.is_bus_on(&"Room"), "room sound is muted at load")
-	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://test_settings_keep.cfg"))
-	s.call("use_file", "user://test_settings.cfg")
+	SaveFile.remove("user://test_settings_keep.json")
+	s.call("use_file", "user://test_settings.json")
 	t.check(not Motion.reduce_motion and Sound.is_bus_on(&"Room"), "back to defaults for the other tests")
 	return true
 

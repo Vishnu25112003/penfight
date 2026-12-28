@@ -3,7 +3,7 @@ extends RefCounted
 
 var t: SceneTree
 
-const FIRST_TIME := "user://test_first_time.cfg"
+const FIRST_TIME := "user://test_first_time.json"
 const PORTRAIT := Vector2i(1080, 2340)
 
 
@@ -41,8 +41,7 @@ func _make(count := 2, opener := 1, window := PORTRAIT, first_time := false, res
 
 
 func _clear_first_time() -> void:
-	if FileAccess.file_exists(FIRST_TIME):
-		DirAccess.remove_absolute(ProjectSettings.globalize_path(FIRST_TIME))
+	SaveFile.remove(FIRST_TIME)
 
 
 ## Waits until the shot is over (or a few seconds of game time pass).
