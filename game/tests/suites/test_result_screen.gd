@@ -129,3 +129,13 @@ func test_layout_three_to_six_players() -> bool:
 			t.check(bottom <= sheet.get_global_rect().position.y + 4 and title.offset_transform_scale.y > 0.3, "%d players at %s: the winner's name stays above the sheet (bottom %.0f, sheet %.0f, scale %.2f)" % [n, w, bottom, sheet.get_global_rect().position.y, title.offset_transform_scale.y])
 			m.vp.free()
 	return true
+
+
+## Phone Performance: the settled result sheet is a still screen (30 fps on phones).
+func test_result_sheet_goes_still() -> bool:
+	var m: Dictionary = await _finished(2, [0, 0, 0], [3, 3, 3])
+	t.check(not m.screen.is_still(), "not still while the sheet slides up")
+	await t.create_timer(1.7).timeout
+	t.check(m.screen.is_still(), "still once the sheet has settled")
+	m.vp.free()
+	return true

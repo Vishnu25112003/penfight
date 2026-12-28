@@ -295,3 +295,22 @@ func test_save_file_round_trip() -> bool:
 	t.check(not MatchSave.exists(), "a broken file is ignored")
 	MatchSave.clear()
 	return true
+
+
+## Phone Performance: still menus draw at 30 fps.
+func test_still_while_paused() -> bool:
+	var m := _make(0)
+	var screen: MatchDeskScreen = m.screen
+	await t.process_frame
+	t.check(not screen.is_still(), "the desk is not still while playing")
+	screen.menu_button.pressed.emit()
+	await t.process_frame
+	t.check(screen.is_still(), "the pause menu is still (30 fps on phones)")
+	screen.pause_menu.back_button.pressed.emit()
+	await t.process_frame
+	t.check(not screen.is_still(), "back at the desk: full rate again")
+	t.check_eq(App.frame_cap(60, true), 30, "still screens are capped at 30")
+	t.check_eq(App.frame_cap(60, false), 60, "moving screens keep 60")
+	t.check_eq(App.frame_cap(0, true), 0, "uncapped desktop stays uncapped")
+	m.vp.free()
+	return true

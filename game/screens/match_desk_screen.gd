@@ -41,6 +41,7 @@ var tip: Control
 var moments: MatchMoments
 ## The sheet after a won match.
 var result: ResultSheet
+var _result_age := 0.0           # seconds since the result sheet came up
 
 var _opens := false
 var _status := ""                  # chit text after a round, instead of the turn
@@ -141,7 +142,9 @@ func _build_hud() -> void:
 	add_child(flick_label)
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	if result != null:
+		_result_age += delta
 	_layout()
 
 
@@ -292,6 +295,14 @@ func _score_parts(winner: int) -> Array[String]:
 		if p != winner:
 			parts.append(str(wins[p]))
 	return parts
+
+
+## Still while the pause menu is open, or once the result sheet has settled: the phone
+## can draw at 30 fps then (App.STILL_FPS).
+func is_still() -> bool:
+	if pause_menu != null:
+		return true
+	return result != null and _result_age > 1.5
 
 
 ## After the match-won moment: the result sheet slides up from the bottom.

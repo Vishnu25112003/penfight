@@ -14,7 +14,12 @@ var next_match: RefCounted = null
 ## A kept match to carry on (see MatchSave), set by "Carry on"; the match desk clears it.
 var resume_match := {}
 
+## Still menus (nothing moving behind them) draw at this rate to save battery.
+## A screen says it is still through an `is_still() -> bool` method.
+const STILL_FPS := 30
+
 var _layer: CanvasLayer
+var _fps: FrameRate
 
 
 func _init() -> void:
@@ -22,6 +27,9 @@ func _init() -> void:
 	_layer.name = "ScreenLayer"
 	_layer.layer = 10
 	add_child(_layer)
+	_fps = FrameRate.new()
+	_fps.name = "FrameRate"
+	add_child(_fps)
 
 
 func _ready() -> void:
@@ -55,3 +63,32 @@ func show_screen(screen_name: StringName) -> bool:
 	_layer.add_child(screen)
 	screen_changed.emit(screen_name)
 	return true
+
+
+## True when the current screen says nothing moves (see STILL_FPS).
+func is_still() -> bool:
+	return is_instance_valid(current_screen) and current_screen.has_method("is_still") \
+		and current_screen.call("is_still")
+
+
+## The frame cap for a moving or still screen. moving_cap 0 means uncapped (desktop):
+## that stays as it is.
+static func frame_cap(moving_cap: int, still: bool) -> int:
+	if moving_cap <= 0 or not still:
+		return moving_cap
+	return mini(STILL_FPS, moving_cap)
+
+
+## Sets the frame cap each frame, also while the game is paused (the pause menu is still).
+class FrameRate:
+	extends Node
+	var moving_cap := -1
+
+	func _ready() -> void:
+		process_mode = Node.PROCESS_MODE_ALWAYS
+		moving_cap = Engine.max_fps
+
+	func _process(_delta: float) -> void:
+		var cap := App.frame_cap(moving_cap, (get_parent() as Node).call("is_still"))
+		if Engine.max_fps != cap:
+			Engine.max_fps = cap

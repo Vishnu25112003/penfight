@@ -51,7 +51,16 @@ func _ready() -> void:
 	carry_on_button.grab_focus.call_deferred()
 
 
-func _process(_delta: float) -> void:
+## Still once the card has popped in: the phone can draw at 30 fps (App.STILL_FPS).
+func is_still() -> bool:
+	return _age > 0.6
+
+
+var _age := 0.0
+
+
+func _process(delta: float) -> void:
+	_age += delta
 	var panel := get_node_or_null("Card") as Control
 	if panel:
 		panel.size = panel.get_combined_minimum_size()

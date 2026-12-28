@@ -36,7 +36,7 @@ These are our targets, not measurements from the site.
 - [ ] Measure before changing anything
 - [ ] Check shadows, clear materials and texture sizes first
 - [ ] Lower-quality setting for weak phones
-- [ ] Limit to 30 fps on still menus to save battery
+- [ ] Limit to 30 fps on still menus to save battery. Built 28 Dec 2026: a screen with `is_still()` true gets 30 fps (`App.STILL_FPS`): the "Not over yet" card once it has popped in, the pause menu, and the result sheet 1.5 s after it comes up. Tested on this machine; check on the phone that the rate really drops (PERF fps=30) and comes back
 
 ## Done when
 
