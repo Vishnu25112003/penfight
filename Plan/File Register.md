@@ -242,6 +242,8 @@ For looking at only. Never copy these into the game.
 | `game/tests/suites/test_perf_probe.gd` | probe tests (config read, no probe without the file), 60 Hz mode choice, worker threads | [[Phone Performance]] | Claude | 28 Dec 2026 |
 | `tools/phone/common.sh` | shared phone settings: finds the phone by `adb mdns services`, starts the game | [[Phone Performance]] | Claude | 28 Dec 2026 |
 | `tools/phone/run.sh` | exports, installs and starts the debug build, takes a screenshot | [[Phone Performance]] | Claude | 28 Dec 2026 |
+| `tools/release/build_aab.sh` | builds the signed Google Play bundle from the "Android release" preset; the key comes from the environment, never the project | [[Android Release]] | Claude | 29 Dec 2026 |
+| `Plan/Release/Store Listing.md` | drafts of the store text, privacy policy, data safety and age rating answers | [[Android Release]] | Claude | 29 Dec 2026 |
 | `tools/phone/probe.sh` | runs the probe and prints graphics clock, busy and clock x busy per phase | [[Phone Performance]] | Claude | 28 Dec 2026 |
 | `tools/phone/start_time.sh` | three cold starts, time from launch to the first drawn frame | [[Phone Performance]] | Claude | 28 Dec 2026 |
 | `tools/phone/heat.sh` | lets the game play itself (auto_play) for 20 minutes and logs thermal status, temperatures and fps each minute, then counts slow frames | [[Phone Performance]] | Claude | 28 Dec 2026 |

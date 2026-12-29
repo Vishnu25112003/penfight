@@ -9,6 +9,7 @@ Back to [[Start Here]]. When a question is answered, write the answer and date h
 
 | Question | Suggested answer | Needed before |
 |---|---|---|
+| Approve the store text, privacy policy, data safety and age rating drafts on [[Store Listing]], and say where the privacy policy will live on the web | Approve as written; a free page we own (for example on the project's GitHub Pages) once the support address exists | the first upload |
 | Which backend: Supabase plus our own Godot match server, or Nakama? (comparison and monthly costs on [[Backend]]) | Supabase plus our own Godot match server: about $5 to $45 a month at 100 players, $70 to $170 at 10,000; free plan while testing | anything online |
 | Players are school children: start online play without accounts (a made-up name and a code) and add sign-in later, to keep parent consent (DPDP Act) and Play Families rules simple? | Yes | [[Sign In]] |
 | May Claude play the first solo rivals on the reference site to compare? It puts a made-up name on the site's public board | Yes, with a made-up name, watching only, nothing taken | closing [[Solo Championship]] |
@@ -27,6 +28,8 @@ Back to [[Start Here]]. When a question is answered, write the answer and date h
 
 | Decision | Date |
 |---|---|
+| The release key is given to the build in environment variables (`tools/release/build_aab.sh`), so no key or password is ever in the project; Gradle's `game/android/` folder is made again when missing and stays out of Git | 29 December 2026 |
+| Both Android exports ask for the vibration permission (the aim's buzz did nothing without it); it is the only permission | 29 December 2026 |
 | The loading screen loads the classroom on the main thread (the strip holds still for about half a second): a background-thread load froze the Galaxy test phone at every start | 28 December 2026 |
 | The Vulkan pipeline cache is saved in 0.1 MB steps and trimmed by our own code (`PipelineCacheFix`), because Godot 4.8 leaves spare bytes on this phone's driver and then rejects the file; worth checking again after a Godot update | 28 December 2026 |
 | Solo stakes: you play with the pen you stake. Win: their pen and points. Lose: the stake and half their points (never below 0). The First Bench can be staked but only points go, so the choice is your best pen at a risk or the safe one | 28 December 2026 |

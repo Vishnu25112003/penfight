@@ -14,13 +14,13 @@ The signing key is the one file that must never be lost or shared. Keep it out o
 
 ## To-do
 
-- [ ] Check that the name Pen Fighters is free on Google Play, the App Store and as a trademark
-- [ ] Team suggests a package ID, and the lead approves it
-- [ ] Create the signing key and store two safe copies
-- [ ] Export preset for a signed AAB
-- [ ] Privacy policy and data safety form
-- [ ] Age rating, with the same answer in our terms
-- [ ] Store text and screenshots from our own game
+- [x] Check that the name Pen Fighters is free on Google Play, the App Store and as a trademark (29 Dec 2026, web search: no app called exactly "Pen Fighters" on either store; near names exist: "Pen fight" on Google Play, "Cyber Pen Fight" on the App Store. No trademark "Pen Fighters" found; "PENCIL FIGHTERS" (US, toys) is abandoned. A search is not legal advice: the lead may want the official trademark search before publishing)
+- [x] Team suggests a package ID, and the lead approves it (`com.penfighters.game`, decided 26 Dec 2026; the release export uses it, debug builds stay `com.penfighters.dev`)
+- [ ] Create the signing key and store two safe copies (**needs the lead**: the key is made on the lead's machine and never goes in Git; `tools/release/build_aab.sh` takes it from the environment)
+- [x] Export preset for a signed AAB (29 Dec 2026: preset "Android release", Gradle build, AAB, arm64, `com.penfighters.game`, version 0.1, code 1. `tools/release/build_aab.sh` builds `game/builds/pen_fighters.aab`; tried with a throwaway test key, since deleted: **38.4 MB**, signature verified. Gradle's folder `game/android/` (1.1 GB) is left out of Git and made again when missing. Both exports now ask for the vibration permission, which the aim's buzz needs; the only permission)
+- [ ] Privacy policy and data safety form (drafts on [[Store Listing]]: the first release collects nothing; waiting for the lead's approval and a web address for the policy)
+- [ ] Age rating, with the same answer in our terms (draft answers on [[Store Listing]]: expected Everyone / PEGI 3; children in the target age bring in Google Play's Families policy)
+- [ ] Store text and screenshots from our own game (text drafted on [[Store Listing]]; screenshots to take on the phone, as this machine's screen is shorter than the phone)
 - [ ] Internal test, then closed test
 - [ ] Lead approves publishing
 

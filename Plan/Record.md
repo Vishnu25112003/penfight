@@ -19,6 +19,14 @@ What was done, newest first. Back to [[Start Here]]. Add one entry each time a p
 
 ## Entries
 
+### Android Release: release export, name check and store drafts, 29 December 2026
+- By: Claude
+- Finished: the name Pen Fighters looks free (no app or trademark of that exact name found). A release export makes a signed Google Play bundle (AAB, 38.4 MB, tried with a throwaway key) from `tools/release/build_aab.sh`, with the key taken from the environment. Both exports now ask for the vibration permission, the only one. [[Store Listing]] holds drafts of the store text, privacy policy, data safety answers and age rating for the lead
+- Files added or changed: `game/export_presets.cfg`, `game/.gitignore`, `tools/release/build_aab.sh`, Android Release, Store Listing, File Register, Decisions and Doubts, Status
+- Tested on: this Linux machine (the bundle's signature verified; the debug APK lists only VIBRATE). The phone was offline
+- Compared with reference: not needed
+- Left to do or known problems: the signing key, Play account, approvals and publishing need the lead; screenshots and the vibration check wait for the phone
+
 ### Phone: back button, a killed match and still menus checked, 28 December 2026
 - By: Claude
 - Finished: on the Galaxy, one press of Android's back button reached the game twice (the ladder went home and at once asked "Leave the game?"). App now treats back requests within 0.25 s as one press, and it works one step a press on the phone. A force stop in the middle of a match keeps it ("continue, score 1 - 0", then "Not over yet" carries on). Still menus really drop to 30 fps on the phone and go back to 60

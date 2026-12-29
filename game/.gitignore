@@ -1,3 +1,5 @@
 .godot/
 /builds/
 *.tmp
+# Android build template and Gradle output (tools/release/build_aab.sh makes it again)
+/android/
