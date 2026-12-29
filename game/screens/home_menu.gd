@@ -20,6 +20,7 @@ const ROWS := [
 	["SOUND", &"crowd", "crowd", "cheers and groans from the class"],
 	["MOVING", &"reduce_motion", "reduce motion", "fewer slides, shakes and slow motion"],
 	["MOVING", &"vibration", "vibration", "a light buzz as you pull back"],
+	["MOVING", &"battery_saver", "battery saver", "fewer pictures, longer battery"],
 	["", &"privacy", "privacy", ""],
 	["", &"support", "support", ""],
 ]
@@ -73,6 +74,8 @@ func _ready() -> void:
 			box.add_child(link)
 			links[key] = link
 	resized.connect(_layout)
+	# A row whose words wrap grows after its width is known: measure the paper again.
+	box.minimum_size_changed.connect(_layout)
 	_layout()
 	Motion.slide_in(panel, Vector2(0, -80))
 	var first := box.get_children().filter(func(c: Node) -> bool: return c is Button)

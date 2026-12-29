@@ -114,8 +114,12 @@ func is_still() -> bool:
 
 
 ## The frame cap for a moving or still screen. moving_cap 0 means uncapped (desktop):
-## that stays as it is.
-static func frame_cap(moving_cap: int, still: bool) -> int:
+## that stays as it is. The battery saver (a setting, for older phones) draws every
+## screen at STILL_FPS: half the graphics work in play. The physics keeps its own
+## 240 steps a second, so the pens move the same; only fewer pictures are drawn.
+static func frame_cap(moving_cap: int, still: bool, saver := false) -> int:
+	if saver:
+		return STILL_FPS if moving_cap <= 0 else mini(STILL_FPS, moving_cap)
 	if moving_cap <= 0 or not still:
 		return moving_cap
 	return mini(STILL_FPS, moving_cap)
@@ -131,6 +135,6 @@ class FrameRate:
 		moving_cap = Engine.max_fps
 
 	func _process(_delta: float) -> void:
-		var cap := App.frame_cap(moving_cap, (get_parent() as Node).call("is_still"))
+		var cap := App.frame_cap(moving_cap, (get_parent() as Node).call("is_still"), Settings.is_on(&"battery_saver"))
 		if Engine.max_fps != cap:
 			Engine.max_fps = cap

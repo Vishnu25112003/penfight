@@ -315,5 +315,9 @@ func test_still_while_paused() -> bool:
 	t.check_eq(App.frame_cap(60, true), 30, "still screens are capped at 30")
 	t.check_eq(App.frame_cap(60, false), 60, "moving screens keep 60")
 	t.check_eq(App.frame_cap(0, true), 0, "uncapped desktop stays uncapped")
+	t.check_eq(App.frame_cap(60, false, true), 30, "battery saver: 30 in play too")
+	t.check_eq(App.frame_cap(60, true, true), 30, "battery saver: 30 on still screens")
+	t.check_eq(App.frame_cap(0, false, true), 30, "battery saver caps an uncapped desktop at 30")
+	t.check(not Settings.DEFAULTS[&"battery_saver"], "the battery saver starts off")
 	m.vp.free()
 	return true

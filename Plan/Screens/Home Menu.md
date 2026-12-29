@@ -26,6 +26,7 @@ The paper drop-down under ≡.
 - [x] Build the paper panel with rows and switches (torn paper under ≡ at the top right of the home screen; the list scrolls inside the paper on short screens)
 - [x] Three sound switches change their audio buses at once (room, game sounds, crowd; our own lines under each)
 - [x] Add reduce motion and vibration switches (language waits for a second language; privacy and support links wait for Info Pages)
+- [x] Battery saver switch (29 Dec 2026, under MOVING, off at first): every screen at 30 pictures a second; see [[Phone Performance]]
 - [x] Save every switch (`autoload/settings.gd`, `user://settings.cfg`; the pause menu's sound switch is kept too)
 - [x] Close on outside tap, back button and Escape
 - [x] Show Class Ranking only when it is built (feedback, privacy and support the same way)

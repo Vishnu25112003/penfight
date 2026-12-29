@@ -28,6 +28,9 @@ Back to [[Start Here]]. When a question is answered, write the answer and date h
 
 | Decision | Date |
 |---|---|
+| The release signing key is made at the very end, just before the first upload (the lead, 29 December 2026) | 29 December 2026 |
+| Weak phones get a battery saver switch (30 pictures a second everywhere) rather than a lower 3D resolution, which measured slower on the test phone | 29 December 2026 |
+| Checks by hand (five new players, a phone call or screen lock during a shot) wait for the lead; Claude tests on the connected phone itself (the lead, 29 December 2026) | 29 December 2026 |
 | Every link (LinkButton) takes the keyboard and gamepad focus; Godot 4.8 gives links focus only for screen readers unless told | 29 December 2026 |
 | Scroll lists set their page's width themselves, so the scroll bar's room never pushes a page past the screen edge | 29 December 2026 |
 | Store screenshots are taken on the test phone and trimmed to 1080 x 2160 (Google Play: long side at most twice the short side) | 29 December 2026 |

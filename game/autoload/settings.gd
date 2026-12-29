@@ -1,7 +1,7 @@
 extends Node
 ## The player's switches (Plan/Screens/Home Menu.md), kept in user://settings.json and put
 ## to work at start: the three sound groups, all sound (the pause menu's switch), reduce
-## motion and vibration. Registered after Sound, so the buses exist when it applies them.
+## motion, vibration and the battery saver. Registered after Sound, so the buses exist when it applies them.
 
 signal changed(key: StringName, value: bool)
 
@@ -12,6 +12,7 @@ const DEFAULTS := {
 	&"sound": true,         # everything (pause menu)
 	&"reduce_motion": false,
 	&"vibration": true,
+	&"battery_saver": false,   # draw 30 frames a second everywhere (App.frame_cap)
 }
 const BUS_OF := {&"room": &"Room", &"game": &"Game", &"crowd": &"Crowd"}
 

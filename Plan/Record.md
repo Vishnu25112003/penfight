@@ -19,6 +19,14 @@ What was done, newest first. Back to [[Start Here]]. Add one entry each time a p
 
 ## Entries
 
+### Phone: full heat run passes, battery saver, app switch, 29 December 2026
+- By: Claude
+- Finished: the 20-minute heat run with full-strength self-play from a cool phone stayed at thermal status 0 (chip at most 42.4 °C, 56 to 60 fps, 7 matches), so the heat check is ticked. A battery saver switch in the home menu draws every screen at 30 pictures a second for older phones (checked on the phone: 30 fps on, 60 off; left off). The home menu now measures itself again when a row's words wrap (the new row was cut off at first). Switching to another app in the middle of play and back keeps the game running and pauses the match. The lead will make the signing key at the very end and do the remaining checks by hand later
+- Files added or changed: `game/autoload/settings.gd`, `game/autoload/app.gd`, `game/screens/home_menu.gd`, `game/tests/suites/test_pause_menu.gd`, `game/tests/suites/test_home_menu.gd`, Phone Performance, Test Plan, Home Menu, Android Release, Decisions and Doubts, Status
+- Tested on: the Galaxy F17 and this Linux machine (all tests pass)
+- Compared with reference: not needed
+- Left to do or known problems: a phone call and the screen lock during a shot, and five new players, are checks for the lead by hand
+
 ### Test Plan: whole matches and every screen size tested; phone checks, 29 December 2026
 - By: Claude
 - Finished: new tests play whole local matches to the result sheet with real physics (2, 3 and 6 players, and with reduce motion on and sound off), and open every menu screen at five phone and tablet sizes. They found and fixed three things: the self-play (and the heat run) flicked at only 1 to 11 % of full power; long pages were 8 px wider than the screen; links could not take the keyboard or gamepad focus. On the phone: the aim's vibration works now that the permission is asked for; five store screenshots taken; the grey background looks like an Android screen-capture effect during touch, not a game bug
