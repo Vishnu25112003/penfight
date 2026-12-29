@@ -93,7 +93,7 @@ Google counts data as "collected" only when it leaves the phone, so the name kep
 
 ## Screenshots
 
-Taken from our own game at the test phone's size (1080 × 2340), with the default names only ("player 1", "player 2"), no real player names. Kept in `Plan/Reference Images/store/`.
+Taken on the test phone on 29 Dec 2026 from the real game: home, a match at the desk, the ladder, a rival's card and the Pen Box. Default names only ("player 1", "player 2"); no player names. Trimmed from 1080 × 2340 to **1080 × 2160**, because Google Play wants the long side at most twice the short side. In `Plan/Reference Images/store/` (`1_home.png` to `5_pen_box.png`).
 
 ## To-do
 
@@ -101,6 +101,6 @@ Taken from our own game at the test phone's size (1080 × 2340), with the defaul
 - [x] Privacy policy drafted
 - [x] Data safety answers drafted
 - [x] Age rating answers drafted
-- [ ] Phone-size screenshots from our own game
+- [x] Phone-size screenshots from our own game (29 Dec 2026, five, on the Galaxy)
 - [ ] Lead checks and approves every draft on this page
 - [ ] Feature graphic (1024 × 500), after the logo

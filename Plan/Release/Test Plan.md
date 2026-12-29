@@ -34,18 +34,18 @@ Use the test phone ([[Decisions and Doubts]]) with a debug build. Write the resu
 
 ## To-do
 
-- [ ] Automatic tests for rules, saving, turn order and tables (rules and turn order done in `test_game_rules.gd` and `test_match_rules.gd`; saving comes with [[Save]], tables with [[Result Screen]])
+- [x] Automatic tests for rules, saving, turn order and tables (rules and turn order in `test_game_rules.gd` and `test_match_rules.gd`; saving in `test_save.gd`, including a save killed at any moment; tables in `test_result_screen.gd`, checked against a recorded match)
 - [x] Automatic 1,000-shot physics test (`run_tests.sh --stress`: 0 pens through pens or the desk, longest rest 4.09 s, 26 Dec 2026)
-- [ ] Full local match with 2, 3 and 6 players
+- [x] Full local match with 2, 3 and 6 players (29 Dec 2026, automatic: `test_full_match.gd` plays whole matches on the real match desk with real physics, each turn a firm flick at the nearest pen with a little aiming error. 2 players: 32 flicks, 5 rounds; 3 players: 59 flicks; 6 players on the wide desk: 285 flicks. Each ends on the result sheet with one winner who has the most rounds. Still worth playing by hand with real people)
 - [ ] Phone call, screen lock and app switch during a shot
-- [ ] Small phone, large phone, tablet, portrait and landscape
-- [ ] Reduce motion on, sound off
+- [x] Small phone, large phone, tablet, portrait and landscape (29 Dec 2026, automatic: `test_screen_sizes.gd` opens every menu screen at 720 x 1280, 1440 x 3200, a tablet both ways and a phone on its side; nothing visible lies off the screen and something always has the keyboard focus. It found two bugs, both fixed: long pages were 8 px wider than the screen, and links could not take the keyboard or gamepad focus)
+- [x] Reduce motion on, sound off (29 Dec 2026: a whole 2-player match with both, in `test_full_match.gd`)
 - [ ] Five new players try it without help. Write down where they get stuck
 
 ## Done when
 
 - [x] All automatic tests pass (535 checks and 1,000 shots, 26 Dec 2026)
-- [ ] No open bug stops a match from finishing
+- [x] No open bug stops a match from finishing (29 Dec 2026: the full-match tests finish at 2, 3 and 6 players; the one open bug, a grey picture, is in screenshots only and does not stop play)
 
 ## Close this page
 

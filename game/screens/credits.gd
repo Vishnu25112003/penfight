@@ -59,6 +59,7 @@ func _build() -> void:
 		var path := licence_path(r.licence)
 		if path != "" and FileAccess.file_exists(path):
 			var link := LinkButton.new()
+			link.focus_mode = Control.FOCUS_ALL   # links only take focus for screen readers by default
 			link.text = "licence ›"
 			link.underline = LinkButton.UNDERLINE_MODE_ALWAYS
 			link.add_theme_color_override("font_color", Palette.RED_INK)

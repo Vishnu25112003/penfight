@@ -42,6 +42,9 @@ func _ready() -> void:
 	add_child(scroll)
 	column = VBoxContainer.new()
 	column.add_theme_constant_override("separation", 0)
+	# The scroll list sets the column's width, leaving room for its bar when the page is
+	# long; a fixed width here made the list 8 px wider than the screen.
+	column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.add_child(column)
 	var top_gap := Control.new()
 	top_gap.custom_minimum_size = Vector2(0, EDGE)
@@ -69,6 +72,7 @@ func _ready() -> void:
 	heading.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(heading)
 	back_link = LinkButton.new()
+	back_link.focus_mode = Control.FOCUS_ALL   # links only take focus for screen readers by default
 	back_link.name = "BackLink"
 	back_link.text = "‹ back"
 	back_link.underline = LinkButton.UNDERLINE_MODE_ALWAYS
@@ -122,7 +126,6 @@ func _layout() -> void:
 	var insets := ScreenFit.safe_insets(get_window())
 	scroll.position = Vector2(insets.x, insets.y)
 	scroll.size = Vector2(size.x - insets.x - insets.z, size.y - insets.y - insets.w)
-	column.custom_minimum_size = Vector2(scroll.size.x, 0)
 	var w := minf(scroll.size.x - EDGE * 2.0, _page_max())
 	page.custom_minimum_size = Vector2(w, scroll.size.y - EDGE * 2.0)
 

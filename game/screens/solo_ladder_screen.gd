@@ -47,6 +47,7 @@ func _build() -> void:
 
 	if App.has_screen(&"certificate"):
 		certificate_link = LinkButton.new()
+		certificate_link.focus_mode = Control.FOCUS_ALL   # links only take focus for screen readers by default
 		certificate_link.name = "CertificateLink"
 		certificate_link.text = "your certificate  ›"
 		certificate_link.underline = LinkButton.UNDERLINE_MODE_ALWAYS

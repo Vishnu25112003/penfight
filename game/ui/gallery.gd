@@ -217,6 +217,7 @@ func _button(text: String, kind: PaperButton.Kind) -> PaperButton:
 
 func _link(text: String) -> LinkButton:
 	var l := LinkButton.new()
+	l.focus_mode = Control.FOCUS_ALL   # links only take focus for screen readers by default
 	l.text = text
 	l.custom_minimum_size.y = 136     # 48 dp touch target even though the text is small
 	l.focus_mode = Control.FOCUS_ALL

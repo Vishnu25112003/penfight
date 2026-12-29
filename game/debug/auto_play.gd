@@ -66,7 +66,7 @@ func _process(delta: float) -> void:
 	dir.y = 0.0
 	dir = dir.normalized().rotated(Vector3.UP, randf_range(-0.25, 0.25))
 	flicks += 1
-	desk.aim.flicked.emit(pen, pen.balance_point(), dir, randf_range(0.35, 1.0))
+	desk.aim.flicked.emit(pen, pen.balance_point(), dir, randf_range(0.35, 1.0) * PenPhysics.MAX_PULL)
 
 
 func _target(desk: MatchDesk, pen: Pen) -> Vector3:

@@ -28,6 +28,9 @@ Back to [[Start Here]]. When a question is answered, write the answer and date h
 
 | Decision | Date |
 |---|---|
+| Every link (LinkButton) takes the keyboard and gamepad focus; Godot 4.8 gives links focus only for screen readers unless told | 29 December 2026 |
+| Scroll lists set their page's width themselves, so the scroll bar's room never pushes a page past the screen edge | 29 December 2026 |
+| Store screenshots are taken on the test phone and trimmed to 1080 x 2160 (Google Play: long side at most twice the short side) | 29 December 2026 |
 | The release key is given to the build in environment variables (`tools/release/build_aab.sh`), so no key or password is ever in the project; Gradle's `game/android/` folder is made again when missing and stays out of Git | 29 December 2026 |
 | Both Android exports ask for the vibration permission (the aim's buzz did nothing without it); it is the only permission | 29 December 2026 |
 | The loading screen loads the classroom on the main thread (the strip holds still for about half a second): a background-thread load froze the Galaxy test phone at every start | 28 December 2026 |

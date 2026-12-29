@@ -20,7 +20,7 @@ The signing key is the one file that must never be lost or shared. Keep it out o
 - [x] Export preset for a signed AAB (29 Dec 2026: preset "Android release", Gradle build, AAB, arm64, `com.penfighters.game`, version 0.1, code 1. `tools/release/build_aab.sh` builds `game/builds/pen_fighters.aab`; tried with a throwaway test key, since deleted: **38.4 MB**, signature verified. Gradle's folder `game/android/` (1.1 GB) is left out of Git and made again when missing. Both exports now ask for the vibration permission, which the aim's buzz needs; the only permission)
 - [ ] Privacy policy and data safety form (drafts on [[Store Listing]]: the first release collects nothing; waiting for the lead's approval and a web address for the policy)
 - [ ] Age rating, with the same answer in our terms (draft answers on [[Store Listing]]: expected Everyone / PEGI 3; children in the target age bring in Google Play's Families policy)
-- [ ] Store text and screenshots from our own game (text drafted on [[Store Listing]]; screenshots to take on the phone, as this machine's screen is shorter than the phone)
+- [x] Store text and screenshots from our own game (text drafted and five phone screenshots on [[Store Listing]], 29 Dec 2026; the lead approves them with the other drafts)
 - [ ] Internal test, then closed test
 - [ ] Lead approves publishing
 

@@ -218,6 +218,7 @@ func _build_content() -> VBoxContainer:
 		if not App.has_screen(f[1]):
 			continue
 		var link := LinkButton.new()
+		link.focus_mode = Control.FOCUS_ALL   # links only take focus for screen readers by default
 		link.name = String(f[1]).capitalize().replace(" ", "")
 		link.text = f[0]
 		link.underline = LinkButton.UNDERLINE_MODE_ALWAYS
@@ -371,7 +372,6 @@ func _layout() -> void:
 	scroll.size = Vector2(view.x - insets.x - insets.z, view.y - page_top - insets.w)
 	page.custom_minimum_size = Vector2(w, scroll.size.y - EDGE * 2.0)
 	column.add_theme_constant_override("separation", 0)
-	column.custom_minimum_size = Vector2(scroll.size.x, 0)
 	# Even margins above and below the page.
 	if column.get_child(0) == page:
 		var top := Control.new()

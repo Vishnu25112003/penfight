@@ -106,6 +106,7 @@ func _build() -> void:
 
 	if App.has_screen(&"sign_in"):
 		sign_in_link = LinkButton.new()
+		sign_in_link.focus_mode = Control.FOCUS_ALL   # links only take focus for screen readers by default
 		sign_in_link.name = "SignIn"
 		sign_in_link.text = "Played on another phone? Sign in  ›"
 		sign_in_link.underline = LinkButton.UNDERLINE_MODE_ALWAYS

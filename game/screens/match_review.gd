@@ -110,6 +110,7 @@ func build(desk: MatchDesk, width: float, screen_height := 2340.0) -> void:
 		if not App.has_screen(l[1]):
 			continue
 		var b := LinkButton.new()
+		b.focus_mode = Control.FOCUS_ALL   # links only take focus for screen readers by default
 		b.text = String(l[0]).to_upper()
 		b.underline = LinkButton.UNDERLINE_MODE_ALWAYS
 		b.pressed.connect(func() -> void: link_pressed.emit(l[1]))

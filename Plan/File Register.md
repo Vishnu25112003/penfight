@@ -181,6 +181,9 @@ For looking at only. Never copy these into the game.
 | `store/feature_graphic.png` | store feature graphic 1024 x 500, first draft | [[Paper and Icons]] | Claude | 28 Dec 2026 |
 | `game/tests/suites/test_paper_icons.gd` | logo in one place, icons draw, tape and torn edges stretch, app icon sizes | [[Paper and Icons]] | Claude | 28 Dec 2026 |
 | `Plan/Reference Images/app icon.png` | the app icon at several sizes and as an adaptive circle | [[Paper and Icons]] | Claude | 28 Dec 2026 |
+| `game/tests/suites/test_full_match.gd` | whole local matches with 2, 3 and 6 players, and with reduce motion on and sound off, played to the result sheet with real physics | [[Test Plan]] | Claude | 29 Dec 2026 |
+| `game/tests/suites/test_screen_sizes.gd` | every menu screen at five phone and tablet sizes: nothing off screen, something focused | [[Test Plan]] | Claude | 29 Dec 2026 |
+| `Plan/Reference Images/store/` (5 pictures) | Google Play screenshots taken on the test phone, 1080 x 2160 | [[Store Listing]] | Claude | 29 Dec 2026 |
 | `game/platform/pipeline_cache_fix.gd` | PipelineCacheFix: trims the spare bytes Godot leaves at the end of the saved Vulkan pipeline cache on some phones, so the next start can use it | [[Phone Performance]] | Claude | 28 Dec 2026 |
 | `game/tests/suites/test_pipeline_cache_fix.gd` | PipelineCacheFix tests (long file trimmed, right, short and strange files left alone) | [[Phone Performance]] | Claude | 28 Dec 2026 |
 | `game/match/solo_progress.gd` | SoloProgress: the Solo Championship's saved state (beaten, points, title, defences, the match at stake) and its rules; results written so a pen is never copied or lost | [[Solo Championship]] | Claude | 28 Dec 2026 |

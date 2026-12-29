@@ -62,7 +62,7 @@ The side edges are the problem: pulling sideways runs off the screen. Tablets an
 - [x] Pull line and power limit
 - [x] Cancel zone with clear feedback
 - [x] Apply the push at the touched point
-- [ ] Light vibration as power rises (built: five ticks on the way to full power; it only works on a phone, so it is not ticked)
+- [x] Light vibration as power rises (five ticks on the way to full power. It did nothing on the phone until the exports asked for the vibration permission, 29 Dec 2026; then Android's vibration log showed the game's buzzes while aiming on the Galaxy)
 - [x] Mouse support for testing
 
 ## Done when

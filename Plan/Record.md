@@ -19,6 +19,14 @@ What was done, newest first. Back to [[Start Here]]. Add one entry each time a p
 
 ## Entries
 
+### Test Plan: whole matches and every screen size tested; phone checks, 29 December 2026
+- By: Claude
+- Finished: new tests play whole local matches to the result sheet with real physics (2, 3 and 6 players, and with reduce motion on and sound off), and open every menu screen at five phone and tablet sizes. They found and fixed three things: the self-play (and the heat run) flicked at only 1 to 11 % of full power; long pages were 8 px wider than the screen; links could not take the keyboard or gamepad focus. On the phone: the aim's vibration works now that the permission is asked for; five store screenshots taken; the grey background looks like an Android screen-capture effect during touch, not a game bug
+- Files added or changed: `game/tests/suites/test_full_match.gd`, `game/tests/suites/test_screen_sizes.gd`, `game/debug/auto_play.gd`, `game/screens/info_screen.gd`, `game/screens/home_screen.gd`, and the links in `credits.gd`, `solo_ladder_screen.gd`, `solo_entry_screen.gd`, `match_review.gd`, `result_sheet.gd`, `ui/gallery.gd`; `Plan/Reference Images/store/`; Test Plan, Flick and Aim, Phone Performance, Store Listing, Android Release, File Register, Decisions and Doubts, Status
+- Tested on: this Linux machine (1,733 checks pass) and the Galaxy F17
+- Compared with reference: not needed
+- Left to do or known problems: run the heat check and slow-frame counts again with full-power self-play; five new players and a phone call or screen lock during a shot are still checks by hand
+
 ### Android Release: release export, name check and store drafts, 29 December 2026
 - By: Claude
 - Finished: the name Pen Fighters looks free (no app or trademark of that exact name found). A release export makes a signed Google Play bundle (AAB, 38.4 MB, tried with a throwaway key) from `tools/release/build_aab.sh`, with the key taken from the environment. Both exports now ask for the vibration permission, the only one. [[Store Listing]] holds drafts of the store text, privacy policy, data safety answers and age rating for the lead
