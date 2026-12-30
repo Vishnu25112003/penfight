@@ -28,6 +28,7 @@ Back to [[Start Here]]. When a question is answered, write the answer and date h
 
 | Decision | Date |
 |---|---|
+| Game Rules are final: if every pen still in falls on one shot, replay the round; a pen balancing for 2 seconds is in; no flick limit; with 3 to 6 players the last pen on the desk wins and players who are out wait (the lead, 30 December 2026) | 30 December 2026 |
 | The release signing key is made at the very end, just before the first upload (the lead, 29 December 2026) | 29 December 2026 |
 | Weak phones get a battery saver switch (30 pictures a second everywhere) rather than a lower 3D resolution, which measured slower on the test phone | 29 December 2026 |
 | Checks by hand (five new players, a phone call or screen lock during a shot) wait for the lead; Claude tests on the connected phone itself (the lead, 29 December 2026) | 29 December 2026 |

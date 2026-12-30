@@ -18,7 +18,7 @@ One desk, two pens, and a flick that feels good. **Do not continue until the lea
 |---|---|---|---|
 | [[Setup]] | nothing | Claude | done |
 | [[Look and Feel]] | [[Setup]] | Claude | done |
-| [[Game Rules]] | [[Setup]] | Claude | review |
+| [[Game Rules]] | [[Setup]] | Claude | done |
 | [[Project Structure]] | [[Setup]] | Claude | done |
 | [[Flick and Aim]] | [[Project Structure]], [[Pen Physics]] | Claude | review |
 | [[Pen Physics]] | [[Project Structure]] | Claude | review |
