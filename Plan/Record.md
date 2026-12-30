@@ -23,9 +23,9 @@ What was done, newest first. Back to [[Start Here]]. Add one entry each time a p
 - By: Claude
 - Finished: Look and Feel, Turn and Round Flow, Desk and Pens are done; their last items already had proof. Classroom: the bags are soft backpacks turned toward the camera, the floor tiles are about half the old size and even in colour, the wall is a deeper green, the side desks' legs are thicker. The build script has a `--preview` bake
 - Files added or changed: `blender/build_classroom.py`, `blender/classroom.blend`, `game/room/` (model, textures, lightmaps), Classroom, Desk, Pens, Flick and Aim, Pen Physics, Turn and Round Flow, Status
-- Tested on: this Linux machine (1,737 checks and 1,000 stress shots pass). Not yet on a phone
+- Tested on: this Linux machine (1,737 checks and 1,000 stress shots pass) and the Vivo V2355 (looks right; Classroom closed)
 - Compared with reference: yes, side by side at 1039 x 914. Differences: our board is slightly bigger; our side desks have a shelf and foot bars
-- Left to do or known problems: see the new room on a phone and measure its frame rate; the lead confirms the Game Rules choices; new players for Flick and Aim, Pen Physics and Test Plan
+- Left to do or known problems: the Vivo plays at 37 to 40 fps when hot, with the old room too (see Phone Performance); the lead confirms the Game Rules choices; new players for Flick and Aim, Pen Physics and Test Plan
 
 ### Phone: full heat run passes, battery saver, app switch, 29 December 2026
 - By: Claude
