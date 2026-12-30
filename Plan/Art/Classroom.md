@@ -23,7 +23,8 @@ The 3D room behind every screen. Made in Blender.
 - Run `blender -b --python blender/build_classroom.py` (about 5 minutes). It writes `blender/classroom.blend`, the textures in `game/room/textures/` and `game/room/classroom.glb`. Edit the script, not the .blend.
 - `game/room/classroom.tscn` holds the model, the sun, the fill light, the camera and the chalkboard. Chalkboard text lives in `game/room/chalkboard.gd`; `set_score()` writes a match score on the board.
 - Camera matched to the reference picture: position (0, 9.36, 5.26), 57.25° down, 66.86° wide. Sun from the left, 55° up.
-- About 4,500 triangles.
+- About 15,300 triangles (4,500 before the soft bags of 30 Dec 2026).
+- To try shapes quickly, add `-- --preview` to the command: a small, grainy bake. Always finish with a full bake (about 15 minutes on 30 Dec 2026).
 
 ## To-do
 
@@ -36,8 +37,8 @@ The 3D room behind every screen. Made in Blender.
 
 ## Done when
 
-- [ ] Side by side with the reference, shapes, colours and shadows feel the same
-- [x] The whole room is under 60,000 triangles (yes, about 4,500) and holds 60 fps on the test phone (yes: 90 fps, the phone's full refresh rate, 26 Dec 2026)
+- [ ] Side by side with the reference, shapes, colours and shadows feel the same (30 Dec 2026: soft backpacks, floor tiles about half the old size, deeper green wall, thicker desk legs; still to be judged on a phone)
+- [x] The whole room is under 60,000 triangles (yes, about 15,300) and holds 60 fps on the test phone (90 fps on 26 Dec 2026 with the older, lighter room; measure again with the new bags)
 
 ## Close this page
 

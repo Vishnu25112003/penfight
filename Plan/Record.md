@@ -19,6 +19,14 @@ What was done, newest first. Back to [[Start Here]]. Add one entry each time a p
 
 ## Entries
 
+### Foundation: four pages closed, Classroom closer to the reference, 30 December 2026
+- By: Claude
+- Finished: Look and Feel, Turn and Round Flow, Desk and Pens are done; their last items already had proof. Classroom: the bags are soft backpacks turned toward the camera, the floor tiles are about half the old size and even in colour, the wall is a deeper green, the side desks' legs are thicker. The build script has a `--preview` bake
+- Files added or changed: `blender/build_classroom.py`, `blender/classroom.blend`, `game/room/` (model, textures, lightmaps), Classroom, Desk, Pens, Flick and Aim, Pen Physics, Turn and Round Flow, Status
+- Tested on: this Linux machine (1,737 checks and 1,000 stress shots pass). Not yet on a phone
+- Compared with reference: yes, side by side at 1039 x 914. Differences: our board is slightly bigger; our side desks have a shelf and foot bars
+- Left to do or known problems: see the new room on a phone and measure its frame rate; the lead confirms the Game Rules choices; new players for Flick and Aim, Pen Physics and Test Plan
+
 ### Phone: full heat run passes, battery saver, app switch, 29 December 2026
 - By: Claude
 - Finished: the 20-minute heat run with full-strength self-play from a cool phone stayed at thermal status 0 (chip at most 42.4 °C, 56 to 60 fps, 7 matches), so the heat check is ticked. A battery saver switch in the home menu draws every screen at 30 pictures a second for older phones (checked on the phone: 30 fps on, 60 off; left off). The home menu now measures itself again when a row's words wrap (the new row was cut off at first). Switching to another app in the middle of play and back keeps the game running and pauses the match. The lead will make the signing key at the very end and do the remaining checks by hand later

@@ -58,4 +58,4 @@ These names were decided on 26 Dec 2026 after a name search (see [[Decisions and
 - [x] New files added to [[File Register]]
 - [x] Doubts and answers added to [[Decisions and Doubts]]
 - [x] Entry written in [[Record]]
-- [ ] [[Status]] changed to **done**
+- [x] [[Status]] changed to **done** (30 Dec 2026)

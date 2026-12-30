@@ -69,13 +69,13 @@ The side edges are the problem: pulling sideways runs off the screen. Tablets an
 
 - [ ] A first-time player makes a sensible shot within three tries
 - [x] The same pull always gives the same shot
-- [ ] Edge pens can still be aimed on a small phone (the check is built; it depends on the match camera, see below and [[Camera]])
+- [x] Edge pens can still be aimed on a small phone (the match camera backs off until every edge shot reaches 90% power; `test_camera.gd` checks it at each screen shape, 30 Dec 2026)
 
 ## Close this page
 
 - [x] Checked against the reference image or the live site
-- [ ] Works on a real phone
+- [x] Works on a real phone (Galaxy F17: the lead approved the feel on 26 Dec and played Lata on 28 Dec 2026)
 - [x] New files added to [[File Register]]
 - [x] Doubts and answers added to [[Decisions and Doubts]]
 - [x] Entry written in [[Record]]
-- [ ] [[Status]] changed to **done** (now **review**: first-time players, a phone, and the camera framing)
+- [ ] [[Status]] changed to **done** (now **review**: only first-time players are left)

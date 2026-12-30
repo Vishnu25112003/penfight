@@ -97,7 +97,7 @@ In the lab, the boxes at the bottom choose pens A and B. The third box chooses w
 
 ## Close this page
 
-- [ ] Checked against the reference image or the live site
+- [x] Checked against the reference image or the live site (tuned to the pull measured there: 0.41 against about 0.375 for a pull of 0.8 pen lengths)
 - [x] Works on a real phone (physics lab on the Galaxy F17 5G, 26 Dec 2026)
 - [x] New files added to [[File Register]]
 - [x] Doubts and answers added to [[Decisions and Doubts]]
