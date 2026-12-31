@@ -19,6 +19,13 @@ What was done, newest first. Back to [[Start Here]]. Add one entry each time a p
 
 ## Entries
 
+### Speed on a cool Galaxy, 31 December 2026
+- By: Claude
+- Finished: start time and 5 minutes of self-play measured (numbers on [[Phone Performance]])
+- Files added or changed: plan pages
+- Tested on: Galaxy F17
+- Left to do or known problems: 60 fps and the 4 s start are close but not met, and slow frames are a little more than on 29 Dec (4 % against 2.7 %, cause not looked for); the Vivo still has to be measured cool
+
 ### Signing key and web pages, 31 December 2026
 - By: Claude
 - Finished: the signing key (outside the project), a signed bundle built and verified, a script for the privacy and terms pages, tried with an example address
