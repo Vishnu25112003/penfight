@@ -9,11 +9,13 @@ signal back_pressed
 signal replay_pressed
 signal sound_pressed
 signal leave_pressed
+signal players_pressed
 
 var back_button: PaperButton
 var replay_button: Button
 var sound_button: Button
 var leave_button: Button
+var players_button: Button
 var tiles: Array[Control] = []
 
 
@@ -68,6 +70,10 @@ func build(desk: MatchDesk, sound_on: bool) -> void:
 	sound_button = _small("sound off" if sound_on else "sound on", sound_pressed)
 	sound_button.name = "SoundButton"
 	grid.add_child(sound_button)
+	players_button = _small("change players", players_pressed)
+	players_button.name = "PlayersButton"
+	players_button.visible = not setup.online and not setup.solo and App.has_screen(&"local_players")
+	grid.add_child(players_button)
 	leave_button = _small("leave the desk", leave_pressed)
 	leave_button.name = "LeaveButton"
 	leave_button.add_theme_color_override("font_color", Palette.RED_INK)
@@ -109,6 +115,7 @@ func _tile(desk: MatchDesk, p: int, needed: int, small: bool) -> Control:
 	face.show_name = false
 	face.player_name = setup.names[p]
 	face.color = setup.colors[p]
+	face.face = setup.face(p)
 	face.custom_minimum_size = Vector2(76, 86) if small else Vector2(96, 108)
 	face.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	face.active = true

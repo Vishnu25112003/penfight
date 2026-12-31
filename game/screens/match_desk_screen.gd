@@ -123,6 +123,7 @@ func _build_hud() -> void:
 		pt.custom_minimum_size = Vector2(124, 142) if small else Vector2(150, 172)
 		pt.player_name = setup.names[p]
 		pt.color = setup.colors[p]
+		pt.face = setup.face(p)
 		# Even seats on the left, odd seats on the right, like players round a desk.
 		(left_column if p % 2 == 0 else right_column).add_child(pt)
 		portraits.append(pt)
@@ -389,10 +390,7 @@ func _place_result() -> void:
 
 ## Same players and pens; the next player along opens round 1.
 func rematch_setup() -> MatchSetup:
-	var next := MatchSetup.new()
-	next.names = setup.names.duplicate()
-	next.colors = setup.colors.duplicate()
-	next.pen_ids = setup.pen_ids.duplicate()
+	var next := setup.same_players()
 	next.opener = (desk.rules.first_opener + 1) % setup.player_count()
 	return next
 
@@ -466,6 +464,7 @@ func _show_menu() -> void:
 	menu.replay_pressed.connect(_menu_replay)
 	menu.sound_pressed.connect(_menu_sound)
 	menu.leave_pressed.connect(_menu_leave)
+	menu.players_pressed.connect(_menu_players)
 	pause_menu = menu
 	_open_card(menu, menu.back_button)
 	_keep()
@@ -499,6 +498,13 @@ func _menu_leave() -> void:
 		App.show_screen(&"solo_ladder")
 		return
 	App.show_screen(App.HOME if App.has_screen(App.HOME) else &"saved_match")
+
+
+## "change players": the match stays kept until a new one starts, so back still finds it.
+func _menu_players() -> void:
+	_keep()
+	_unpause()
+	App.show_screen(&"local_players")
 
 
 ## Android's back button: opens the pause menu, or closes it; after the match, home.

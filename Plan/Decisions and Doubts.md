@@ -28,6 +28,7 @@ Back to [[Start Here]]. When a question is answered, write the answer and date h
 
 | Decision | Date |
 |---|---|
+| Player colours 3 to 6 are now teal, blue, dark brown and purple, so colour-blind players can tell any two apart. Pens are handed out until Pen Picker exists: player 1 gets the pen chosen in the Pen Box, and no two are the same | 31 December 2026 |
 | Player Card refuses rude names like Solo Entry does, but takes any other text: the names stay on this phone. On a phone the keyboard opens only when the name is tapped, so it does not cover the faces | 31 December 2026 |
 | Foundation is closed without the new-player checks; they are done before the first release instead, on [[Android Release]]. No hidden-name pen test: the pens stay as they are (the lead, 31 December 2026) | 31 December 2026 |
 | Game Rules are final: if every pen still in falls on one shot, replay the round; a pen balancing for 2 seconds is in; no flick limit; with 3 to 6 players the last pen on the desk wins and players who are out wait (the lead, 30 December 2026) | 30 December 2026 |

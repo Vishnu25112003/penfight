@@ -182,6 +182,7 @@ func _players_table(setup: MatchSetup, rules: MatchRules) -> Control:
 		var face := Portrait.new()
 		face.show_name = false
 		face.color = setup.colors[p]
+		face.face = setup.face(p)
 		face.active = true
 		face.custom_minimum_size = Vector2(40, 46) if compact else Vector2(52, 60)
 		who.add_child(face)

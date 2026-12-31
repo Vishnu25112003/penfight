@@ -43,7 +43,7 @@ func test_rows_and_words() -> bool:
 	var local := screen.rows[&"local"] as HomeScreen.HomeRow
 	t.check_eq(local.action_label.text, "play  →", "no kept match: play")
 	t.check(not local.kept_label.visible, "no kept match line")
-	t.check_eq(HomeScreen.local_target(), &"match_desk", "Local opens a new match while there is no player list")
+	t.check_eq(HomeScreen.local_target(), &"local_players", "Local asks who is playing")
 	t.check(screen.dim.mouse_filter == Control.MOUSE_FILTER_STOP and screen.dim.color.a > 0.3, "the room is darkened and cannot be touched")
 	m.vp.free()
 	return true

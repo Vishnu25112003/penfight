@@ -264,6 +264,7 @@ func _table(desk: MatchDesk) -> Control:
 		var face := Portrait.new()
 		face.show_name = false
 		face.color = setup.colors[p]
+		face.face = setup.face(p)
 		face.active = true
 		face.custom_minimum_size = Vector2(42, 48) if compact else (Vector2(54, 62) if small else Vector2(64, 74))
 		h.add_child(face)

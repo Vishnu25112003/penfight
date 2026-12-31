@@ -2,13 +2,14 @@ class_name SavedMatchScreen
 extends Control
 ## "Not over yet": shown when a local match was left unfinished (Pause Menu "leave the
 ## desk", or the phone closed the game). Score, whose flick it is, "Carry on" and
-## "new match". The home screen's Local row opens it when a match is kept.
+## "new match", which asks who is playing. The home screen's Local row opens it when a match is kept.
 
 var data := {}
 var setup: MatchSetup
 var rules: MatchRules
 var carry_on_button: PaperButton
 var new_match_button: PaperButton
+var back_link: LinkButton
 
 
 func _ready() -> void:
@@ -43,6 +44,14 @@ func _ready() -> void:
 	new_match_button.text = "new match"
 	new_match_button.pressed.connect(_new_match)
 	box.add_child(new_match_button)
+	back_link = LinkButton.new()
+	back_link.name = "BackLink"
+	back_link.text = "back"
+	back_link.focus_mode = Control.FOCUS_ALL   # links only take focus for screen readers by default
+	back_link.underline = LinkButton.UNDERLINE_MODE_ALWAYS
+	back_link.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	back_link.pressed.connect(back)
+	box.add_child(back_link)
 	add_child(panel)
 	panel.custom_minimum_size = Vector2(minf(size.x - 96, 820), 0)
 	panel.size = panel.get_combined_minimum_size()
@@ -93,13 +102,13 @@ func _carry_on() -> void:
 	App.show_screen(&"match_desk")
 
 
+## Who is playing? The kept match is only let go when a new one really starts.
 func _new_match() -> void:
+	if App.has_screen(&"local_players"):
+		App.show_screen(&"local_players")
+		return
 	MatchSave.clear()
-	var next := MatchSetup.new()
-	next.names = setup.names
-	next.colors = setup.colors
-	next.pen_ids = setup.pen_ids
-	App.next_match = next
+	App.next_match = setup.same_players()
 	App.show_screen(&"match_desk")
 
 

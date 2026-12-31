@@ -38,7 +38,7 @@ The site has 14 school-uniform faces. An empty name becomes "Player 3".
 ## Close this page
 
 - [x] Checked against the reference image or the live site (same layout; our words, no stripes behind the portrait, two faces so far)
-- [ ] Works on a real phone (it opens from [[Local Players]], so once that is built)
+- [ ] Works on a real phone (installed on the Galaxy with [[Local Players]], 31 Dec 2026; the lead tries it)
 - [x] New files added to [[File Register]]
 - [x] Doubts and answers added to [[Decisions and Doubts]]
 - [x] Entry written in [[Record]]

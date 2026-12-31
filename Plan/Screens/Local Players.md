@@ -12,6 +12,10 @@ stage: Local game
 
 ![[local players.jpg]]
 
+Ours (31 Dec 2026):
+
+![[local players ours.png]]
+
 ## Details
 
 **Layout:** white card over the dark desk. Top line "Local multiplayer" and "2 players · first to 3". Player cards in a row: black for Player 1, red for Player 2, then a dashed "Add player" card.
@@ -22,25 +26,25 @@ stage: Local game
 
 ## To-do
 
-- [ ] Build the card with 2 players by default
-- [ ] Name the screen `screens/local_players.tscn`: the [[Result Screen]] link appears by itself once it exists
-- [ ] Add and remove players, up to 6
-- [ ] Change the top line for the player count, using Game Rules
-- [ ] Pick six player colours that also differ for colour-blind players
-- [ ] Build the "Not over yet" card (a stand-in exists: `screens/saved_match.tscn`, from [[Pause Menu]]; add "back")
-- [ ] Put "change players" back on the pause card
-- [ ] Remember the last group
+- [x] Build the card with 2 players by default
+- [x] Name the screen `screens/local_players.tscn`: the [[Result Screen]] link appears by itself once it exists
+- [x] Add and remove players, up to 6 ("take them off" is on the player's own card while more than two play)
+- [x] Change the top line for the player count, using Game Rules
+- [x] Pick six player colours that also differ for colour-blind players (night ink, red, teal, blue, dark brown, purple. Before, red and green, and red and brown, looked nearly the same to some players: a distance of 6 to 7; the closest pair is now 23. `test_local_players.gd` checks every pair for three kinds of colour blindness)
+- [x] Build the "Not over yet" card ("back" added; "new match" asks who is playing, and the kept match goes only when a new one starts. Earlier: a stand-in exists: `screens/saved_match.tscn`, from [[Pause Menu]]; add "back")
+- [x] Put "change players" back on the pause card
+- [x] Remember the last group (`user://local_group.json`)
 
 ## Done when
 
-- [ ] 2, 3 and 6 players all fit on a small phone
-- [ ] "Carry on" returns to the same score, turn and pen positions
+- [x] 2, 3 and 6 players all fit on a small phone
+- [x] "Carry on" returns to the same score, turn and pen positions
 
 ## Close this page
 
-- [ ] Checked against the reference image or the live site
-- [ ] Works on a real phone
-- [ ] New files added to [[File Register]]
-- [ ] Doubts and answers added to [[Decisions and Doubts]]
-- [ ] Entry written in [[Record]]
-- [ ] [[Status]] changed to **done**
+- [x] Checked against the reference image or the live site
+- [ ] Works on a real phone (installed on the Galaxy, 31 Dec 2026; the lead tries it)
+- [x] New files added to [[File Register]]
+- [x] Doubts and answers added to [[Decisions and Doubts]]
+- [x] Entry written in [[Record]]
+- [ ] [[Status]] changed to **done** (now **review**: phone check, and "Choose your pens" once [[Pen Picker]] exists)

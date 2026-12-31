@@ -19,6 +19,14 @@ What was done, newest first. Back to [[Start Here]]. Add one entry each time a p
 
 ## Entries
 
+### Local Players built, 31 December 2026
+- By: Claude
+- Finished: Local opens "Who's at the desk?": 2 to 6 players with names and faces, remembered next time. Faces show on the desk, pause card, result and review. "Change players" is on the pause card and the result sheet
+- Files added or changed: `local_players_screen.gd`, `local_group.gd`, `player_tile.gd`, `match_setup.gd`, `palette.gd`, `player_card.gd`, `pause_menu.gd`, `saved_match_screen.gd`, `match_desk_screen.gd`, `result_sheet.gd`, `match_review.gd`, tests, Local Players, Status
+- Tested on: this Linux machine (1,937 checks pass). Installed on the Galaxy, not yet tried there
+- Compared with reference: yes, differences: our words, no tilted cards or stripes, player 1 is dark blue, not black
+- Left to do or known problems: the phone check (keyboard, Tamil and Hindi fonts); Pen Picker is next
+
 ### Player Card built, 31 December 2026
 - By: Claude
 - Finished: the card with a name, a face and a live portrait; it stays above the keyboard. The first-flick card now says to pull all the way back to reach the other pen

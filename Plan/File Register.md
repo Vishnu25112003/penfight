@@ -121,6 +121,10 @@ For looking at only. Never copy these into the game.
 | `game/tests/shot_sim.gd` | random shots with pass-through and rest checks | [[Pen Physics]] | Claude | 25 Dec 2026 |
 | `game/tests/pen_stress.gd` | the 1,000-shot test | [[Pen Physics]] | Claude | 25 Dec 2026 |
 | `game/tests/tools/measure_pens.gd` | prints slide, turn and rest time for each pen | [[Pen Physics]] | Claude | 25 Dec 2026 |
+| `game/screens/local_players_screen.gd`, `local_players.tscn` | who is playing: seats, add, change, take off | [[Local Players]] | Claude | 31 Dec 2026 |
+| `game/match/local_group.gd` | the remembered group, and the match it plays | [[Local Players]] | Claude | 31 Dec 2026 |
+| `game/ui/player_tile.gd` | a portrait as a button, and the dashed add card | [[Local Players]] | Claude | 31 Dec 2026 |
+| `game/tests/suites/test_local_players.gd` | group, setup, screen, sizes, colours for colour-blind players | [[Local Players]] | Claude | 31 Dec 2026 |
 | `game/screens/player_card.gd` | the name and face card for one player; opened by Local Players | [[Player Card]] | Claude | 31 Dec 2026 |
 | `game/ui/faces.gd`, `game/ui/face_button.gd` | the faces a player can pick, and one face in the strip | [[Player Card]] | Claude | 31 Dec 2026 |
 | `game/tests/suites/test_player_card.gd` | names, faces and the keyboard for Player Card | [[Player Card]] | Claude | 31 Dec 2026 |

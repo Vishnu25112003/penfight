@@ -8,6 +8,7 @@ extends Control
 
 signal accepted(player_name: String, face_id: StringName)
 signal closed()
+signal removed()
 
 const CARD_W := 860.0
 const EDGE := 28.0
@@ -29,10 +30,15 @@ var face_strip: ScrollContainer
 var face_buttons: Array[FaceButton] = []
 var accept_button: PaperButton
 var back_link: LinkButton
+var remove_link: LinkButton         # only when can_remove
+
+## Changing a player who may leave the table (more than two are playing).
+var can_remove := false
 
 var _start_name := ""
 var _top: Control
 var _faces_box: Control
+var _links: Control
 var _keyboard := 0.0
 
 
@@ -128,14 +134,19 @@ func _ready() -> void:
 	accept_button.text = "Give them a seat" if adding else "Keep it"
 	accept_button.pressed.connect(accept)
 	box.add_child(accept_button)
-	back_link = LinkButton.new()
+	var links := HBoxContainer.new()
+	_links = links
+	links.alignment = BoxContainer.ALIGNMENT_CENTER
+	links.add_theme_constant_override("separation", 80)
+	box.add_child(links)
+	if can_remove:
+		remove_link = _link("take them off", func() -> void: removed.emit())
+		remove_link.name = "RemoveLink"
+		remove_link.add_theme_color_override("font_color", Palette.RED_INK)
+		links.add_child(remove_link)
+	back_link = _link("back", back)
 	back_link.name = "BackLink"
-	back_link.text = "back"
-	back_link.focus_mode = Control.FOCUS_ALL   # links only take focus for screen readers by default
-	back_link.underline = LinkButton.UNDERLINE_MODE_ALWAYS
-	back_link.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	back_link.pressed.connect(back)
-	box.add_child(back_link)
+	links.add_child(back_link)
 
 	_show_player()
 	resized.connect(_layout)
@@ -228,7 +239,7 @@ func _layout() -> void:
 		_faces_box.visible = fold < 1
 		_top.visible = fold < 2
 		portrait.visible = fold < 2
-		back_link.visible = fold < 2
+		_links.visible = fold < 2
 		note.visible = fold < 2 or note.text != " "
 		if card.get_combined_minimum_size().y <= room.size.y:
 			break
@@ -261,6 +272,15 @@ func _make_field() -> LineEdit:
 	# "Done" on the keyboard puts it away; the faces are back and the button is next.
 	f.text_submitted.connect(func(_t: String) -> void: accept_button.grab_focus())
 	return f
+
+
+func _link(text: String, action: Callable) -> LinkButton:
+	var l := LinkButton.new()
+	l.text = text
+	l.focus_mode = Control.FOCUS_ALL   # links only take focus for screen readers by default
+	l.underline = LinkButton.UNDERLINE_MODE_ALWAYS
+	l.pressed.connect(action)
+	return l
 
 
 func _caps(text: String) -> Label:
