@@ -184,6 +184,7 @@ For looking at only. Never copy these into the game.
 | `sound_src/make_sounds.py` | makes every game sound (numpy and scipy, fixed seed) into `game/sound/` | [[Sound]] | Claude | 26 Dec 2026 |
 | `game/debug/perf_probe.gd` | phone performance probe (debug builds only): switches parts of the scene off in turn and logs graphics time and slow frames per phase | [[Phone Performance]] | Claude | 28 Dec 2026 |
 | `game/ui/logo.gd` | shows the logo everywhere; `PICTURE` swaps it | [[Paper and Icons]] | Claude | 28 Dec 2026 |
+| `tools/release/make_pages.py` | makes the privacy and terms web pages from the drafts on Store Listing; needs `--email` and `--date` | [[Info Pages]] | Claude | 31 Dec 2026 |
 | `game/art/logo/logo.png`, `tools/logo/make_logo.py` | the logo and the script that draws it: `uv run --with fonttools tools/logo/make_logo.py` | [[Paper and Icons]] | Claude | 31 Dec 2026 |
 | `game/ui/icons.gd` | every menu icon drawn in code (modes, menu, camera, arrows, crown, podium, trophy) | [[Paper and Icons]] | Claude | 28 Dec 2026 |
 | `game/ui/icon_view.gd` | one icon as a Control | [[Paper and Icons]] | Claude | 28 Dec 2026 |

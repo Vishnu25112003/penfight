@@ -19,6 +19,13 @@ What was done, newest first. Back to [[Start Here]]. Add one entry each time a p
 
 ## Entries
 
+### Signing key and web pages, 31 December 2026
+- By: Claude
+- Finished: the signing key (outside the project), a signed bundle built and verified, a script for the privacy and terms pages, tried with an example address
+- Files added or changed: `tools/release/make_pages.py`, plan pages
+- Tested on: this computer
+- Left to do or known problems: two safe copies of the key; approval, support e-mail and Pages switched on by the repository owner; the bundle has not been installed on a phone
+
 ### Logo, 31 December 2026
 - By: Claude
 - Finished: our own logo, on the home page, pen box card, tin lid and store feature graphic; Loading Screen accepted and closed
