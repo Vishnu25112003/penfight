@@ -67,7 +67,7 @@ The side edges are the problem: pulling sideways runs off the screen. Tablets an
 
 ## Done when
 
-- [ ] A first-time player makes a sensible shot within three tries (moved to [[Android Release]], 31 Dec 2026: the lead closed this page without it; not tried with real people. Pretend beginners in `beginner_shots.gd`, from the 2-player start, random pen and random spot on it: with any pull from nothing to full and 20 degrees of aiming error, 54 of 315 moved the rival's pen within three tries; with nearly full pulls (2.5 to 3.0 of 3.0) 131 of 210 did. Aimed perfectly, a pull of 2.0 never reached the rival's pen and a full pull did in 65 of 70 first tries. So strength, not aim, is what a beginner is most likely to get wrong. A hint to pull all the way back on the first-flick card is an idea for the lead)
+- [ ] A first-time player makes a sensible shot within three tries (moved to [[Android Release]], 31 Dec 2026: the lead closed this page without it; not tried with real people. Pretend beginners in `beginner_shots.gd`, from the 2-player start, random pen and random spot on it: with any pull from nothing to full and 20 degrees of aiming error, 54 of 315 moved the rival's pen within three tries; with nearly full pulls (2.5 to 3.0 of 3.0) 131 of 210 did. Aimed perfectly, a pull of 2.0 never reached the rival's pen and a full pull did in 65 of 70 first tries. So strength, not aim, is what a beginner is most likely to get wrong. The first-flick card now says to pull all the way back to reach the other pen)
 - [x] The same pull always gives the same shot
 - [x] Edge pens can still be aimed on a small phone (the match camera backs off until every edge shot reaches 90% power; `test_camera.gd` checks it at each screen shape, 30 Dec 2026)
 

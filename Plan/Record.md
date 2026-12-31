@@ -19,6 +19,14 @@ What was done, newest first. Back to [[Start Here]]. Add one entry each time a p
 
 ## Entries
 
+### Player Card built, 31 December 2026
+- By: Claude
+- Finished: the card with a name, a face and a live portrait; it stays above the keyboard. The first-flick card now says to pull all the way back to reach the other pen
+- Files added or changed: `player_card.gd`, `faces.gd`, `face_button.gd`, `test_player_card.gd`, `name_check.gd`, `match_desk_screen.gd`, Player Card, Status, File Register
+- Tested on: this Linux machine (1,821 checks pass, 84 new)
+- Compared with reference: yes, differences: our own words, plain portrait background, two faces until the lead approves the style
+- Left to do or known problems: nothing opens the card yet (Local Players is next); then the phone check with a real keyboard and Tamil and Hindi names
+
 ### Foundation closed: Flick and Aim, Pen Physics, Test Plan, 31 December 2026
 - By: Claude, on the lead's word
 - Finished: all 11 Foundation pages are done. The lead reports the lock and call test complete. A tool with pretend beginners, and all seven pens measured again

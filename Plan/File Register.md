@@ -121,6 +121,9 @@ For looking at only. Never copy these into the game.
 | `game/tests/shot_sim.gd` | random shots with pass-through and rest checks | [[Pen Physics]] | Claude | 25 Dec 2026 |
 | `game/tests/pen_stress.gd` | the 1,000-shot test | [[Pen Physics]] | Claude | 25 Dec 2026 |
 | `game/tests/tools/measure_pens.gd` | prints slide, turn and rest time for each pen | [[Pen Physics]] | Claude | 25 Dec 2026 |
+| `game/screens/player_card.gd` | the name and face card for one player; opened by Local Players | [[Player Card]] | Claude | 31 Dec 2026 |
+| `game/ui/faces.gd`, `game/ui/face_button.gd` | the faces a player can pick, and one face in the strip | [[Player Card]] | Claude | 31 Dec 2026 |
+| `game/tests/suites/test_player_card.gd` | names, faces and the keyboard for Player Card | [[Player Card]] | Claude | 31 Dec 2026 |
 | `game/tests/tools/beginner_shots.gd` | pretend beginners: how many move the rival's pen within three tries, for a given aiming error and pull | [[Flick and Aim]] | Claude | 31 Dec 2026 |
 | `game/tests/tools/replay_shot.gd` | replays one stress-test shot frame by frame | [[Pen Physics]] | Claude | 25 Dec 2026 |
 | `game/fonts/anton_regular.ttf`, `patrick_hand_regular.ttf`, `archivo_variable.ttf` | the three fonts, from the Google Fonts repository | [[Look and Feel]] | Claude | 25 Dec 2026 |

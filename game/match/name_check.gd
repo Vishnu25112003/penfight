@@ -24,6 +24,24 @@ const WHOLE_WORD_ONLY: Array[String] = ["mc", "bc", "fag", "sex", "dick", "cock"
 const SWAPS := {"0": "o", "1": "i", "3": "e", "4": "a", "5": "s", "7": "t", "8": "b", "@": "a", "$": "s", "!": "i"}
 
 
+## The longest name on the Player Card, in letters as people count them.
+const CARD_MAX := 12
+## The most characters a kept match takes for a name (MatchSetup.check_dict).
+const KEPT_MAX := 40
+
+
+## Cuts a name to CARD_MAX letters. Indian letters are often two or three characters
+## (கா, कि), so whole letters are counted and never cut in half.
+static func shorten(text: String) -> String:
+	var ends := TextServerManager.get_primary_interface().string_get_character_breaks(text)
+	var last := mini(ends.size(), CARD_MAX)
+	while last > 0 and ends[last - 1] > KEPT_MAX:
+		last -= 1
+	if last == ends.size():
+		return text
+	return text.substr(0, ends[last - 1]) if last > 0 else ""
+
+
 ## The name as it will be kept: trimmed, single spaces.
 static func clean(text: String) -> String:
 	var parts := text.strip_edges().split(" ", false)

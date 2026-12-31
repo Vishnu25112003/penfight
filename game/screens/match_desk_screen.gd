@@ -442,7 +442,7 @@ func _exit_tree() -> void:
 func _show_first_card() -> void:
 	var first := setup.names[desk.rules.current_player]
 	_show_card("%s goes first" % first,
-		"Touch your pen, pull back away from where you want it to go, and let go. The longer the pull, the harder the flick.",
+		"Touch your pen, pull back away from where you want it to go, and let go. The longer the pull, the harder the flick: pull all the way back to reach the other pen.",
 		"Got it", _first_card_done, "", Callable())
 
 
