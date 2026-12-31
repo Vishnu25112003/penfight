@@ -37,8 +37,8 @@ The site offers 6 pens in local play. Two players may choose the same pen, and c
 ## Close this page
 
 - [x] Checked against the reference image or the live site
-- [ ] Works on a real phone
+- [x] Works on a real phone (Galaxy, 31 Dec 2026)
 - [x] New files added to [[File Register]]
 - [x] Doubts and answers added to [[Decisions and Doubts]]
 - [x] Entry written in [[Record]]
-- [ ] [[Status]] changed to **done** (now **review**: see the sleeves on the phone)
+- [x] [[Status]] changed to **done**

@@ -42,4 +42,4 @@ Edge pens must still be aimable: the finger has to stay on screen while pulling 
 - [x] New files added to [[File Register]]
 - [x] Doubts and answers added to [[Decisions and Doubts]]
 - [x] Entry written in [[Record]]
-- [ ] [[Status]] changed to **done**
+- [x] [[Status]] changed to **done**

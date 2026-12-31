@@ -38,6 +38,7 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP      # a tap outside the panel closes it
 	panel = MenuPaper.new()
 	panel.name = "Panel"
+	panel.mouse_filter = Control.MOUSE_FILTER_STOP   # a tap on the paper is not a tap outside
 	add_child(panel)
 	# Short screens (landscape): the list scrolls inside the paper.
 	scroll = TouchScroll.new()

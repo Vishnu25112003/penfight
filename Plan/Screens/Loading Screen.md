@@ -37,8 +37,8 @@ The first thing a player sees while the classroom loads.
 
 ## Done when
 
-- [ ] The animation stays smooth on a real phone
-- [ ] It moves to Home by itself, with no white or black flash (on this machine yes, recorded frame by frame; check on the phone, including Android's own start-up splash)
+- [ ] The animation stays smooth on a real phone (no: the pen stands still while the classroom loads, because loading in the background froze this phone; the lead decides if that is good enough)
+- [x] It moves to Home by itself, with no white flash (filmed on the Galaxy, 31 Dec 2026: icon, about 1.5 s of black while the engine starts, the strip, home at about 4.5 s)
 - [x] A forced loading error shows "Try again" (automatic test)
 
 ## Close this page

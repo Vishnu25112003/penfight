@@ -42,6 +42,7 @@ var rows := {}                  # id -> HomeRow, visible rows only
 var footer_links := {}          # screen -> LinkButton
 var scroll_hint: Label
 var quit_card: PanelContainer
+var quit_shade: ColorRect = null
 var menu_button: IconButton
 ## The small closed tin at the bottom left: opens the Pen Box.
 var box_button: TextureButton
@@ -304,6 +305,15 @@ func back() -> void:
 func ask_quit() -> void:
 	if quit_card != null:
 		return
+	# Over the whole page, so nothing behind the question can be tapped; a tap there stays.
+	quit_shade = ColorRect.new()
+	quit_shade.name = "QuitShade"
+	quit_shade.color = Color(0.05, 0.04, 0.03, 0.45)
+	quit_shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	quit_shade.gui_input.connect(func(e: InputEvent) -> void:
+		if e is InputEventMouseButton and e.pressed or e is InputEventScreenTouch and e.pressed:
+			_close_quit_card())
+	add_child(quit_shade)
 	quit_card = PanelContainer.new()
 	quit_card.name = "QuitCard"
 	quit_card.theme_type_variation = &"Card"
@@ -339,6 +349,8 @@ func _close_quit_card() -> void:
 	if quit_card:
 		quit_card.queue_free()
 		quit_card = null
+		quit_shade.queue_free()
+		quit_shade = null
 	_focus_first.call_deferred()
 
 

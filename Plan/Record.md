@@ -19,6 +19,13 @@ What was done, newest first. Back to [[Start Here]]. Add one entry each time a p
 
 ## Entries
 
+### Second phone check, 31 December 2026
+- By: Claude
+- Finished: on the Galaxy: a whole match with the same pen twice, result, review, home menu, a switch kept after a kill, pen box, info pages, ladder, rival card, a rival's turn, start-up. Fixed: a tap on a menu switch closed the menu (from the swipe fix the same day), and the menu could open on top of "Leave the game?". Store screenshots taken again with the faces
+- Files added or changed: `home_menu.gd`, `home_screen.gd`, `test_home_menu.gd`, `CREDITS.md`, store screenshots, plan pages
+- Tested on: Galaxy F17, and all suites here
+- Left to do or known problems: speed not measured (battery 30 %, phone warm, thermal status 2); the pen box's opening needs a look by eye; the title and certificate were not reached on the phone
+
 ### Phone check of Local Players, Player Card, Pen Picker and Faces, 31 December 2026
 - By: Claude
 - Finished: checked on the Galaxy and fixed three things. (1) The face strip could not be swiped, so only 4 of 12 faces could be picked: every scrolling list is now a `TouchScroll`, and half a fifth face shows there are more. (2) Tamil and Hindi vowel signs were counted as letters on the phone only, because the text server's data is not in the build: `NameCheck` counts letters itself. (3) Two players with the same pen could not be told apart: they now get a wide sleeve in their colour (looks only)

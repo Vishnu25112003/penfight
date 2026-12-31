@@ -41,8 +41,8 @@ The orange tin that holds the player's pens.
 ## Close this page
 
 - [x] Checked against the reference image or the live site (same layout: open tin, dark shapes for pens not won, paper card with the pen, name and status, "This is your pen" and "Shut the box". The tabs show once their screens exist)
-- [ ] Works on a real phone
+- [x] Works on a real phone (Galaxy, 31 Dec 2026)
 - [x] New files added to [[File Register]]
 - [x] Doubts and answers added to [[Decisions and Doubts]]
 - [x] Entry written in [[Record]]
-- [ ] [[Status]] changed to **done**
+- [x] [[Status]] changed to **done**

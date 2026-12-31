@@ -128,6 +128,6 @@ Taken on the test phone on 29 Dec 2026 from the real game: home, a match at the 
 - [x] Terms drafted (31 Dec 2026)
 - [x] Age rating answers drafted
 - [x] Phone-size screenshots from our own game (29 Dec 2026, five, on the Galaxy)
-- [ ] Take the home, desk and ladder screenshots again: they show the blank portraits from before [[Faces]]
+- [x] Screenshots taken again with the faces (31 Dec 2026)
 - [ ] Lead checks and approves every draft on this page
 - [ ] Feature graphic (1024 × 500), after the logo
