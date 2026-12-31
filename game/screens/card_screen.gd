@@ -50,6 +50,17 @@ func _layout() -> void:
 	card.position = room.position + ((room.size - card.size) * 0.5).max(Vector2.ZERO)
 
 
+## Gives a control the focus at the end of the frame, unless it is gone by then (a quick
+## tap can already have moved on to the next card).
+func focus_later(c: Control) -> void:
+	_focus_now.call_deferred(c)
+
+
+func _focus_now(c: Variant) -> void:
+	if is_instance_valid(c) and c.is_inside_tree():
+		c.grab_focus()
+
+
 func link(text: String, action: Callable) -> LinkButton:
 	var l := LinkButton.new()
 	l.text = text

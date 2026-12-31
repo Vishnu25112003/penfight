@@ -82,7 +82,7 @@ func _show_everyone(focus_seat := -1) -> void:
 	_box.add_child(start_button)
 	_add_back()
 	_layout()
-	(seats[focus_seat] if focus_seat > 0 else start_button).grab_focus.call_deferred()
+	focus_later(seats[focus_seat] if focus_seat > 0 else start_button)
 
 
 ## The pens, for one player.
@@ -103,7 +103,7 @@ func pick_for(seat: int) -> void:
 			first = tile
 	_add_back()
 	_layout()
-	first.grab_focus.call_deferred()
+	focus_later(first)
 
 
 func take(pen_id: StringName) -> void:

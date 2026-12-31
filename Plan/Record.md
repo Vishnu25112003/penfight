@@ -19,6 +19,14 @@ What was done, newest first. Back to [[Start Here]]. Add one entry each time a p
 
 ## Entries
 
+### Faces in the game, 31 December 2026
+- By: Codex (drawing), Claude (game)
+- Finished: 12 player faces and 11 rival faces, each normal, happy and upset. Rivals show their own face on the ladder, the rival card, the desk, the pause card, the result and the review. The winner looks happy and the others upset
+- Files added or changed: `game/art/faces/`, `faces.gd`, `portrait.gd`, `face_button.gd`, `match_setup.gd`, `match_desk_screen.gd`, `result_sheet.gd`, `match_review.gd`, `solo_ladder_screen.gd`, `test_faces.gd`, `tools/faces/`
+- Tested on: this machine (all suites, and pictures of the player card, ladder and portraits). Not yet on a phone
+- Compared with reference: yes, on purpose different
+- Left to do or known problems: phone check. Also fixed: Local Players and Pen Picker asked for focus after they were closed, which printed an error in their tests
+
 ### Pen Picker built, 31 December 2026
 - By: Claude
 - Finished: from "Who's at the desk?" to everybody's pens, then the match. Six pens with weight, grip and slide bars; two players may take the same one; each player's pen is remembered. Fixed: after a solo match the result and review pages showed "change players", which led out of solo

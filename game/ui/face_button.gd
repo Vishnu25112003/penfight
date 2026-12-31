@@ -4,7 +4,7 @@ extends Button
 ## thick edge in the player's colour and a tick, so it does not depend on colour alone.
 
 const SIDE := 176.0
-const BACK := Color("#F0C7BF")          # the soft pink behind the faces
+const BACK := Color("#CFE0DF")          # pale blue-green paper: every skin and hair colour shows on it
 
 var face_id: StringName
 var face: Texture2D
@@ -15,6 +15,7 @@ func _init() -> void:
 	toggle_mode = true
 	custom_minimum_size = Vector2(SIDE, SIDE)
 	focus_mode = Control.FOCUS_ALL
+	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS   # 512 pictures drawn small
 	for s in [&"normal", &"hover", &"pressed", &"hover_pressed", &"focus", &"disabled"]:
 		add_theme_stylebox_override(s, StyleBoxEmpty.new())
 	toggled.connect(func(_on: bool) -> void: queue_redraw())

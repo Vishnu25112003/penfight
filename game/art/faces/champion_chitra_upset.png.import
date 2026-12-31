@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bwhg8gbpr5sxn"
-path="res://.godot/imported/style_test_a.png-2866018a60f5148aa5d626e650b4cfef.ctex"
+uid="uid://dwg4htce0wrd4"
+path="res://.godot/imported/champion_chitra_upset.png-cc76dfd50734192b993dc05327da0ffd.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/faces/style_test_a.png"
-dest_files=["res://.godot/imported/style_test_a.png-2866018a60f5148aa5d626e650b4cfef.ctex"]
+source_file="res://art/faces/champion_chitra_upset.png"
+dest_files=["res://.godot/imported/champion_chitra_upset.png-cc76dfd50734192b993dc05327da0ffd.ctex"]
 
 [params]
 
@@ -24,7 +24,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=false
+mipmaps/generate=true
 mipmaps/limit=-1
 mipmaps/preserve_alpha_test_coverage=false
 mipmaps/alpha_test_threshold=0.5

@@ -64,7 +64,7 @@ func _ready() -> void:
 	links.add_child(back_link)
 	_show_group()
 	Motion.pop_in(card)
-	start_button.grab_focus.call_deferred()
+	focus_later(start_button)
 
 
 ## Still once the card is in (App.STILL_FPS); typing on the player card wants every frame.

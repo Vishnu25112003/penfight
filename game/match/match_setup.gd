@@ -42,8 +42,18 @@ func is_valid() -> bool:
 	return GameRules.is_valid_player_count(n) and colors.size() == n and pen_ids.size() == n
 
 
-func face(player: int) -> Texture2D:
-	return Faces.texture(faces[player]) if player >= 0 and player < faces.size() else null
+## A seat's picture: a rival's own face, or the one the player picked. Null for the silhouette.
+func face(player: int, mood := Faces.NORMAL) -> Texture2D:
+	if is_rival(player):
+		return Faces.texture(rivals[player], mood)
+	return Faces.texture(faces[player], mood) if player >= 0 and player < faces.size() else null
+
+
+## The face for the end of a match: the winner happy, the others upset.
+func end_face(player: int, winner: int) -> Texture2D:
+	if winner < 0:
+		return face(player)
+	return face(player, Faces.HAPPY if player == winner else Faces.UPSET)
 
 
 ## The same people with the same pens, for another match.

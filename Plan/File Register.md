@@ -228,8 +228,10 @@ For looking at only. Never copy these into the game.
 | `game/data/rivals/*.tres` | the 11 rivals, Lunchbox Lata (1) to Champion Chitra (11); replaced `data/rivals/.gitkeep` | [[Rivals]] | Claude | 28 Dec 2026 |
 | `game/tests/suites/test_rivals.gd` | rival tests (11 rivals, slide table against the physics, knock-off guesses, choices, no freezing, a rival's turn, saving) | [[Rivals]] | Claude | 28 Dec 2026 |
 | `game/tests/suites/test_rival_ladder.gd` | the champion beats the first rival; with `PF_LADDER=n`, every rival against a middling reference player to measure the ladder | [[Rivals]] | Claude | 28 Dec 2026 |
-| `tools/faces/make_faces.py` | draws the faces from our own vector shapes (skin, hair, expression, glasses, prop) and writes 512 PNGs | [[Faces]] | Claude | 28 Dec 2026 |
-| `game/art/faces/style_test_a.png`, `style_test_b.png` | the two style-test faces for the lead | [[Faces]] | Claude | 28 Dec 2026 |
+| `tools/faces/make_faces.py` | draws the silhouette; also the old style test, which the lead turned down (preview only) | [[Faces]] | Claude | 28 Dec 2026 |
+| `game/art/faces/player_01` to `player_12`, and one per rival id, each `_normal`, `_happy`, `_upset` `.png` | the 23 cut-paper faces in 3 moods (69 pictures); they replaced the two style-test faces | [[Faces]] | Codex | 31 Dec 2026 |
+| `tools/faces/style_options/` | the three styles the lead chose from (A cut paper, B ink doodle, C pixel), `draw.py`, and `cut_paper/` with the full set and its script `roster.py` | [[Faces]] | Codex | 31 Dec 2026 |
+| `game/tests/suites/test_faces.gd` | every face in every mood, rivals' own faces, moods on the desk and at the end | [[Faces]] | Claude | 31 Dec 2026 |
 | `game/art/faces/silhouette.png` | no-face silhouette with a question mark, tinted per player | [[Faces]] | Claude | 28 Dec 2026 |
 | `Plan/Reference Images/faces style test.png` | the style test sheet for the lead (expressions, 60 px, silhouette) | [[Faces]] | Claude | 28 Dec 2026 |
 | `game/autoload/save_file.gd` | every save goes through here: JSON with a version, write then rename, one backup, fallback, value-check helpers | [[Save]] | Claude | 28 Dec 2026 |

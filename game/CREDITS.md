@@ -10,6 +10,6 @@ Source and licence of every outside font, sound or texture used in Pen Fighters.
 
 Sounds: every file in `sound/` is ours, made from nothing by `sound_src/make_sounds.py` (no recordings or samples from anywhere). No outside sounds are used.
 
-Faces: every face and the silhouette in `art/faces/` are ours, drawn from our own shapes by `tools/faces/make_faces.py` (no photos, AI images or outside art).
+Faces: every face and the silhouette in `art/faces/` are ours, drawn from our own shapes in code by `tools/faces/style_options/draw.py` and `cut_paper/roster.py` (the faces) and `tools/faces/make_faces.py` (the silhouette) (no photos, AI images or outside art).
 
 The fonts are used unchanged. Their licence texts ship with the game and can be read on the Credits page.

@@ -27,6 +27,7 @@ var setup: MatchSetup
 var desk: MatchDesk
 var aim: FlickAim
 var portraits: Array[Portrait] = []
+var _moods: Array[Dictionary] = []      # each seat's pictures: mood -> Texture2D
 var left_column: VBoxContainer
 var right_column: VBoxContainer
 var menu_button: IconButton
@@ -123,7 +124,11 @@ func _build_hud() -> void:
 		pt.custom_minimum_size = Vector2(124, 142) if small else Vector2(150, 172)
 		pt.player_name = setup.names[p]
 		pt.color = setup.colors[p]
-		pt.face = setup.face(p)
+		var moods := {}
+		for m: StringName in [Faces.NORMAL, Faces.HAPPY, Faces.UPSET]:
+			moods[m] = setup.face(p, m)
+		_moods.append(moods)
+		pt.face = moods[Faces.NORMAL]
 		# Even seats on the left, odd seats on the right, like players round a desk.
 		(left_column if p % 2 == 0 else right_column).add_child(pt)
 		portraits.append(pt)
@@ -242,8 +247,9 @@ func _refresh() -> void:
 ## A new round: the OUT stamps and the crossed scores go; MATCH POINT if someone is one away.
 func _new_round_marks() -> void:
 	_crossed.clear()
-	for pt in portraits:
-		pt.out = false
+	for p in portraits.size():
+		portraits[p].out = false
+		_show_mood(p, Faces.NORMAL)
 	var close := desk.match_point_players()
 	if not close.is_empty():
 		var names: Array[String] = []
@@ -252,8 +258,14 @@ func _new_round_marks() -> void:
 		moments.match_point(names)
 
 
+## The faces are loaded when the match opens, so a knockout never waits for a picture.
+func _show_mood(player: int, mood: StringName) -> void:
+	portraits[player].face = _moods[player][mood]
+
+
 func _on_pen_knocked(player: int) -> void:
 	portraits[player].out = true
+	_show_mood(player, Faces.UPSET)
 	moments.knockout()
 
 
@@ -273,6 +285,7 @@ func _on_round_over(entry: Dictionary) -> void:
 			if p != winner:
 				_crossed.append(p)
 				portraits[p].out = true
+			_show_mood(p, Faces.HAPPY if p == winner else Faces.UPSET)
 		if desk.rules.match_winner() < 0:
 			var now: Array[int] = desk.rules.round_wins.duplicate()
 			var before: Array[int] = now.duplicate()
