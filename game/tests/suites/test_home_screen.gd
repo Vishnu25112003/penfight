@@ -39,7 +39,8 @@ func test_rows_and_words() -> bool:
 		texts.append((l as Label).text.to_upper())
 	for theirs in ["PICK YOUR FIGHT", "PLAY WITH PEOPLE", "PEN FIGHT\n", "GET THE APP"]:
 		t.check(not theirs.strip_edges() in texts, "not the site's words: %s" % theirs.strip_edges())
-	t.check(HomeScreen.HEADING in texts and HomeScreen.GAME_NAME in texts, "our heading and our game's name")
+	var logo := screen.find_child("Logo", true, false).get_node_or_null("Picture") as TextureRect
+	t.check(HomeScreen.HEADING in texts and logo != null and logo.accessibility_name == HomeScreen.GAME_NAME, "our heading and our game's logo")
 	var local := screen.rows[&"local"] as HomeScreen.HomeRow
 	t.check_eq(local.action_label.text, "play  →", "no kept match: play")
 	t.check(not local.kept_label.visible, "no kept match line")

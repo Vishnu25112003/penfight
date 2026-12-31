@@ -19,6 +19,13 @@ What was done, newest first. Back to [[Start Here]]. Add one entry each time a p
 
 ## Entries
 
+### Logo, 31 December 2026
+- By: Claude
+- Finished: our own logo, on the home page, pen box card, tin lid and store feature graphic; Loading Screen accepted and closed
+- Files added or changed: `make_logo.py`, `logo.png`, `logo.gd`, `lid_logo.png`, `make_lid_logo.py`, `make_icon.py`, `feature_graphic.png`, two tests, plan pages
+- Tested on: all suites here, pictures at 390x844 and 1280x800. Not yet on the phone (it was being played on)
+- Left to do or known problems: install on the Galaxy; take the home and pen box store screenshots again
+
 ### Third phone check, 31 December 2026
 - By: Claude
 - Finished: on the Galaxy: title, certificate, Save picture, a title defence kept half way and then lost with the Needle staked, pen box filmed. Fixed: one press of Back could go two pages when the next page opened slowly (certificate to home, past the ladder); Save picture told players to look in the phone's files, where it was not: it now goes in the gallery

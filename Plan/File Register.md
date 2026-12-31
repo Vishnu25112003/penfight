@@ -183,7 +183,8 @@ For looking at only. Never copy these into the game.
 | `game/tests/suites/test_pause_menu.gd` | Pause Menu tests (card, freeze and resume, play this round again, sound, leave and carry on, mid-shot leave, losing focus, online, saved card, broken file) | [[Pause Menu]] | Claude | 26 Dec 2026 |
 | `sound_src/make_sounds.py` | makes every game sound (numpy and scipy, fixed seed) into `game/sound/` | [[Sound]] | Claude | 26 Dec 2026 |
 | `game/debug/perf_probe.gd` | phone performance probe (debug builds only): switches parts of the scene off in turn and logs graphics time and slow frames per phase | [[Phone Performance]] | Claude | 28 Dec 2026 |
-| `game/ui/logo.gd` | the logo in one file: the words in Anton and the Needle until the lead's logo; `PICTURE` swaps it everywhere | [[Paper and Icons]] | Claude | 28 Dec 2026 |
+| `game/ui/logo.gd` | shows the logo everywhere; `PICTURE` swaps it | [[Paper and Icons]] | Claude | 28 Dec 2026 |
+| `game/art/logo/logo.png`, `tools/logo/make_logo.py` | the logo and the script that draws it: `uv run --with fonttools tools/logo/make_logo.py` | [[Paper and Icons]] | Claude | 31 Dec 2026 |
 | `game/ui/icons.gd` | every menu icon drawn in code (modes, menu, camera, arrows, crown, podium, trophy) | [[Paper and Icons]] | Claude | 28 Dec 2026 |
 | `game/ui/icon_view.gd` | one icon as a Control | [[Paper and Icons]] | Claude | 28 Dec 2026 |
 | `game/ui/stamp.gd` | rubber stamp drawing (tilted word in a box) | [[Paper and Icons]] | Claude | 28 Dec 2026 |
@@ -216,10 +217,10 @@ For looking at only. Never copy these into the game.
 | `Plan/Reference Images/pen box screen ours.png` | our Pen Box screen at 1280 x 800, to compare with `pen box.jpg` | [[Pen Box]] | Claude | 28 Dec 2026 |
 | `game/room/pen_box/pen_box.glb` | the tin: Base, Foam, Lid (with LidLogo) and Slot1 to Slot7 (from `blender/build_pen_box.py`) | [[Pen Box Model]] | Claude | 28 Dec 2026 |
 | `game/room/pen_box/tin_base_color.png`, `tin_lid_color.png`, `tin_base_rough.png`, `tin_lid_rough.png` | the tin's baked paint, wear, rust and shading, and roughness | [[Pen Box Model]] | Claude | 28 Dec 2026 |
-| `game/room/pen_box/lid_logo.png` | the print inside the lid; replace it (1024 x 704) for the lead's logo | [[Pen Box Model]] | Claude | 28 Dec 2026 |
+| `game/room/pen_box/lid_logo.png` | the print inside the lid; replace it (1024 x 704) for another print | [[Pen Box Model]] | Claude | 28 Dec 2026 |
 | `game/room/pen_box/pen_box_closed.png` | the small closed tin for the home screen corner (512, cut out) | [[Pen Box Model]] | Claude | 28 Dec 2026 |
 | `game/room/pen_box/pen_box.tscn`, `pen_box_model.gd` | PenBoxModel: our materials on the tin, lid open and close, slot positions | [[Pen Box Model]] | Claude | 28 Dec 2026 |
-| `tools/pen_box/make_lid_logo.py` | draws `lid_logo.png` (Anton words and our picture, two inks, a little worn): `uv run --with pillow --with numpy tools/pen_box/make_lid_logo.py` | [[Pen Box Model]] | Claude | 28 Dec 2026 |
+| `tools/pen_box/make_lid_logo.py` | draws `lid_logo.png` (our logo and picture, two inks, a little worn): `uv run --with pillow --with numpy --with fonttools tools/pen_box/make_lid_logo.py` | [[Pen Box Model]] | Claude | 28 Dec 2026 |
 | `game/tests/suites/test_pen_box_model.gd` | pen box tests (parts and materials, pens fit the slots, lid opens and shuts, reduce motion, pictures) | [[Pen Box Model]] | Claude | 28 Dec 2026 |
 | `Plan/Reference Images/pen box ours.png` | our tin open on the desk with the seven pens, half open, and the small closed tin, to compare with `pen box.jpg` | [[Pen Box Model]] | Claude | 28 Dec 2026 |
 | `game/match/rival_model.gd` | RivalModel: quick guess of what a flick does (slide table per pen measured on the real physics, push, glancing hits, close-range jumps) | [[Rivals]] | Claude | 28 Dec 2026 |

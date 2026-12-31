@@ -10,8 +10,12 @@ func test_logo_in_one_place() -> bool:
 		t.check(not src.contains("\"PEN FIGHTERS\""), "%s takes the name from Logo" % path.get_file())
 	var logo := Logo.new()
 	t.root.add_child(logo)
-	t.check(logo.name_label != null and logo.name_label.text == "PEN FIGHTERS", "until the lead's logo: the words in Anton")
-	t.check_eq(logo.name_label.get_theme_font("font").resource_path, "res://fonts/anton_regular.ttf", "in Anton")
+	var art := logo.get_node_or_null("Picture") as TextureRect
+	t.check(art != null and art.texture.resource_path == Logo.PICTURE, "the logo picture")
+	if art:
+		t.check_eq(art.accessibility_name, "PEN FIGHTERS", "screen readers say the name")
+		var shape := art.custom_minimum_size.x / art.custom_minimum_size.y
+		t.check(absf(shape - float(art.texture.get_width()) / art.texture.get_height()) < 0.02, "not squashed")
 	logo.free()
 	return true
 

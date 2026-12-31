@@ -1,24 +1,29 @@
-"""Draws the print inside the pen box lid: "PEN FIGHTERS" in Anton and our own picture
+"""Draws the print inside the pen box lid: our logo (tools/logo/make_logo.py) and our own picture
 (the app icon's pen knocking another away), in two inks, a little worn.
 
-    uv run --with pillow --with numpy tools/pen_box/make_lid_logo.py
+    uv run --with pillow --with numpy --with fonttools tools/pen_box/make_lid_logo.py
 
 Writes game/room/pen_box/lid_logo.png (RGBA, transparent where the tin shows through).
-To use the lead's logo, replace that file with one of the same shape (1024 x 704).
+To use another print, replace that file with one of the same shape (1024 x 704).
 """
 import math
 import os
+import sys
+import tempfile
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageDraw, ImageFilter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, "game", "room", "pen_box", "lid_logo.png")
-FONT = os.path.join(ROOT, "game", "fonts", "anton_regular.ttf")
+sys.path.insert(0, os.path.join(ROOT, "tools", "logo"))
+import make_logo  # noqa: E402
+
 W, H = 1024, 704
 S = 2                      # drawn at twice the size, then scaled down for smooth edges
 NAVY = (29, 42, 72, 255)
 CREAM = (241, 230, 204, 255)
+HEX_NAVY, HEX_CREAM = "#1D2A48", "#F1E6CC"
 
 
 def rot(points, angle, cx, cy):
@@ -53,16 +58,14 @@ def star(d, cx, cy, r, fill):
 def main():
     img = Image.new("RGBA", (W * S, H * S), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
-    font = ImageFont.truetype(FONT, 250 * S)
-    text = "PEN FIGHTERS"
-    box = d.textbbox((0, 0), text, font=font)
-    tw = box[2] - box[0]
-    # Squeeze the words to fit the width, as a printed tin would.
-    words = Image.new("RGBA", (box[2] - box[0] + 20, box[3] - box[1] + 20), (0, 0, 0, 0))
-    ImageDraw.Draw(words).text((10 - box[0], 10 - box[1]), text, font=font, fill=NAVY)
-    target_w = int(W * S * 0.9)
-    words = words.resize((target_w, int(words.height * min(1.0, target_w / tw * 0.95))), Image.LANCZOS)
-    img.alpha_composite(words, ((W * S - target_w) // 2, int(70 * S)))
+    # The logo in the print's two inks.
+    text, (lw, lh) = make_logo.svg(first=HEX_NAVY, second=HEX_NAVY, body=HEX_CREAM, cap=HEX_NAVY,
+                                   tip=HEX_CREAM, line=HEX_NAVY, spark=HEX_CREAM)
+    with tempfile.TemporaryDirectory() as tmp:
+        path = os.path.join(tmp, "words.png")
+        make_logo.render(text, path, int(W * S * 0.92))
+        words = Image.open(path).convert("RGBA")
+    img.alpha_composite(words, ((W * S - words.width) // 2, 105 * S))
 
     # The picture: our pen (cream, navy cap) slides along the desk edge with speed lines
     # behind it and knocks a navy pen off the end, with a star where they meet.

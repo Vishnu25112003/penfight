@@ -19,11 +19,11 @@ Torn page edges, notebook lines, tape, stamp, chit, card shadow, hand-drawn icon
 ## To-do
 
 - [x] Use the plain words "PEN FIGHTERS" in Anton until the lead supplies the logo (the Needle's picture beside them)
-- [ ] Replace it everywhere when the logo arrives. Keep it in one file, so this is one change (ready: `ui/logo.gd`; put the picture's path in `PICTURE`. The home page, chalkboard and gallery all take the name from there)
+- [x] The logo (31 Dec 2026, the lead said to make it ourselves): `art/logo/logo.png`, drawn by `tools/logo/make_logo.py`: the name in Anton, leaning, the I of FIGHTERS a pen. On the home page, the pen box card, inside the tin lid and the store graphic. Another logo later is still one change (`PICTURE` in `ui/logo.gd`)
 - [x] Torn edges that can stretch (`TornPaper`, drawn in code, any size; tape with torn ends too)
 - [x] Icons for Local, Instant, Friend, Tournaments, menu, camera (`ui/icons.gd`, drawn in code; also arrows, back, crown, podium, trophy)
 - [x] Stamp, tape, crown and podium (`Stamp` now draws the portrait's OUT)
-- [ ] App icon and store pictures (app icon done: our pen knocking another away on notebook paper, `tools/icon/make_icon.py`, all Android sizes, adaptive and themed, checked inside an exported APK: ![[app icon.png]] Store: a first-draft feature graphic in `store/`; phone screenshots wait for the phone and Android Release)
+- [ ] App icon and store pictures (feature graphic with the logo done 31 Dec; left: take the home and pen box screenshots again on the phone, they show the old words. App icon done: our pen knocking another away on notebook paper, `tools/icon/make_icon.py`, all Android sizes, adaptive and themed, checked inside an exported APK: ![[app icon.png]] Store: a first-draft feature graphic in `store/`; phone screenshots wait for the phone and Android Release)
 
 ## Done when
 

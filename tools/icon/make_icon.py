@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Pen Fighters app icon and store pictures (Plan/Art/Paper and Icons.md), from our own shapes.
 
-    python3 tools/icon/make_icon.py
+    uv run --with fonttools tools/icon/make_icon.py
 
 Writes to game/art/icon/:
   icon_512.png               store icon and project icon (paper and pens together)
@@ -14,10 +14,13 @@ Needs rsvg-convert.
 """
 import os
 import subprocess
+import sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 OUT = os.path.join(ROOT, "game", "art", "icon")
 STORE = os.path.join(ROOT, "store")
+sys.path.insert(0, os.path.join(ROOT, "tools", "logo"))
+import make_logo  # noqa: E402
 
 PAPER = "#EFE8D6"
 RULE = "#A9C3E6"
@@ -94,12 +97,16 @@ def main():
     render(svg(432, 432, paper(432, 432, 60, 96)), os.path.join(OUT, "adaptive_background.png"), 432, 432)
     mono = [f'<g transform="translate(43 43) scale(0.8)">'] + pens(mono="#FFFFFF") + ['</g>']
     render(svg(432, 432, mono), os.path.join(OUT, "adaptive_monochrome.png"), 432, 432)
-    # Store feature graphic, 1024 x 500 (a first draft): paper, a desk with two pens, and
-    # the icon's picture. No lettering; the store shows the game's name beside it.
-    fx = paper(1024, 500, 50, 90) + [
-        '<g transform="translate(560 40) scale(1.0)">'] + pens() + ['</g>'] + [
-        f'<rect x="150" y="150" width="330" height="200" rx="18" fill="#C99A5B" stroke="{INK}" stroke-width="6"/>',
-        pen(300, 230, 150, -12, NAVY, RED), pen(360, 290, 130, 160, "#2E8B57", "#DADADA")]
+    # Store feature graphic, 1024 x 500: the logo over a desk edge, one pen knocking another off.
+    logo, (lw, lh) = make_logo.svg()
+    inner = logo[logo.index("<g "):logo.rindex("</svg>")]
+    k = 800 / lw
+    fx = paper(1024, 500, 50, 70) + [
+        f'<g transform="translate(112 48) scale({k:.5f})">{inner}</g>',
+        f'<rect x="-20" y="392" width="700" height="130" rx="10" fill="#C99A5B" stroke="{INK}" stroke-width="7"/>']
+    for y, x0, x1 in ((318, 120, 215), (343, 92, 200), (368, 130, 215)):
+        fx.append(f'<path d="M {x0},{y} L {x1},{y}" stroke="{RED}" stroke-width="10" stroke-linecap="round"/>')
+    fx += [pen(420, 348, 340, 0, "#2F5FB3", NAVY, 1.05), pen(790, 366, 300, 38, NAVY, RED, 1.05), make_logo.star(640, 330, 44, GOLD)]
     render(svg(1024, 500, fx), os.path.join(STORE, "feature_graphic.png"), 1024, 500)
     print("icon written to", OUT, "and", STORE)
 
