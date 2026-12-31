@@ -72,7 +72,7 @@ func test_menu_opens_and_closes() -> bool:
 	t.check(menu != null, "≡ opens the menu")
 	t.check(screen.is_still(), "the open menu is a still screen")
 	t.check_eq(menu.switches.keys(), [&"room", &"game", &"crowd", &"reduce_motion", &"vibration", &"battery_saver"], "sound in three groups, reduce motion, vibration, battery saver")
-	t.check(menu.links.is_empty(), "no links to pages not built (class ranking, feedback, privacy, support)")
+	t.check_eq(menu.links.keys(), [&"privacy", &"terms"], "links to the pages that exist (not yet class ranking, feedback, support)")
 	var pr := Rect2(menu.panel.global_position, menu.panel.size)
 	t.check(Rect2(Vector2.ZERO, Vector2(m.vp.size)).encloses(pr), "the panel is on screen %s" % pr)
 	t.check(m.vp.gui_get_focus_owner() == menu.switches[&"room"], "the first switch has focus")

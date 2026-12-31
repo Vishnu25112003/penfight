@@ -2,10 +2,13 @@
 """Makes the web pages Google Play needs (privacy policy, terms) from the drafts on
 Plan/Release/Store Listing.md, so the words live in one place.
 
+    python3 tools/release/make_pages.py                    # the game's own copy only, as a draft
     python3 tools/release/make_pages.py --email someone@example.com --date "1 January 2027"
 
-Writes game/builds/pages/ (not in Git): index.html, privacy.html, terms.html, logo.png.
-Publish them only after the lead has approved the words.
+Always writes game/legal/privacy.txt and terms.txt, which the game shows offline. With an
+e-mail and a date it fills them in and also writes the web pages, game/builds/pages/ (not in
+Git): index.html, privacy.html, terms.html, logo.png. Give the e-mail and date only once the
+lead has approved the words: a filled-in copy is what lets the release show them.
 """
 import argparse
 import html
@@ -17,6 +20,8 @@ import sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 DRAFTS = os.path.join(ROOT, "Plan", "Release", "Store Listing.md")
 OUT = os.path.join(ROOT, "game", "builds", "pages")
+GAME = os.path.join(ROOT, "game", "legal")
+DOCS = (("privacy", "Privacy policy (draft)"), ("terms", "Terms (draft)"))
 STYLE = """body{margin:0;background:#EFE8D6;color:#212F62;font:18px/1.6 system-ui,sans-serif}
 main{max-width:42rem;margin:0 auto;padding:2rem 1.25rem 4rem}
 img{width:min(18rem,80%);height:auto}h1{line-height:1.2}a{color:#A3281F}"""
@@ -40,16 +45,28 @@ def page(title, body):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--email", required=True)
-    ap.add_argument("--date", required=True)
+    ap.add_argument("--email")
+    ap.add_argument("--date")
     a = ap.parse_args()
-    if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", a.email):
+    if bool(a.email) != bool(a.date):
+        sys.exit("Give both --email and --date, or neither")
+    if a.email and not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", a.email):
         sys.exit("That is not an e-mail address")
     with open(DRAFTS, encoding="utf-8") as f:
         text = f.read()
+    os.makedirs(GAME, exist_ok=True)
+    for name, heading in DOCS:
+        words = "\n\n".join(draft(text, heading)).replace("<br>\n", "\n")
+        if a.email:
+            words = words.replace("(date of publishing)", a.date).replace("(support address)", a.email)
+        with open(os.path.join(GAME, name + ".txt"), "w", encoding="utf-8") as f:
+            f.write(words + "\n")
+    print("wrote", GAME)
+    if not a.email:
+        return
     os.makedirs(OUT, exist_ok=True)
     mail = html.escape(a.email)
-    for name, heading in (("privacy", "Privacy policy (draft)"), ("terms", "Terms (draft)")):
+    for name, heading in DOCS:
         paras = draft(text, heading)
         title = re.sub(r"\*\*", "", paras[0].split("<br>")[0])
         paras[0] = paras[0].split("<br>", 1)[1].strip()

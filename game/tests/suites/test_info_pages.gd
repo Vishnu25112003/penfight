@@ -77,7 +77,7 @@ func test_how_to_play_needs_nothing_from_outside() -> bool:
 
 
 func test_info_pages_fit() -> bool:
-	for scene in ["res://screens/how_to_play.tscn", "res://screens/credits.tscn"]:
+	for scene in ["res://screens/how_to_play.tscn", "res://screens/credits.tscn", "res://screens/privacy.tscn", "res://screens/terms.tscn"]:
 		for size: Vector2i in SIZES:
 			var m := _open(scene, size)
 			await t.process_frame
@@ -133,4 +133,40 @@ func test_reached_from_home_and_back() -> bool:
 		await t.process_frame
 		t.check(m.screen.back_link.pressed.is_connected(m.screen.back), "%s: '‹ back' goes home" % scene.get_file())
 		m.vp.free()
+	return true
+
+
+## The game's copy of the words must be the same as the drafts the lead reads.
+func test_legal_words_match_the_plan() -> bool:
+	var plan := ProjectSettings.globalize_path("res://").path_join("../Plan/Release/Store Listing.md")
+	if not FileAccess.file_exists(plan):
+		return true
+	var draft := FileAccess.get_file_as_string(plan)
+	for doc: StringName in [&"privacy", &"terms"]:
+		var paras := LegalScreen.words(doc).split("\n\n", false)
+		t.check(paras.size() >= 5, "%s has its words" % doc)
+		var gone := []
+		for para in paras:
+			var line := para.strip_edges().get_slice("\n", 0)
+			if not line.contains("@") and not draft.contains("> " + line):
+				gone.append(line.left(40))
+		t.check(gone.is_empty(), "%s is the same as Store Listing (else run tools/release/make_pages.py) %s" % [doc, gone])
+	return true
+
+
+func test_legal_pages() -> bool:
+	for doc: StringName in [&"privacy", &"terms"]:
+		var m := _open("res://screens/%s.tscn" % doc)
+		var screen: LegalScreen = m.screen
+		await t.process_frame
+		t.check_eq(screen.heading.text, String(doc).to_upper(), "the heading")
+		var texts: Array = screen.page.find_children("*", "Label", true, false).map(func(l: Label) -> String: return l.text)
+		t.check(not texts.any(func(s: String) -> bool: return s.contains("**")), "%s: no star marks left in the words" % doc)
+		t.check_eq(texts.has("DRAFT: not approved yet"), not LegalScreen.is_final(doc), "%s: a draft says so" % doc)
+		t.check(LegalScreen.is_final(doc) == LegalScreen.may_show(doc) or OS.is_debug_build(), "only a debug build shows a draft")
+		m.vp.free()
+	t.check(not LegalScreen.is_final(&"nothing_here") and not LegalScreen.may_show(&"nothing_here"), "a missing page is never shown")
+	for preset in FileAccess.get_file_as_string("res://export_presets.cfg").split("include_filter=\"").slice(1):
+		if preset.begins_with("CREDITS"):
+			t.check(preset.get_slice("\"", 0).contains("legal/*.txt"), "the words ship with the game")
 	return true

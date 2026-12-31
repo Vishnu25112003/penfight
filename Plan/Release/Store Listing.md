@@ -77,11 +77,11 @@ Short, and only what this version needs. Not legal advice: the lead should have 
 >
 > **What you get.** You may install and play Pen Fighters on your own devices, for free and for fun. There is nothing to buy.
 >
-> **Please don't** copy, sell or change the game, or take its pictures, sounds or code to use somewhere else. The fonts belong to their makers and have their own licences, listed on the Credits page.
+> **Please play fair.** Don't copy, sell or change the game, or take its pictures, sounds or code to use somewhere else. The fonts belong to their makers and have their own licences, listed on the Credits page.
 >
 > **Names.** Names you type stay on your phone. Please pick kind ones.
 >
-> **Pens at stake** are part of the game only. They are not worth money and cannot be bought, sold or swapped for anything.
+> **Pens at stake.** These are part of the game only. They are not worth money and cannot be bought, sold or swapped for anything.
 >
 > **Real pens.** The game is for the screen. Please don't flick real pens at people.
 >

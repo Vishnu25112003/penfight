@@ -19,6 +19,13 @@ What was done, newest first. Back to [[Start Here]]. Add one entry each time a p
 
 ## Entries
 
+### Privacy and terms in the game, 31 December 2026
+- By: Claude
+- Finished: both pages inside the game, offline, from the drafts; a sheet for the five new players ([[New Player Test]]); two sentences in the terms reworded
+- Files added or changed: `legal_screen.gd`, `privacy.tscn`, `terms.tscn`, `game/legal/`, `home_menu.gd`, `make_pages.py`, `build_aab.sh`, `export_presets.cfg`, three test files, plan pages
+- Tested on: this computer (all suites, pictures at 390x844, and once filled in with an example address). Not yet on the phone
+- Left to do or known problems: the lead's approval and the support e-mail
+
 ### Speed on a cool Galaxy, 31 December 2026
 - By: Claude
 - Finished: start time and 5 minutes of self-play measured (numbers on [[Phone Performance]])

@@ -22,7 +22,7 @@ The signing key is the one file that must never be lost or shared. Keep it out o
 - [ ] Privacy policy and data safety form (drafts on [[Store Listing]]: the first release collects nothing; waiting for the lead's approval and a web address for the policy)
 - [ ] Age rating, with the same answer in our terms (draft answers on [[Store Listing]]: expected Everyone / PEGI 3; children in the target age bring in Google Play's Families policy)
 - [x] Store text and screenshots from our own game (text drafted and five phone screenshots on [[Store Listing]], 29 Dec 2026; the lead approves them with the other drafts)
-- [ ] Five new players try the game without help, before the first release (moved here from Foundation, 31 Dec 2026). Write down where they get stuck, and check: a sensible shot within three tries ([[Flick and Aim]]; watch whether they pull hard enough), and telling the pens apart without names ([[Pen Physics]]; watch Gel Gundu against Steel Sir)
+- [ ] Five new players try the game without help, before the first release (moved here from Foundation, 31 Dec 2026). Write down where they get stuck, and check: a sensible shot within three tries ([[Flick and Aim]]; watch whether they pull hard enough), and telling the pens apart without names ([[Pen Physics]]; watch Gel Gundu against Steel Sir) Sheet to fill in: [[New Player Test]]
 - [ ] Internal test, then closed test
 - [ ] Lead approves publishing
 
