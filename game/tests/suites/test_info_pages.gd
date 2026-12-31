@@ -162,7 +162,7 @@ func test_legal_pages() -> bool:
 		t.check_eq(screen.heading.text, String(doc).to_upper(), "the heading")
 		var texts: Array = screen.page.find_children("*", "Label", true, false).map(func(l: Label) -> String: return l.text)
 		t.check(not texts.any(func(s: String) -> bool: return s.contains("**")), "%s: no star marks left in the words" % doc)
-		t.check_eq(texts.has("DRAFT: not approved yet"), not LegalScreen.is_final(doc), "%s: a draft says so" % doc)
+		t.check_eq(texts.has(LegalScreen.NOT_READY), not LegalScreen.is_final(doc), "%s: a draft says so" % doc)
 		t.check(LegalScreen.is_final(doc) == LegalScreen.may_show(doc) or OS.is_debug_build(), "only a debug build shows a draft")
 		m.vp.free()
 	t.check(not LegalScreen.is_final(&"nothing_here") and not LegalScreen.may_show(&"nothing_here"), "a missing page is never shown")

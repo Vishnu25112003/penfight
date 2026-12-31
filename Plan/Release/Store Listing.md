@@ -129,7 +129,8 @@ Taken on the test phone on 29 Dec 2026 from the real game: home, a match at the 
 - [x] Age rating answers drafted
 - [x] Phone-size screenshots from our own game (29 Dec 2026, five, on the Galaxy)
 - [x] Screenshots taken again with the faces (31 Dec 2026)
-- [ ] Lead checks and approves every draft on this page
-- [ ] Put the privacy policy and terms on GitHub Pages (the lead said yes to GitHub Pages, 31 Dec 2026; the pages are ready to make with `tools/release/make_pages.py`). Waits for the approval above, the support e-mail, and the repository owner turning Pages on
+- [x] Lead approves the privacy policy and the terms (31 Dec 2026). A change to their words needs a new yes
+- [ ] Lead approves the other drafts on this page: store text, data safety answers, age rating
+- [ ] Put the privacy policy and terms on GitHub Pages (the lead said yes to GitHub Pages, 31 Dec 2026; the pages are ready to make with `tools/release/make_pages.py`). Waits for the support e-mail, and the repository owner turning Pages on
 - [x] Feature graphic (1024 × 500) with the logo (`store/feature_graphic.png`, 31 Dec 2026)
 - [x] `1_home.png` and `5_pen_box.png` taken again with the logo (31 Dec 2026)

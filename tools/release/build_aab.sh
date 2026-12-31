@@ -14,7 +14,7 @@ done
 if [ ! -f "$GODOT_ANDROID_KEYSTORE_RELEASE_PATH" ]; then echo "No key at $GODOT_ANDROID_KEYSTORE_RELEASE_PATH"; exit 1; fi
 mkdir -p builds
 if grep -q "(support address)" legal/privacy.txt legal/terms.txt; then
-	echo "NOTE: privacy and terms are still drafts, so this build hides them. Do not publish it."
+	echo "NOTE: privacy and terms still need the support e-mail and date, so this build hides them. Do not publish it."
 fi
 ARGS=(--headless --export-release "Android release" builds/pen_fighters.aab)
 # The Android build template (game/android/) is made from Godot's on the first build.
