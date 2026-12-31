@@ -23,7 +23,7 @@ Torn page edges, notebook lines, tape, stamp, chit, card shadow, hand-drawn icon
 - [x] Torn edges that can stretch (`TornPaper`, drawn in code, any size; tape with torn ends too)
 - [x] Icons for Local, Instant, Friend, Tournaments, menu, camera (`ui/icons.gd`, drawn in code; also arrows, back, crown, podium, trophy)
 - [x] Stamp, tape, crown and podium (`Stamp` now draws the portrait's OUT)
-- [ ] App icon and store pictures (feature graphic with the logo done 31 Dec; left: take the home and pen box screenshots again on the phone, they show the old words. App icon done: our pen knocking another away on notebook paper, `tools/icon/make_icon.py`, all Android sizes, adaptive and themed, checked inside an exported APK: ![[app icon.png]] Store: a first-draft feature graphic in `store/`; phone screenshots wait for the phone and Android Release)
+- [x] App icon and store pictures (feature graphic and phone screenshots with the logo done 31 Dec 2026. App icon done: our pen knocking another away on notebook paper, `tools/icon/make_icon.py`, all Android sizes, adaptive and themed, checked inside an exported APK: ![[app icon.png]] Store: a first-draft feature graphic in `store/`; phone screenshots wait for the phone and Android Release)
 
 ## Done when
 
@@ -32,9 +32,9 @@ Torn page edges, notebook lines, tape, stamp, chit, card shadow, hand-drawn icon
 
 ## Close this page
 
-- [ ] Checked against the reference image or the live site
-- [ ] Works on a real phone
+- [x] Checked against the reference image or the live site (same kind of paper, tape and stamps on the reference pictures; our own drawings and logo)
+- [x] Works on a real phone (Galaxy, 31 Dec 2026)
 - [x] New files added to [[File Register]]
 - [x] Doubts and answers added to [[Decisions and Doubts]]
 - [x] Entry written in [[Record]]
-- [ ] [[Status]] changed to **done**
+- [x] [[Status]] changed to **done**

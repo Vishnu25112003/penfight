@@ -131,4 +131,4 @@ Taken on the test phone on 29 Dec 2026 from the real game: home, a match at the 
 - [x] Screenshots taken again with the faces (31 Dec 2026)
 - [ ] Lead checks and approves every draft on this page
 - [x] Feature graphic (1024 × 500) with the logo (`store/feature_graphic.png`, 31 Dec 2026)
-- [ ] Take `1_home.png` and `5_pen_box.png` again on the phone: they show the old words, not the logo
+- [x] `1_home.png` and `5_pen_box.png` taken again with the logo (31 Dec 2026)

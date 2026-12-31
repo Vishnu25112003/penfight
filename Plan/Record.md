@@ -23,8 +23,8 @@ What was done, newest first. Back to [[Start Here]]. Add one entry each time a p
 - By: Claude
 - Finished: our own logo, on the home page, pen box card, tin lid and store feature graphic; Loading Screen accepted and closed
 - Files added or changed: `make_logo.py`, `logo.png`, `logo.gd`, `lid_logo.png`, `make_lid_logo.py`, `make_icon.py`, `feature_graphic.png`, two tests, plan pages
-- Tested on: all suites here, pictures at 390x844 and 1280x800. Not yet on the phone (it was being played on)
-- Left to do or known problems: install on the Galaxy; take the home and pen box store screenshots again
+- Tested on: all suites here, pictures at 390x844 and 1280x800, and the Galaxy; store screenshots taken again
+- Left to do or known problems: none for the logo
 
 ### Third phone check, 31 December 2026
 - By: Claude
