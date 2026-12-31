@@ -19,6 +19,13 @@ What was done, newest first. Back to [[Start Here]]. Add one entry each time a p
 
 ## Entries
 
+### Third phone check, 31 December 2026
+- By: Claude
+- Finished: on the Galaxy: title, certificate, Save picture, a title defence kept half way and then lost with the Needle staked, pen box filmed. Fixed: one press of Back could go two pages when the next page opened slowly (certificate to home, past the ladder); Save picture told players to look in the phone's files, where it was not: it now goes in the gallery
+- Files added or changed: `app.gd`, `certificate_screen.gd`, `test_home_screen.gd`, `test_solo_championship.gd`, plan pages
+- Tested on: Galaxy F17, and all suites here
+- Left to do or known problems: speed not measured (battery 26 %, thermal status 2). Winning the last match by hand was not played on the phone, only its result
+
 ### Second phone check, 31 December 2026
 - By: Claude
 - Finished: on the Galaxy: a whole match with the same pen twice, result, review, home menu, a switch kept after a kill, pen box, info pages, ladder, rival card, a rival's turn, start-up. Fixed: a tap on a menu switch closed the menu (from the swipe fix the same day), and the menu could open on top of "Leave the game?". Store screenshots taken again with the faces

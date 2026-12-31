@@ -73,8 +73,10 @@ func _notification(what: int) -> void:
 		var now := Time.get_ticks_msec()
 		if _last_back_ms >= 0 and now - _last_back_ms < BACK_GAP_MS:
 			return
-		_last_back_ms = now
 		go_back()
+		# Counted from when the step is done: opening a screen can take longer than the gap,
+		# and the second request waits behind it (the certificate went past the ladder, home).
+		_last_back_ms = Time.get_ticks_msec()
 	elif what == NOTIFICATION_APPLICATION_PAUSED or what == NOTIFICATION_APPLICATION_FOCUS_OUT:
 		PipelineCacheFix.trim()
 

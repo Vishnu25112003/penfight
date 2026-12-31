@@ -28,7 +28,7 @@ Also make a small closed version for the home screen corner.
 
 ## Done when
 
-- [ ] Opens smoothly on the test phone (smooth on this machine; the phone is away)
+- [x] Opens smoothly on the test phone (filmed on the Galaxy, 31 Dec 2026, warm phone: a new picture every 17 to 35 ms while the lid swings; 0.3 to 0.7 s pass before it starts, and one picture shows no tin yet)
 - [x] Matches the reference in shape and colour, with our own logo (see `Reference Images/pen box ours.png`)
 
 ![[pen box ours.png]]
@@ -36,8 +36,8 @@ Also make a small closed version for the home screen corner.
 ## Close this page
 
 - [x] Checked against the reference image or the live site (same orange tin, hinges, clasp and foam slots; our own print and drawing)
-- [ ] Works on a real phone
+- [x] Works on a real phone (Galaxy, 31 Dec 2026)
 - [x] New files added to [[File Register]]
 - [x] Doubts and answers added to [[Decisions and Doubts]]
 - [x] Entry written in [[Record]]
-- [ ] [[Status]] changed to **done**
+- [x] [[Status]] changed to **done**

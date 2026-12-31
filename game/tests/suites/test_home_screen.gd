@@ -147,6 +147,29 @@ func test_one_back_press_is_one_step() -> bool:
 	return true
 
 
+## A screen whose back() takes longer than BACK_GAP_MS, as opening the ladder can on a phone.
+class SlowScreen:
+	extends Control
+	var steps := 0
+	func back() -> void:
+		steps += 1
+		OS.delay_msec(App.BACK_GAP_MS + 60)
+
+
+func test_one_back_press_is_one_step_on_a_slow_screen() -> bool:
+	var slow := SlowScreen.new()
+	var old: Control = App.current_screen
+	App.current_screen = slow
+	App._last_back_ms = -1
+	App._notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST)
+	App._notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST)
+	t.check_eq(slow.steps, 1, "a doubled back request is one step even when the step is slow")
+	App.current_screen = old
+	App._last_back_ms = -1
+	slow.free()
+	return true
+
+
 func test_starts_on_home() -> bool:
 	var main_script: GDScript = load("res://main.gd")
 	t.check_eq(main_script.get_script_constant_map().get("FIRST_SCREEN"), &"home_screen", "the game opens on the home screen")

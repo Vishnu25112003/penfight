@@ -42,7 +42,7 @@ Eleven rivals in order, with pens at stake. **Most of this was not seen.**
 - [x] Stake choice with a clear warning (the pens in your box; "Lose, and the Gel Gundu leaves your box for good." / "The First Bench can never be lost. Lose, and only points go.")
 - [x] Win and lose results that move the pen (`SoloProgress`; the result sheet's first lines say what moved; its button says "To the ladder" or "Certificate")
 - [x] Points for each rival, kept in one data file (`game/data/solo/solo_rules.tres`: points per rival, loss share, defence share, who challenges)
-- [x] Certificate screen with a share picture (`screens/certificate.tscn`: name, date, points, the Crown; "Save picture" writes `user://certificate.png`. Sharing straight from the phone needs the Android share sheet: later, with the phone)
+- [x] Certificate screen with a share picture (`screens/certificate.tscn`: name, date, points, the Crown; "Save picture" writes `user://certificate.png` and, on a phone, puts a copy in the gallery without asking for any permission (31 Dec). Sharing straight from the phone needs the Android share sheet: later, with the phone)
 - [x] Title defence after winning (challengers from the top six; "Defend your title" on the ladder and certificate)
 
 ## Done when
@@ -54,8 +54,8 @@ Eleven rivals in order, with pens at stake. **Most of this was not seen.**
 ## Close this page
 
 - [ ] Checked against the reference image or the live site
-- [ ] Works on a real phone (28 Dec: the lead played the first rival, Lata, on the Galaxy: "works fine". Stakes beyond the First Bench, the title and the certificate still to try there)
+- [x] Works on a real phone (28 Dec: the lead played Lata on the Galaxy: "works fine". 31 Dec, with test progress put on the phone: the title is given when the app closed just after the win, the certificate, Save picture, a title defence lost with the Needle staked: pen, points and title go, the Crown and certificate stay)
 - [x] New files added to [[File Register]]
 - [x] Doubts and answers added to [[Decisions and Doubts]]
 - [x] Entry written in [[Record]]
-- [ ] [[Status]] changed to **done**
+- [ ] [[Status]] changed to **done** (waits only for the site comparison, which needs the lead's yes for a public name)

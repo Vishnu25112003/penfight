@@ -15,7 +15,7 @@ Checked in the code on 29 Dec 2026, for the answers below:
 - **Permissions:** only `VIBRATE` (the aim gives a small buzz). No internet, no location, no contacts, no camera, no storage permission.
 - **What it keeps, all on the phone only** (`user://`, Android's private app folder): the solo name the player types (`profile.json`), the names typed for local players with the drawn face and pen each one picked (`local_group.json`, checked again 31 Dec 2026), pens won (`pens.json`), solo progress and points (`solo.json`), a kept match, settings (sound, motion), the first-time tips seen, and the certificate picture when the player taps "Save picture".
 - **Nothing is sent anywhere.** No accounts, no ads, no analytics, no crash reports, no purchases.
-- Uninstalling the game deletes all of it.
+- Uninstalling the game deletes all of it, except certificate pictures: "Save picture" also puts a copy in the phone's gallery (since 31 Dec 2026), and that stays until the player deletes it.
 
 When online play comes ([[Backend]], [[Sign In]]), the privacy policy and the data safety form must be written again **before** that version is uploaded.
 
@@ -56,7 +56,7 @@ Google Play needs a privacy policy at a web address, even for a game that collec
 >
 > Pen Fighters is a game you play on your own phone. It does not collect, send or share any personal information.
 >
-> **What the game keeps on your phone.** You can type a name for yourself and for the friends who play on your phone, and pick a drawn face for each. You can leave the names empty. The game keeps those names and choices, the pens you have won, your progress and your settings in the game's own private folder on your phone. They never leave your phone, nobody else can see them, and uninstalling the game deletes them.
+> **What the game keeps on your phone.** You can type a name for yourself and for the friends who play on your phone, and pick a drawn face for each. You can leave the names empty. The game keeps those names and choices, the pens you have won, your progress and your settings in the game's own private folder on your phone. They never leave your phone, nobody else can see them, and uninstalling the game deletes them. If you tap "Save picture" on your certificate, a copy with your name on it also goes in your phone's gallery. It stays there until you delete it, and other apps you allow to see your pictures can see it.
 >
 > **What the game does not do.** It has no accounts, no ads, no in-app purchases, no analytics and no tracking. It does not use the internet. It does not ask for your location, contacts, camera, photos or microphone. The only permission it asks for is vibration, for a small buzz while you aim.
 >
@@ -97,7 +97,7 @@ Short, and only what this version needs. Not legal advice: the lead should have 
 |---|---|
 | Does your app collect or share any of the required user data types? | **No** |
 | Is all of the user data collected by your app encrypted in transit? | Not applicable (nothing is collected) |
-| Do you provide a way for users to request that their data is deleted? | Not applicable; uninstalling deletes everything kept on the phone |
+| Do you provide a way for users to request that their data is deleted? | Not applicable; uninstalling deletes everything the game keeps; a certificate picture saved to the gallery is the player's own to delete |
 
 Google counts data as "collected" only when it leaves the phone, so the names kept on the phone are not "collected".
 

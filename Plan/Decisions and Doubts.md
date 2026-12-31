@@ -49,6 +49,7 @@ Back to [[Start Here]]. When a question is answered, write the answer and date h
 | A solo match is kept in its own file (never in place of a local match); left half way it waits on the ladder to carry on or give up (a loss); a match never kept is called off. No replaying a round in solo | 28 December 2026 |
 | Points per rival live in one file (`data/solo/solo_rules.tres`), no longer in each rival's file; Backbench Babu pays 35 so each rival pays more than the one before | 28 December 2026 |
 | The certificate's Save picture writes a PNG on the phone; sharing straight from it waits for the Android share sheet | 28 December 2026 |
+| Save picture also puts a copy in the phone's gallery (Android's MediaStore, no permission), because players cannot open the game's own folder. The copy stays after the game is uninstalled, and the privacy text says so | 31 December 2026 |
 | The solo name stays on the phone and nobody else sees it until online play exists; the sheet says so. Changing a name once, and names on a board, come with [[Sign In]] and [[Backend]] | 28 December 2026 |
 | Names: 2 to 16 characters, letters of any script (Tamil, Hindi and others), numbers, spaces and . _ -, at least one letter, no links, no rude words (a short list of our own in English and Indian languages written in English letters) | 28 December 2026 |
 | Until the ladder page exists, I'M IN goes straight to a match against the first rival, the player opening | 28 December 2026 |
