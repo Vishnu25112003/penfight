@@ -32,14 +32,14 @@ The site has 14 school-uniform faces. An empty name becomes "Player 3".
 
 ## Done when
 
-- [ ] Names in Tamil, Hindi and English display correctly (they do on this machine; the phone uses its own fonts for Tamil and Hindi, so check there)
-- [ ] The keyboard never covers the field or the main button
+- [x] Names in Tamil, Hindi and English display correctly (Galaxy, 31 Dec 2026, on the card, the desk, the chalkboard and the banner)
+- [x] The keyboard never covers the field or the main button
 
 ## Close this page
 
 - [x] Checked against the reference image or the live site (same layout; our words, no stripes behind the portrait, two faces so far)
-- [ ] Works on a real phone (installed on the Galaxy with [[Local Players]], 31 Dec 2026; the lead tries it)
+- [x] Works on a real phone (Galaxy, 31 Dec 2026)
 - [x] New files added to [[File Register]]
 - [x] Doubts and answers added to [[Decisions and Doubts]]
 - [x] Entry written in [[Record]]
-- [ ] [[Status]] changed to **done** (now **review**: phone check)
+- [x] [[Status]] changed to **done**

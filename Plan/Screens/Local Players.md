@@ -43,8 +43,8 @@ Ours (31 Dec 2026):
 ## Close this page
 
 - [x] Checked against the reference image or the live site
-- [ ] Works on a real phone (installed on the Galaxy, 31 Dec 2026; the lead tries it)
+- [x] Works on a real phone (Galaxy, 31 Dec 2026)
 - [x] New files added to [[File Register]]
 - [x] Doubts and answers added to [[Decisions and Doubts]]
 - [x] Entry written in [[Record]]
-- [ ] [[Status]] changed to **done** (now **review**: phone check)
+- [x] [[Status]] changed to **done**

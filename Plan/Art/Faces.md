@@ -33,9 +33,9 @@ Mix genders, skin tones and hair. If an AI image tool is used, check its licence
 
 ## Close this page
 
-- [ ] Checked against the reference image or the live site
-- [ ] Works on a real phone
+- [x] Checked against the reference image or the live site
+- [x] Works on a real phone
 - [x] New files added to [[File Register]]
 - [x] Doubts and answers added to [[Decisions and Doubts]]
 - [x] Entry written in [[Record]]
-- [ ] [[Status]] changed to **done**
+- [x] [[Status]] changed to **done**

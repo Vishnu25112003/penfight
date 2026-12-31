@@ -22,7 +22,7 @@ Write all text ourselves.
 
 - [x] How to Play: 4 picture cards (goal, flick, turns, out). Pictures drawn in code; Next and Back, swipe, arrow keys; the last card says "Let's play" and opens Local. Linked from the home screen's footer
 - [x] Credits screen from CREDITS.md (each font with source and licence, "licence ›" shows the full text; `CREDITS.md` and the font licences are added to the export so they ship)
-- [ ] Lead supplies terms, privacy policy and support address
+- [ ] Lead approves the terms and privacy policy (both drafted on [[Store Listing]]) and supplies a support address
 - [ ] Links to those pages (ready to add: the home menu shows `privacy` and `support` rows once they have somewhere to go)
 
 ## Done when

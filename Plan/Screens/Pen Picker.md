@@ -32,7 +32,7 @@ The site offers 6 pens in local play. Two players may choose the same pen, and c
 ## Done when
 
 - [x] A new pen file appears in the grid with no code change
-- [ ] Two identical pens are easy to tell apart during a match (the bands are in the players' colours, but small, and dark blue on the First Bench is close to its own blue; judge on the phone, and widen the bands in `blender/build_pens.py` if needed)
+- [x] Two identical pens are easy to tell apart during a match (31 Dec 2026: the bands were too small on the Galaxy, so shared pens get a wide sleeve in the player's colour)
 
 ## Close this page
 
@@ -41,4 +41,4 @@ The site offers 6 pens in local play. Two players may choose the same pen, and c
 - [x] New files added to [[File Register]]
 - [x] Doubts and answers added to [[Decisions and Doubts]]
 - [x] Entry written in [[Record]]
-- [ ] [[Status]] changed to **done** (now **review**: phone check and the bands)
+- [ ] [[Status]] changed to **done** (now **review**: see the sleeves on the phone)
