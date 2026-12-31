@@ -121,6 +121,10 @@ For looking at only. Never copy these into the game.
 | `game/tests/shot_sim.gd` | random shots with pass-through and rest checks | [[Pen Physics]] | Claude | 25 Dec 2026 |
 | `game/tests/pen_stress.gd` | the 1,000-shot test | [[Pen Physics]] | Claude | 25 Dec 2026 |
 | `game/tests/tools/measure_pens.gd` | prints slide, turn and rest time for each pen | [[Pen Physics]] | Claude | 25 Dec 2026 |
+| `game/screens/pen_picker_screen.gd`, `pen_picker.tscn` | everybody's pens, and the pens for one player | [[Pen Picker]] | Claude | 31 Dec 2026 |
+| `game/screens/card_screen.gd` | the white card in the darkened room, shared by the local set-up pages | [[Local Players]] | Claude | 31 Dec 2026 |
+| `game/ui/pen_tile.gd` | a pen as a button, with weight, grip and slide | [[Pen Picker]] | Claude | 31 Dec 2026 |
+| `game/tests/suites/test_pen_picker.gd` | pens from the files, remembered pens, picking, sizes | [[Pen Picker]] | Claude | 31 Dec 2026 |
 | `game/screens/local_players_screen.gd`, `local_players.tscn` | who is playing: seats, add, change, take off | [[Local Players]] | Claude | 31 Dec 2026 |
 | `game/match/local_group.gd` | the remembered group, and the match it plays | [[Local Players]] | Claude | 31 Dec 2026 |
 | `game/ui/player_tile.gd` | a portrait as a button, and the dashed add card | [[Local Players]] | Claude | 31 Dec 2026 |

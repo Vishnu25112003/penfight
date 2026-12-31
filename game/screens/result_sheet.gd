@@ -3,7 +3,7 @@ extends Control
 ## The torn paper sheet that slides up after a match (Plan/Screens/Result Screen.md):
 ## a badge with one line on the left; the players and their rounds on the right, then
 ## one square per round in the colour of whoever took it with its flick count under it;
-## links (change pens, change players, leave the desk) and the Match Review and red
+## links (change pens, change players, leave the desk; only the last after a solo match) and the Match Review and red
 ## Rematch buttons. The winner's name over the desk is the match-won moment above it.
 
 signal rematch_pressed
@@ -100,7 +100,7 @@ func build(desk: MatchDesk, width: float, screen_height := 2340.0) -> void:
 		link_box.add_theme_constant_override("h_separation", 36)
 	link_box.name = "Links"
 	for l in LINKS:
-		if not App.has_screen(l[1]):
+		if not App.has_screen(l[1]) or desk.setup.solo and l[1] != &"home_screen":
 			continue
 		var b := LinkButton.new()
 		b.focus_mode = Control.FOCUS_ALL   # links only take focus for screen readers by default

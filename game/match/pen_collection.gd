@@ -108,6 +108,30 @@ static func remove(pen_id: StringName) -> bool:
 	return true
 
 
+## Every pen there is, from the files in data/pens, the box's pens first: a new file shows
+## up with no code change. (ResourceLoader lists them in the exported game too.)
+static func all_pens() -> Array[StringName]:
+	var out: Array[StringName] = []
+	var found := {}
+	for f in ResourceLoader.list_directory("res://data/pens/"):
+		if f.ends_with(".tres"):
+			found[StringName(f.get_basename())] = true
+	for id in ORDER:
+		if found.erase(id):
+			out.append(id)
+	var rest := found.keys()
+	rest.sort_custom(func(a: StringName, b: StringName) -> bool: return String(a) < String(b))
+	for id: StringName in rest:
+		out.append(id)
+	return out
+
+
+## The pens on offer in a local match: everybody may use every pen, except that the prize
+## pen has to be won first.
+static func local_pens() -> Array[StringName]:
+	return all_pens().filter(func(id: StringName) -> bool: return id != PRIZE or owns(PRIZE))
+
+
 static func pen_data(pen_id: StringName) -> PenData:
 	return load("res://data/pens/%s.tres" % pen_id) as PenData
 

@@ -112,12 +112,12 @@ func test_add_change_remove_and_start() -> bool:
 	s.player_card.face_buttons[0].button_pressed = true
 	s.player_card.accept()
 	App.next_match = null
-	if App.has_screen(LocalPlayersScreen.PICKER):
-		return true
-	LocalPlayersScreen.match_screen = &"empty_screen"
 	s.start_button.pressed.emit()
-	LocalPlayersScreen.match_screen = &"match_desk"
-	t.check_eq(App.current_screen_name, &"empty_screen", "the red button starts the match")
+	t.check(App.current_screen is PenPickerScreen and App.next_match == null, "the red button goes on to the pens")
+	PenPickerScreen.match_screen = &"empty_screen"
+	(App.current_screen as PenPickerScreen).start_button.pressed.emit()
+	PenPickerScreen.match_screen = &"match_desk"
+	t.check_eq(App.current_screen_name, &"empty_screen", "and from there the match starts")
 	var m: Dictionary = load("res://tests/suites/test_full_match.gd").new().make_desk(t, App.next_match)
 	App.next_match = null
 	var desk: MatchDeskScreen = m.screen

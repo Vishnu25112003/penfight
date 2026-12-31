@@ -19,6 +19,14 @@ What was done, newest first. Back to [[Start Here]]. Add one entry each time a p
 
 ## Entries
 
+### Pen Picker built, 31 December 2026
+- By: Claude
+- Finished: from "Who's at the desk?" to everybody's pens, then the match. Six pens with weight, grip and slide bars; two players may take the same one; each player's pen is remembered. Fixed: after a solo match the result and review pages showed "change players", which led out of solo
+- Files added or changed: `pen_picker_screen.gd`, `card_screen.gd`, `pen_tile.gd`, `local_group.gd`, `pen_collection.gd`, `pen_data.gd`, `result_sheet.gd`, `match_review.gd`, tests, Pen Picker, Status
+- Tested on: this Linux machine (1,998 checks pass)
+- Compared with reference: yes, differences: our words, bars on each pen, the pens go four to a row on a wide screen
+- Left to do or known problems: the phone check; the coloured bands are small when two players have the same pen
+
 ### Local Players built, 31 December 2026
 - By: Claude
 - Finished: Local opens "Who's at the desk?": 2 to 6 players with names and faces, remembered next time. Faces show on the desk, pause card, result and review. "Change players" is on the pause card and the result sheet

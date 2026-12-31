@@ -1,19 +1,12 @@
 class_name LocalPlayersScreen
-extends Control
+extends CardScreen
 ## Local Players (Plan/Screens/Local Players.md): who is round the phone, 2 to 6 people. Tap
 ## a portrait to change the name or face, or the dashed card to add somebody (PlayerCard).
-## The group is remembered (LocalGroup). The red button goes to Pen Picker once that is
-## built; until then it starts the match with the pens handed out.
+## The group is remembered (LocalGroup). The red button goes on to Pen Picker.
 
-const EDGE := 28.0
 const GAP := 24.0
 const TILE := Vector2(244, 292)
-const PICKER := &"pen_picker"
 
-## The tests start the match on an empty screen.
-static var match_screen := &"match_desk"
-
-var card: PanelContainer
 var grid: GridContainer
 var count_label: Label
 var tiles: Array[PlayerTile] = []
@@ -23,32 +16,17 @@ var new_link: LinkButton
 var back_link: LinkButton
 var player_card: PlayerCard = null
 
-var _age := 0.0
 var _hint: Label
 
 
 func _ready() -> void:
-	theme = load("res://ui/theme.tres")
-	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	var dim := ColorRect.new()
-	dim.name = "Dim"
-	dim.color = Color(0.05, 0.04, 0.03, 0.5)
-	dim.mouse_filter = Control.MOUSE_FILTER_STOP
-	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	add_child(dim)
-	card = PanelContainer.new()
-	card.name = "Card"
-	card.theme_type_variation = &"Card"
-	add_child(card)
-	var box := VBoxContainer.new()
-	box.add_theme_constant_override("separation", 22)
-	card.add_child(box)
+	var box := start_card()
 	var top := HBoxContainer.new()
 	box.add_child(top)
-	var kicker := _caps("one phone")
+	var kicker := caps("one phone")
 	kicker.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	top.add_child(kicker)
-	count_label = _caps("")
+	count_label = caps("")
 	count_label.name = "Count"
 	top.add_child(count_label)
 	var heading := Label.new()
@@ -71,28 +49,22 @@ func _ready() -> void:
 	start_button = PaperButton.new()
 	start_button.name = "Start"
 	start_button.kind = PaperButton.Kind.MAIN
-	start_button.text = "Pick the pens" if App.has_screen(PICKER) else "Start the match"
+	start_button.text = "Pick the pens"
 	start_button.pressed.connect(start)
 	box.add_child(start_button)
 	var links := HBoxContainer.new()
 	links.alignment = BoxContainer.ALIGNMENT_CENTER
 	links.add_theme_constant_override("separation", 80)
 	box.add_child(links)
-	new_link = _link("new players", _new_players)
+	new_link = link("new players", _new_players)
 	new_link.name = "NewLink"
 	links.add_child(new_link)
-	back_link = _link("back", back)
+	back_link = link("back", back)
 	back_link.name = "BackLink"
 	links.add_child(back_link)
 	_show_group()
-	resized.connect(_layout)
-	card.minimum_size_changed.connect(_layout)
 	Motion.pop_in(card)
 	start_button.grab_focus.call_deferred()
-
-
-func _process(delta: float) -> void:
-	_age += delta
 
 
 ## Still once the card is in (App.STILL_FPS); typing on the player card wants every frame.
@@ -101,12 +73,7 @@ func is_still() -> bool:
 
 
 func start() -> void:
-	App.next_match = LocalGroup.to_setup()
-	if App.has_screen(PICKER):
-		App.show_screen(PICKER)
-		return
-	MatchSave.clear()                 # a new match really starts now
-	App.show_screen(match_screen)
+	App.show_screen(&"pen_picker")
 
 
 ## The player card first, then home.
@@ -182,30 +149,7 @@ func _show_group() -> void:
 
 ## Three seats a row on an upright screen, all in one row on a wide one.
 func _layout() -> void:
-	var insets := ScreenFit.safe_insets(get_window())
-	var room := Rect2(insets.x, insets.y, size.x - insets.x - insets.z, size.y - insets.y - insets.w).grow(-EDGE)
-	var seats := grid.get_child_count()
-	grid.columns = seats if size.x > size.y else 3
+	grid.columns = grid.get_child_count() if size.x > size.y else 3
 	for c in grid.get_children():
 		(c as Control).custom_minimum_size = TILE
-	var need := card.get_combined_minimum_size()
-	card.size = Vector2(minf(maxf(need.x, 860.0), room.size.x), need.y)
-	card.position = room.position + ((room.size - card.size) * 0.5).max(Vector2.ZERO)
-
-
-func _link(text: String, action: Callable) -> LinkButton:
-	var l := LinkButton.new()
-	l.text = text
-	l.focus_mode = Control.FOCUS_ALL   # links only take focus for screen readers by default
-	l.underline = LinkButton.UNDERLINE_MODE_ALWAYS
-	l.pressed.connect(action)
-	return l
-
-
-func _caps(text: String) -> Label:
-	var l := Label.new()
-	l.theme_type_variation = &"TinyCapsLabel"
-	l.uppercase = true
-	l.text = text
-	l.add_theme_color_override("font_color", Palette.INK_SOFT)
-	return l
+	super._layout()

@@ -47,4 +47,4 @@ Ours (31 Dec 2026):
 - [x] New files added to [[File Register]]
 - [x] Doubts and answers added to [[Decisions and Doubts]]
 - [x] Entry written in [[Record]]
-- [ ] [[Status]] changed to **done** (now **review**: phone check, and "Choose your pens" once [[Pen Picker]] exists)
+- [ ] [[Status]] changed to **done** (now **review**: phone check)

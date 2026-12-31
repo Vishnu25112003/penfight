@@ -107,7 +107,7 @@ func build(desk: MatchDesk, width: float, screen_height := 2340.0) -> void:
 	link_box.name = "Links"
 	link_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	for l in ResultSheet.LINKS:
-		if not App.has_screen(l[1]):
+		if not App.has_screen(l[1]) or setup.solo and l[1] != &"home_screen":
 			continue
 		var b := LinkButton.new()
 		b.focus_mode = Control.FOCUS_ALL   # links only take focus for screen readers by default

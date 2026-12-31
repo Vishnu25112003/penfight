@@ -13,7 +13,7 @@ const SIZES := {
 	"tablet on its side": Vector2i(2560, 1600),
 	"phone on its side": Vector2i(2340, 1080),
 }
-const SCREENS: Array[StringName] = [&"home_screen", &"local_players", &"solo_entry", &"solo_ladder", &"pen_box", &"certificate", &"how_to_play", &"credits"]
+const SCREENS: Array[StringName] = [&"home_screen", &"local_players", &"pen_picker", &"solo_entry", &"solo_ladder", &"pen_box", &"certificate", &"how_to_play", &"credits"]
 
 
 func _inside_scroll(c: Control, root: Control) -> bool:

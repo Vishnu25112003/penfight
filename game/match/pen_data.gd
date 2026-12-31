@@ -32,6 +32,23 @@ enum Shape { CAPSULE, TRIANGLE, BIG_CAP }
 ## clip and the small bumps that stop a real pen rolling, which the engine lacks.
 @export_range(0.0, 60.0, 0.1) var roll_damp: float = 20.0
 
+
+
+## The three bars on Pen Picker, 0 to 1. The ends of the scales leave room for pens lighter,
+## heavier or more slippery than today's. Slide is what a flick gives: the push grows with
+## the square root of the mass (PenPhysics), so the way slid goes with 1 / (mass x friction).
+func weight_bar() -> float:
+	return clampf(inverse_lerp(0.5, 1.8, mass), 0.05, 1.0)
+
+
+func grip_bar() -> float:
+	return clampf(inverse_lerp(0.15, 0.6, friction), 0.05, 1.0)
+
+
+func slide_bar() -> float:
+	return clampf(log(1.0 / maxf(mass * friction, 0.01) / 1.4) / log(6.0 / 1.4), 0.05, 1.0)
+
+
 @export_group("Look")
 ## The pen's model from blender/build_pens.py (res://art/pens/<id>.glb). Without one,
 ## the pen is drawn with plain placeholder shapes in body_color and cap_color.

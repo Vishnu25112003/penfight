@@ -22,23 +22,23 @@ The site offers 6 pens in local play. Two players may choose the same pen, and c
 
 ## To-do
 
-- [ ] Build the overview card
-- [ ] Name the screen `screens/pen_picker.tscn`: the [[Result Screen]] link appears by itself once it exists
-- [ ] Build the pen grid from the files in data/pens
-- [ ] Show weight, grip and slide as three small bars (our addition)
-- [ ] Give each player's pen coloured bands on the desk
-- [ ] Remember each player's last pen
+- [x] Build the overview card
+- [x] Name the screen `screens/pen_picker.tscn`: the [[Result Screen]] link appears by itself once it exists
+- [x] Build the pen grid from the files in data/pens (six pens; the prize pen joins once it is won)
+- [x] Show weight, grip and slide as three small bars (our addition)
+- [x] Give each player's pen coloured bands on the desk
+- [x] Remember each player's last pen
 
 ## Done when
 
-- [ ] A new pen file appears in the grid with no code change
-- [ ] Two identical pens are easy to tell apart during a match
+- [x] A new pen file appears in the grid with no code change
+- [ ] Two identical pens are easy to tell apart during a match (the bands are in the players' colours, but small, and dark blue on the First Bench is close to its own blue; judge on the phone, and widen the bands in `blender/build_pens.py` if needed)
 
 ## Close this page
 
-- [ ] Checked against the reference image or the live site
+- [x] Checked against the reference image or the live site
 - [ ] Works on a real phone
-- [ ] New files added to [[File Register]]
-- [ ] Doubts and answers added to [[Decisions and Doubts]]
-- [ ] Entry written in [[Record]]
-- [ ] [[Status]] changed to **done**
+- [x] New files added to [[File Register]]
+- [x] Doubts and answers added to [[Decisions and Doubts]]
+- [x] Entry written in [[Record]]
+- [ ] [[Status]] changed to **done** (now **review**: phone check and the bands)
