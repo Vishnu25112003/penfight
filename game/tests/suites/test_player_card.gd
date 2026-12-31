@@ -32,6 +32,9 @@ func test_names_are_cut_by_letters() -> bool:
 	t.check_eq(NameCheck.shorten(""), "", "empty stays empty")
 	t.check_eq(NameCheck.shorten(TAMIL), TAMIL, "a Tamil name of 13 characters but fewer letters stays whole")
 	t.check_eq(NameCheck.shorten(HINDI), HINDI, "a Hindi name stays whole")
+	t.check_eq(NameCheck.letter_ends("காகி").size(), 2, "a vowel sign is part of its letter")
+	t.check_eq(NameCheck.letter_ends(TAMIL).size(), 7, "the Tamil name is 7 letters")
+	t.check(not FileAccess.get_file_as_string("res://match/name_check.gd").contains("TextServerManager"), "letters are counted without the text server, which lacks its data on phones")
 	var long := NameCheck.shorten("கா".repeat(20))
 	t.check_eq(long, "கா".repeat(12), "a long Tamil name is cut between letters")
 	for n in [TAMIL.repeat(4), HINDI.repeat(5), "x".repeat(99)]:
@@ -86,6 +89,23 @@ func test_change_a_player() -> bool:
 	t.check_eq(c.name_field.text, "", "a default name is not something to delete first")
 	t.check_eq(c.face_id, &"", "a face that is gone falls back to the silhouette")
 	c.get_parent().free()
+	return true
+
+
+func test_all_faces_can_be_reached() -> bool:
+	for w: String in WINDOWS:
+		var c := await _open(WINDOWS[w])
+		t.check(c.face_strip is TouchScroll and c.face_buttons.all(func(b: FaceButton) -> bool: return b.mouse_filter == Control.MOUSE_FILTER_PASS), "%s: a swipe on a face moves the strip" % w)
+		var view := c.face_strip.get_global_rect()
+		var cut := c.face_buttons.filter(func(b: FaceButton) -> bool:
+			var r := b.get_global_rect()
+			return r.position.x < view.end.x - 30 and r.end.x > view.end.x + 30)
+		t.check_eq(cut.size(), 1, "%s: a half face at the edge shows there are more" % w)
+		c.face_strip.scroll_horizontal = 99999
+		await t.process_frame
+		await t.process_frame
+		t.check(view.grow(1).encloses(c.face_buttons[-1].get_global_rect()), "%s: the last face comes into view" % w)
+		c.get_parent().free()
 	return true
 
 

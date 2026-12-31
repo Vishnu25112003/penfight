@@ -107,7 +107,7 @@ func _ready() -> void:
 	faces.add_theme_constant_override("separation", 10)
 	box.add_child(faces)
 	faces.add_child(_caps("pick a face"))
-	face_strip = ScrollContainer.new()
+	face_strip = TouchScroll.new()
 	face_strip.name = "FaceStrip"
 	face_strip.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	face_strip.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER

@@ -19,6 +19,13 @@ What was done, newest first. Back to [[Start Here]]. Add one entry each time a p
 
 ## Entries
 
+### Phone check of Local Players, Player Card, Pen Picker and Faces, 31 December 2026
+- By: Claude
+- Finished: checked on the Galaxy and fixed three things. (1) The face strip could not be swiped, so only 4 of 12 faces could be picked: every scrolling list is now a `TouchScroll`, and half a fifth face shows there are more. (2) Tamil and Hindi vowel signs were counted as letters on the phone only, because the text server's data is not in the build: `NameCheck` counts letters itself. (3) Two players with the same pen could not be told apart: they now get a wide sleeve in their colour (looks only)
+- Files added or changed: `game/ui/touch_scroll.gd`, `face_button.gd`, `name_check.gd`, `pen.gd`, `match_desk.gd`, the scrolling screens, tests
+- Tested on: Galaxy F17: the ladder, all 12 faces, the keyboard, a Tamil and a Hindi name, OUT stamp and moods, a kept match after a reinstall. All suites here
+- Left to do or known problems: the sleeves and the result page's happy and upset faces were only seen on this machine; another game was being tested on the phone at the same time
+
 ### Faces in the game, 31 December 2026
 - By: Codex (drawing), Claude (game)
 - Finished: 12 player faces and 11 rival faces, each normal, happy and upset. Rivals show their own face on the ladder, the rival card, the desk, the pause card, the result and the review. The winner looks happy and the others upset

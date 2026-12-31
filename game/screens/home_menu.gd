@@ -40,7 +40,7 @@ func _ready() -> void:
 	panel.name = "Panel"
 	add_child(panel)
 	# Short screens (landscape): the list scrolls inside the paper.
-	scroll = ScrollContainer.new()
+	scroll = TouchScroll.new()
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	panel.add_child(scroll)
 	box = VBoxContainer.new()

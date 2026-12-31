@@ -231,6 +231,7 @@ For looking at only. Never copy these into the game.
 | `tools/faces/make_faces.py` | draws the silhouette; also the old style test, which the lead turned down (preview only) | [[Faces]] | Claude | 28 Dec 2026 |
 | `game/art/faces/player_01` to `player_12`, and one per rival id, each `_normal`, `_happy`, `_upset` `.png` | the 23 cut-paper faces in 3 moods (69 pictures); they replaced the two style-test faces | [[Faces]] | Codex | 31 Dec 2026 |
 | `tools/faces/style_options/` | the three styles the lead chose from (A cut paper, B ink doodle, C pixel), `draw.py`, and `cut_paper/` with the full set and its script `roster.py` | [[Faces]] | Codex | 31 Dec 2026 |
+| `game/ui/touch_scroll.gd` | TouchScroll: a scrolling list a finger can swipe from anywhere, also from on top of a button; use it instead of ScrollContainer | [[Player Card]] | Claude | 31 Dec 2026 |
 | `game/tests/suites/test_faces.gd` | every face in every mood, rivals' own faces, moods on the desk and at the end | [[Faces]] | Claude | 31 Dec 2026 |
 | `game/art/faces/silhouette.png` | no-face silhouette with a question mark, tinted per player | [[Faces]] | Claude | 28 Dec 2026 |
 | `Plan/Reference Images/faces style test.png` | the style test sheet for the lead (expressions, 60 px, silhouette) | [[Faces]] | Claude | 28 Dec 2026 |

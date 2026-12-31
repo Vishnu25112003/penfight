@@ -3,7 +3,7 @@ extends Button
 ## One face in the "pick a face" strip (Plan/Screens/Player Card.md). The chosen one has a
 ## thick edge in the player's colour and a tick, so it does not depend on colour alone.
 
-const SIDE := 176.0
+const SIDE := 156.0                      # four and a half fit the card: the half shows there are more
 const BACK := Color("#CFE0DF")          # pale blue-green paper: every skin and hair colour shows on it
 
 var face_id: StringName

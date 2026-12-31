@@ -40,6 +40,15 @@ func _off_screen(screen: Control, vp: SubViewport) -> Array[String]:
 	return out
 
 
+## Things inside a list that would swallow a swipe.
+func _swipe_stoppers(scroll: Node) -> Array[String]:
+	var out: Array[String] = []
+	for c: Control in scroll.find_children("*", "Control", true, false):
+		if c.mouse_filter == Control.MOUSE_FILTER_STOP and not (c is LineEdit or c is Range or c is ScrollContainer):
+			out.append(String(scroll.get_path_to(c)))
+	return out
+
+
 ## The certificate only opens for a champion: win all eleven (on paper) first.
 func _become_champion() -> void:
 	SaveFile.remove(PenCollection.path)
@@ -77,6 +86,9 @@ func test_every_screen_fits_every_size() -> bool:
 			var off := _off_screen(screen, vp)
 			t.check(off.is_empty(), "%s on a %s: everything on screen%s" % [screen_name, size_name, "" if off.is_empty() else " (off: %s)" % ", ".join(off.slice(0, 3))])
 			t.check(vp.gui_get_focus_owner() != null, "%s on a %s: something has the keyboard focus" % [screen_name, size_name])
+			for s in screen.find_children("*", "ScrollContainer", true, false):
+				var stuck := _swipe_stoppers(s)
+				t.check(s is TouchScroll and stuck.is_empty(), "%s on a %s: a swipe scrolls from anywhere%s" % [screen_name, size_name, "" if stuck.is_empty() else " (stopped by %s)" % ", ".join(stuck.slice(0, 3))])
 			vp.free()
 	_clean_up()
 	return true

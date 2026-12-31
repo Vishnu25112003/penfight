@@ -117,3 +117,26 @@ func test_phones_hold_60_fps() -> bool:
 	t.check(ProjectSettings.get_setting("application/run/max_fps.mobile", 0) == 60, "phones are capped at 60 fps")
 	t.check(ProjectSettings.get_setting("display/window/frame_pacing/android/swappy_mode", 2) == 0, "frame pacing keeps to the cap")
 	return true
+
+
+func test_players_with_the_same_pen_get_sleeves() -> bool:
+	var h: RefCounted = load("res://tests/suites/test_match_desk.gd").new()
+	h.set("t", t)
+	var m: Dictionary = h._make(3, 0)
+	t.check((m.desk as MatchDesk).pens.all(func(p: Pen) -> bool: return not p.sleeved), "different pens: no sleeves")
+	m.vp.free()
+	for id in PenCollection.all_pens():
+		var pen: Pen = load("res://match/pen.tscn").instantiate()
+		pen.data = PenCollection.pen_data(id)
+		t.root.add_child(pen)
+		var shapes := pen.find_children("*", "CollisionShape3D", true, false).size()
+		var weight := pen.mass
+		pen.sleeved = true
+		pen.band_color = Palette.TEAM_RED
+		var sleeve := pen.get_node_or_null("Sleeve") as MeshInstance3D
+		t.check(sleeve != null and (sleeve.material_override as StandardMaterial3D).albedo_color == Palette.TEAM_RED, "%s: a sleeve in the player's colour" % id)
+		t.check(pen.find_children("*", "CollisionShape3D", true, false).size() == shapes and pen.mass == weight, "%s: the sleeve changes nothing in the physics" % id)
+		pen.apply_data()
+		t.check(pen.find_children("Sleeve*", "MeshInstance3D", true, false).size() == 1, "%s: one sleeve after a rebuild" % id)
+		pen.free()
+	return true

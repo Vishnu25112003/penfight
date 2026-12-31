@@ -92,6 +92,7 @@ func begin(the_world: Node3D, the_aim: FlickAim, the_setup: MatchSetup, saved :=
 		pen.data = setup.pen_data(p)
 		_pens_root.add_child(pen)
 		pen.band_color = setup.colors[p]
+		pen.sleeved = setup.pen_ids.count(setup.pen_ids[p]) > 1
 		pens.append(pen)
 
 	for p in setup.player_count():
