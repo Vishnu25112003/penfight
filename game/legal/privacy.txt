@@ -1,0 +1,14 @@
+**Pen Fighters: privacy policy**
+Last updated: (date of publishing)
+
+Pen Fighters is a game you play on your own phone. It does not collect, send or share any personal information.
+
+**What the game keeps on your phone.** You can type a name for yourself and for the friends who play on your phone, and pick a drawn face for each. You can leave the names empty. The game keeps those names and choices, the pens you have won, your progress and your settings in the game's own private folder on your phone. They never leave your phone, nobody else can see them, and uninstalling the game deletes them. If you tap "Save picture" on your certificate, a copy with your name on it also goes in your phone's gallery. It stays there until you delete it, and other apps you allow to see your pictures can see it.
+
+**What the game does not do.** It has no accounts, no ads, no in-app purchases, no analytics and no tracking. It does not use the internet. It does not ask for your location, contacts, camera, photos or microphone. The only permission it asks for is vibration, for a small buzz while you aim.
+
+**Children.** The game is made for players of all ages, including children. Because it collects nothing, it collects nothing from children either.
+
+**Changes.** If a later version adds online play, this policy will say what that version collects, and the change will be shown before you use it.
+
+**Contact.** (support address)

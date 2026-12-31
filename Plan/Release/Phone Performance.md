@@ -68,7 +68,9 @@ These are our targets, not measurements from the site.
 
 ## Done when
 
-- [ ] All three targets are met on the named phone (28 Dec 2026: download 48.2 MB is met; start 4.0 to 4.3 s to the home screen is at the 4 s line, the first start after install 14.5 s; play averages 58.5 fps with about 2 % of frames slow, close to 60 but not every frame)
+- [ ] Vivo V2355 (30 Dec 2026): self-play runs at 37 to 40 fps, about 100 slow frames in each 5 s, graphics time 22 to 25 ms (60 fps needs under 16.7). The phone was hot and charging (skin 42 °C, thermal status 2). Same result with the room before and after the 30 Dec changes. Measure again with the phone cool and not charging before changing anything
+- [ ] (Speed on the Galaxy accepted for the first release, 31 Dec 2026: Claude's suggestion, taken when the lead said to continue; the Vivo is still to measure cool) All three targets are met on the named phone (28 Dec 2026: download 48.2 MB is met; start 4.0 to 4.3 s to the home screen is at the 4 s line, the first start after install 14.5 s; play averages 58.5 fps with about 2 % of frames slow, close to 60 but not every frame)
+  - **31 Dec 2026, Galaxy, debug build with faces and logo,** cool (battery 33.7 °C, thermal status 0) and not charging, battery 20 %: start 5.4, 4.1 and 4.1 s; 5 minutes of self-play, 58 windows of 5 s: **57.4 fps on average, about 4 % of frames slow** (2.7 % on 29 Dec), 47 windows at 56 fps or more, 4 under 50 (lowest 40), slowest frame 68 ms; chip 39.3 to 40.5 °C, thermal status 0 all the time. So 60 fps and the 4 s start are close but **not met**. Suggested: accept for the first release; the next thing to try is 120 physics steps, which the lead must feel first
 - [x] No heat warning after 20 minutes of play (29 Dec 2026, 10:32 to 10:52, on the Galaxy from a cool start, with the self-play flicking at full strength: **thermal status 0 for all 20 minutes**, chip 39.6 to 42.4 °C, skin 36.7 to 38.0 °C; 56 to 60 fps in nearly every 5-second window, 2.7 % of frames slow; 7 whole matches. Earlier runs on 28 Dec flicked too weakly or started warm)
 
 ## Close this page

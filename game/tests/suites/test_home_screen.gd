@@ -39,11 +39,12 @@ func test_rows_and_words() -> bool:
 		texts.append((l as Label).text.to_upper())
 	for theirs in ["PICK YOUR FIGHT", "PLAY WITH PEOPLE", "PEN FIGHT\n", "GET THE APP"]:
 		t.check(not theirs.strip_edges() in texts, "not the site's words: %s" % theirs.strip_edges())
-	t.check(HomeScreen.HEADING in texts and HomeScreen.GAME_NAME in texts, "our heading and our game's name")
+	var logo := screen.find_child("Logo", true, false).get_node_or_null("Picture") as TextureRect
+	t.check(HomeScreen.HEADING in texts and logo != null and logo.accessibility_name == HomeScreen.GAME_NAME, "our heading and our game's logo")
 	var local := screen.rows[&"local"] as HomeScreen.HomeRow
 	t.check_eq(local.action_label.text, "play  →", "no kept match: play")
 	t.check(not local.kept_label.visible, "no kept match line")
-	t.check_eq(HomeScreen.local_target(), &"match_desk", "Local opens a new match while there is no player list")
+	t.check_eq(HomeScreen.local_target(), &"local_players", "Local asks who is playing")
 	t.check(screen.dim.mouse_filter == Control.MOUSE_FILTER_STOP and screen.dim.color.a > 0.3, "the room is darkened and cannot be touched")
 	m.vp.free()
 	return true
@@ -144,6 +145,29 @@ func test_one_back_press_is_one_step() -> bool:
 	App.current_screen = old
 	App._last_back_ms = -1
 	m.vp.free()
+	return true
+
+
+## A screen whose back() takes longer than BACK_GAP_MS, as opening the ladder can on a phone.
+class SlowScreen:
+	extends Control
+	var steps := 0
+	func back() -> void:
+		steps += 1
+		OS.delay_msec(App.BACK_GAP_MS + 60)
+
+
+func test_one_back_press_is_one_step_on_a_slow_screen() -> bool:
+	var slow := SlowScreen.new()
+	var old: Control = App.current_screen
+	App.current_screen = slow
+	App._last_back_ms = -1
+	App._notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST)
+	App._notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST)
+	t.check_eq(slow.steps, 1, "a doubled back request is one step even when the step is slow")
+	App.current_screen = old
+	App._last_back_ms = -1
+	slow.free()
 	return true
 
 

@@ -292,8 +292,9 @@ def render(svg, png_path):
 
 def main(preview_dir=None):
     os.makedirs(OUT, exist_ok=True)
+    # Only the silhouette is still used in the game. The faces are the cut-paper set from
+    # tools/faces/style_options/cut_paper/roster.py; the old style test is preview only.
     for f in STYLE_TEST:
-        render(face_svg(f), os.path.join(OUT, f["id"] + ".png"))
         if preview_dir:
             for e in ("normal", "happy", "upset"):
                 render(face_svg(f, e), os.path.join(preview_dir, f"face_{f['id']}_{e}.png"))

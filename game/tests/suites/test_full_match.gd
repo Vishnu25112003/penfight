@@ -13,6 +13,11 @@ const MAX_FLICKS := 400
 
 
 func _make(count: int) -> Dictionary:
+	return make_desk(t, MatchSetup.default_for(count))
+
+
+## A match desk screen in its own world, for these people. Also used by test_local_players.gd.
+func make_desk(tree: SceneTree, setup: MatchSetup) -> Dictionary:
 	MatchDeskScreen.first_time_path = "user://test_first_time.json"
 	MatchSave.path = "user://test_saved_match.json"
 	MatchDeskScreen.mark_seen(MatchDeskScreen.FIRST_CARD)
@@ -21,7 +26,7 @@ func _make(count: int) -> Dictionary:
 	vp.size = Vector2i(ScreenFit.canvas_for(PORTRAIT))
 	vp.own_world_3d = true
 	vp.render_target_update_mode = SubViewport.UPDATE_DISABLED
-	t.root.add_child(vp)
+	tree.root.add_child(vp)
 	var world := Node3D.new()
 	world.name = "Main"
 	var room: Node3D = load("res://room/classroom.tscn").instantiate()
@@ -33,7 +38,7 @@ func _make(count: int) -> Dictionary:
 	vp.add_child(world)
 	var screen: MatchDeskScreen = load("res://screens/match_desk.tscn").instantiate()
 	screen.world = world
-	screen.setup = MatchSetup.default_for(count)
+	screen.setup = setup
 	vp.add_child(screen)
 	return {vp = vp, screen = screen}
 

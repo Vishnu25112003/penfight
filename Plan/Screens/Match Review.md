@@ -35,8 +35,8 @@ Details of the finished match.
 ## Close this page
 
 - [x] Checked against the reference image or the live site
-- [ ] Works on a real phone
+- [x] Works on a real phone (Galaxy, 31 Dec 2026)
 - [x] New files added to [[File Register]]
 - [x] Doubts and answers added to [[Decisions and Doubts]]
 - [x] Entry written in [[Record]]
-- [ ] [[Status]] changed to **done**
+- [x] [[Status]] changed to **done**

@@ -265,6 +265,14 @@ func test_certificate() -> bool:
 	return true
 
 
+## The words must say where the picture really is: the game's folder is private on a phone.
+func test_certificate_picture_place() -> bool:
+	t.check(not CertificateScreen._add_to_gallery("/nowhere.png"), "no gallery on this computer")
+	t.check(not CertificateScreen.saved_words(false).contains("gallery"), "it does not claim the gallery when it is not there")
+	t.check(CertificateScreen.saved_words(true).contains("gallery"), "and says the gallery when it is")
+	return true
+
+
 func view_fits(c: CertificateScreen) -> bool:
 	var view := Rect2(Vector2.ZERO, c.size)
 	var sheet := Rect2(c.sheet.position, CertificateScreen.SHEET * c.sheet.scale)

@@ -18,6 +18,17 @@ const SHADOW_SHADER := preload("res://match/pen_shadow.gdshader")
 		band_color = value
 		_apply_band()
 
+## Another player has the same pen: a wide sleeve in the player's colour as well, because the
+## band alone is a few pixels on a phone. Only looks: shapes and weight stay the same.
+@export var sleeved := false:
+	set(value):
+		sleeved = value
+		_update_sleeve()
+
+const SLEEVE_FROM := -0.42              # along the pen, towards the tip; covers the band
+const SLEEVE_TO := 0.16
+
+var _sleeve: MeshInstance3D
 var _parts: Array[Node3D] = []
 var _band_material: StandardMaterial3D
 ## One merged shadow mesh per pen model, shared by every pen of that kind.
@@ -38,6 +49,7 @@ func _ready() -> void:
 
 ## Rebuilds shapes and physics values from data. Safe to call while running.
 func apply_data() -> void:
+	_sleeve = null
 	for p in _parts:
 		remove_child(p)
 		p.queue_free()
@@ -66,6 +78,7 @@ func apply_data() -> void:
 		_use_model()
 	elif data.shape != PenData.Shape.BIG_CAP:
 		_add_cap_mark()
+	_update_sleeve()
 	sleeping = false
 
 
@@ -301,6 +314,35 @@ func _use_model() -> void:
 func _apply_band() -> void:
 	if _band_material:
 		_band_material.albedo_color = band_color
+	if _sleeve:
+		(_sleeve.material_override as StandardMaterial3D).albedo_color = band_color
+
+
+func _update_sleeve() -> void:
+	if _sleeve:
+		_parts.erase(_sleeve)
+		_sleeve.free()
+		_sleeve = null
+	if not sleeved or data == null or not is_inside_tree():
+		return
+	var three_sided := data.shape == PenData.Shape.TRIANGLE
+	var mesh := CylinderMesh.new()
+	# Three flat sides need more room: the real barrel is rounded at its corners.
+	mesh.top_radius = data.radius * (1.4 if three_sided else 1.12)
+	mesh.bottom_radius = mesh.top_radius
+	mesh.height = SLEEVE_TO - SLEEVE_FROM
+	mesh.radial_segments = 3 if three_sided else 16
+	mesh.rings = 0
+	_sleeve = MeshInstance3D.new()
+	_sleeve.name = "Sleeve"
+	_sleeve.mesh = mesh
+	_sleeve.material_override = _material(band_color)
+	_sleeve.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var basis := Basis(Vector3.BACK, PI * 0.5)
+	if three_sided:
+		basis = basis * Basis(Vector3.UP, PI / 6.0)
+	_sleeve.transform = Transform3D(basis, Vector3((SLEEVE_FROM + SLEEVE_TO) * 0.5, 0, 0))
+	_add_part(_sleeve)
 
 
 ## All of the model's surfaces merged into one mesh, so the shadow is one draw.

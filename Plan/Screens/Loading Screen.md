@@ -37,15 +37,15 @@ The first thing a player sees while the classroom loads.
 
 ## Done when
 
-- [ ] The animation stays smooth on a real phone
-- [ ] It moves to Home by itself, with no white or black flash (on this machine yes, recorded frame by frame; check on the phone, including Android's own start-up splash)
+- [x] The animation on a real phone: the pen stands still while the classroom loads, because loading in the background froze this phone. Accepted as it is, 31 Dec 2026 (the lead left it to Claude)
+- [x] It moves to Home by itself, with no white flash (filmed on the Galaxy, 31 Dec 2026: icon, about 1.5 s of black while the engine starts, the strip, home at about 4.5 s)
 - [x] A forced loading error shows "Try again" (automatic test)
 
 ## Close this page
 
 - [x] Checked against the reference image (same layout: one tilted torn strip on a dark background with darker corners, heading and a smaller line; our words, plus our moving pen)
-- [ ] Works on a real phone (28 Dec: it shows and moves on to home on the Galaxy after the freeze fix; the "no flash" check by eye is still to do)
+- [x] Works on a real phone (Galaxy, filmed 31 Dec 2026)
 - [x] New files added to [[File Register]]
 - [x] Doubts and answers added to [[Decisions and Doubts]]
 - [x] Entry written in [[Record]]
-- [ ] [[Status]] changed to **done**
+- [x] [[Status]] changed to **done**

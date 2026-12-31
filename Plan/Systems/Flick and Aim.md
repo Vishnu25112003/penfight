@@ -67,15 +67,15 @@ The side edges are the problem: pulling sideways runs off the screen. Tablets an
 
 ## Done when
 
-- [ ] A first-time player makes a sensible shot within three tries
+- [ ] A first-time player makes a sensible shot within three tries (moved to [[Android Release]], 31 Dec 2026: the lead closed this page without it; not tried with real people. Pretend beginners in `beginner_shots.gd`, from the 2-player start, random pen and random spot on it: with any pull from nothing to full and 20 degrees of aiming error, 54 of 315 moved the rival's pen within three tries; with nearly full pulls (2.5 to 3.0 of 3.0) 131 of 210 did. Aimed perfectly, a pull of 2.0 never reached the rival's pen and a full pull did in 65 of 70 first tries. So strength, not aim, is what a beginner is most likely to get wrong. The first-flick card now says to pull all the way back to reach the other pen)
 - [x] The same pull always gives the same shot
-- [ ] Edge pens can still be aimed on a small phone (the check is built; it depends on the match camera, see below and [[Camera]])
+- [x] Edge pens can still be aimed on a small phone (the match camera backs off until every edge shot reaches 90% power; `test_camera.gd` checks it at each screen shape, 30 Dec 2026)
 
 ## Close this page
 
 - [x] Checked against the reference image or the live site
-- [ ] Works on a real phone
+- [x] Works on a real phone (Galaxy F17: the lead approved the feel on 26 Dec and played Lata on 28 Dec 2026)
 - [x] New files added to [[File Register]]
 - [x] Doubts and answers added to [[Decisions and Doubts]]
 - [x] Entry written in [[Record]]
-- [ ] [[Status]] changed to **done** (now **review**: first-time players, a phone, and the camera framing)
+- [x] [[Status]] changed to **done** (31 Dec 2026, closed by the lead)

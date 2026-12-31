@@ -43,16 +43,16 @@ The main menu: a notebook page lying over the classroom.
 
 ## Done when
 
-- [ ] Matches the reference images at 390 x 844 and 1280 x 800
+- [x] Matches the reference images at 390 x 844 and 1280 x 800 (compared side by side, 31 Dec 2026: same layout in our own words; rows for later stages are hidden)
 - [x] No sideways scrolling, and all text is readable (automatic test on six screen shapes)
 - [x] Every visible button goes somewhere
 - [x] Android back button asks before closing the game ("Leave the game?" with Stay focused; back again closes the question. On the desk back opens or closes the pause menu; elsewhere it goes home)
 
 ## Close this page
 
-- [ ] Checked against the reference image or the live site
-- [ ] Works on a real phone
+- [x] Checked against the reference image or the live site
+- [x] Works on a real phone
 - [x] New files added to [[File Register]]
 - [x] Doubts and answers added to [[Decisions and Doubts]]
 - [x] Entry written in [[Record]]
-- [ ] [[Status]] changed to **done**
+- [x] [[Status]] changed to **done**

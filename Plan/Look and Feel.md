@@ -32,8 +32,12 @@ Our own palette, in the same colour family as the reference. Adjust it by eye.
 | Gold | `#EFBE52` | highlights |
 | Green | `#32985C` | success fills and shapes |
 | Red ink | `#AE3729` | red text on paper |
-| Green ink | `#227040` | Player 3, green text, badges with white text |
-| Tin ink | `#9A4F17` | Player 5, tin-coloured text |
+| Green ink | `#227040` | green text, badges with white text |
+| Player 3 teal | `#007F74` | Player 3 (players 3 to 6 are chosen so colour-blind players can tell any two apart, 31 Dec 2026) |
+| Player 4 blue | `#1A48F0` | Player 4 |
+| Player 5 brown | `#4A2410` | Player 5 |
+| Player 6 purple | `#9C4FC0` | Player 6 |
+| Tin ink | `#9A4F17` | tin-coloured text |
 
 All colours live in `game/ui/palette.gd`. Fills and shapes may use any colour; **text** must use a pair that passes 4.5:1, which `tests/suites/test_look.gd` checks.
 

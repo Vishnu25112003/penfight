@@ -34,7 +34,7 @@ const CORNER := 18.0
 		out = v
 		queue_redraw()
 
-## The player's face (art/faces/*.png, 512 square), or null for the silhouette.
+## The player's face (Faces.texture), or null for the silhouette.
 @export var face: Texture2D:
 	set(v):
 		face = v
@@ -47,6 +47,7 @@ var _font: Font
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS   # 512 pictures drawn small
 	_font = load("res://fonts/anton_regular.ttf")
 	if custom_minimum_size == Vector2.ZERO:
 		custom_minimum_size = Vector2(150, 172)
@@ -65,17 +66,28 @@ func _draw() -> void:
 	card.shadow_size = 6
 	card.shadow_offset = Vector2(0, 4)
 	draw_style_box(card, r)
-	# The face, or the silhouette in a darker tint of the player's colour. Square pictures
-	# are cropped at the sides (tall cards) or the bottom (wide cards), never stretched.
+	# The whole face on a pale tint of the player's colour (dark hair would be lost on the dark
+	# colours), or the silhouette in a darker tint, cropped to fill the card.
 	var strip := size.y * 0.26 if show_name else 0.0
 	var area := Rect2(Vector2(6, 6), Vector2(size.x - 12, size.y - strip - 8))
-	var pic: Texture2D = face if face else SILHOUETTE
-	var tint := Palette.WHITE if face else color.darkened(0.45)
-	draw_texture_rect_region(pic, area, crop_for(area.size, pic.get_size()), tint)
+	if face:
+		var back := StyleBoxFlat.new()
+		back.bg_color = color.lerp(Palette.PAPER_LIGHT, 0.72)
+		back.set_corner_radius_all(int(CORNER - 6))
+		draw_style_box(back, area)
+		draw_texture_rect(face, fit_in(area.grow(-area.size.x * 0.03)), false)
+	else:
+		draw_texture_rect_region(SILHOUETTE, area, crop_for(area.size, SILHOUETTE.get_size()), color.darkened(0.45))
 	if show_name:
 		_draw_name_strip(strip)
 	if out:
 		_draw_out()
+
+
+## The biggest square in the middle of `area`: faces are heads only, so nothing is cut off.
+static func fit_in(area: Rect2) -> Rect2:
+	var side := minf(area.size.x, area.size.y)
+	return Rect2(area.get_center() - Vector2(side, side) * 0.5, Vector2(side, side))
 
 
 ## The part of a square picture that fills `area` without stretching: the middle when
@@ -91,7 +103,11 @@ static func crop_for(area: Vector2, tex: Vector2) -> Rect2:
 
 
 func _draw_out() -> void:
-	Stamp.draw(self, Vector2(size.x * 0.5, size.y * 0.36), "OUT", int(size.x * 0.3), Palette.RED)
+	# Over a face the stamp sits on the hair, so the upset look still shows.
+	if face:
+		Stamp.draw(self, Vector2(size.x * 0.5, size.y * 0.13), "OUT", int(size.x * 0.22), Palette.RED)
+	else:
+		Stamp.draw(self, Vector2(size.x * 0.5, size.y * 0.36), "OUT", int(size.x * 0.3), Palette.RED)
 
 
 func _draw_name_strip(strip: float) -> void:

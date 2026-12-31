@@ -181,6 +181,7 @@ func open_card(rival_id: StringName) -> void:
 	face.player_name = rival.display_name
 	face.show_name = false
 	face.color = LadderRow.color_for(rival.rank - 1)
+	face.face = Faces.texture(rival.id)
 	face.active = true
 	top.add_child(face)
 	var who := VBoxContainer.new()
@@ -369,6 +370,7 @@ class LadderRow:
 		face.player_name = r.display_name
 		face.show_name = false
 		face.color = color_for(i)
+		face.face = Faces.texture(r.id)
 		face.active = true
 		hbox.add_child(face)
 		var words := VBoxContainer.new()

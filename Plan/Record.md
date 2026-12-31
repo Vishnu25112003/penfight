@@ -19,6 +19,103 @@ What was done, newest first. Back to [[Start Here]]. Add one entry each time a p
 
 ## Entries
 
+### Privacy and terms in the game, 31 December 2026
+- By: Claude
+- Finished: both pages inside the game, offline, from the drafts; a sheet for the five new players ([[New Player Test]]); two sentences in the terms reworded
+- Files added or changed: `legal_screen.gd`, `privacy.tscn`, `terms.tscn`, `game/legal/`, `home_menu.gd`, `make_pages.py`, `build_aab.sh`, `export_presets.cfg`, three test files, plan pages
+- Tested on: this computer (all suites, pictures at 390x844, and once filled in with an example address) and the Galaxy
+- Left to do or known problems: the support e-mail (the lead approved the words the same day)
+
+### Speed on a cool Galaxy, 31 December 2026
+- By: Claude
+- Finished: start time and 5 minutes of self-play measured (numbers on [[Phone Performance]])
+- Files added or changed: plan pages
+- Tested on: Galaxy F17
+- Left to do or known problems: 60 fps and the 4 s start are close but not met, and slow frames are a little more than on 29 Dec (4 % against 2.7 %, cause not looked for); the Vivo still has to be measured cool
+
+### Signing key and web pages, 31 December 2026
+- By: Claude
+- Finished: the signing key (outside the project), a signed bundle built and verified, a script for the privacy and terms pages, tried with an example address
+- Files added or changed: `tools/release/make_pages.py`, plan pages
+- Tested on: this computer
+- Left to do or known problems: two safe copies of the key; approval, support e-mail and Pages switched on by the repository owner; the bundle has not been installed on a phone
+
+### Logo, 31 December 2026
+- By: Claude
+- Finished: our own logo, on the home page, pen box card, tin lid and store feature graphic; Loading Screen accepted and closed
+- Files added or changed: `make_logo.py`, `logo.png`, `logo.gd`, `lid_logo.png`, `make_lid_logo.py`, `make_icon.py`, `feature_graphic.png`, two tests, plan pages
+- Tested on: all suites here, pictures at 390x844 and 1280x800, and the Galaxy; store screenshots taken again
+- Left to do or known problems: none for the logo
+
+### Third phone check, 31 December 2026
+- By: Claude
+- Finished: on the Galaxy: title, certificate, Save picture, a title defence kept half way and then lost with the Needle staked, pen box filmed. Fixed: one press of Back could go two pages when the next page opened slowly (certificate to home, past the ladder); Save picture told players to look in the phone's files, where it was not: it now goes in the gallery
+- Files added or changed: `app.gd`, `certificate_screen.gd`, `test_home_screen.gd`, `test_solo_championship.gd`, plan pages
+- Tested on: Galaxy F17, and all suites here
+- Left to do or known problems: speed not measured (battery 26 %, thermal status 2). Winning the last match by hand was not played on the phone, only its result
+
+### Second phone check, 31 December 2026
+- By: Claude
+- Finished: on the Galaxy: a whole match with the same pen twice, result, review, home menu, a switch kept after a kill, pen box, info pages, ladder, rival card, a rival's turn, start-up. Fixed: a tap on a menu switch closed the menu (from the swipe fix the same day), and the menu could open on top of "Leave the game?". Store screenshots taken again with the faces
+- Files added or changed: `home_menu.gd`, `home_screen.gd`, `test_home_menu.gd`, `CREDITS.md`, store screenshots, plan pages
+- Tested on: Galaxy F17, and all suites here
+- Left to do or known problems: speed not measured (battery 30 %, phone warm, thermal status 2); the pen box's opening needs a look by eye; the title and certificate were not reached on the phone
+
+### Phone check of Local Players, Player Card, Pen Picker and Faces, 31 December 2026
+- By: Claude
+- Finished: checked on the Galaxy and fixed three things. (1) The face strip could not be swiped, so only 4 of 12 faces could be picked: every scrolling list is now a `TouchScroll`, and half a fifth face shows there are more. (2) Tamil and Hindi vowel signs were counted as letters on the phone only, because the text server's data is not in the build: `NameCheck` counts letters itself. (3) Two players with the same pen could not be told apart: they now get a wide sleeve in their colour (looks only)
+- Files added or changed: `game/ui/touch_scroll.gd`, `face_button.gd`, `name_check.gd`, `pen.gd`, `match_desk.gd`, the scrolling screens, tests
+- Tested on: Galaxy F17: the ladder, all 12 faces, the keyboard, a Tamil and a Hindi name, OUT stamp and moods, a kept match after a reinstall. All suites here
+- Left to do or known problems: the sleeves and the result page's happy and upset faces were only seen on this machine; another game was being tested on the phone at the same time
+
+### Faces in the game, 31 December 2026
+- By: Codex (drawing), Claude (game)
+- Finished: 12 player faces and 11 rival faces, each normal, happy and upset. Rivals show their own face on the ladder, the rival card, the desk, the pause card, the result and the review. The winner looks happy and the others upset
+- Files added or changed: `game/art/faces/`, `faces.gd`, `portrait.gd`, `face_button.gd`, `match_setup.gd`, `match_desk_screen.gd`, `result_sheet.gd`, `match_review.gd`, `solo_ladder_screen.gd`, `test_faces.gd`, `tools/faces/`
+- Tested on: this machine (all suites, and pictures of the player card, ladder and portraits). Not yet on a phone
+- Compared with reference: yes, on purpose different
+- Left to do or known problems: phone check. Also fixed: Local Players and Pen Picker asked for focus after they were closed, which printed an error in their tests
+
+### Pen Picker built, 31 December 2026
+- By: Claude
+- Finished: from "Who's at the desk?" to everybody's pens, then the match. Six pens with weight, grip and slide bars; two players may take the same one; each player's pen is remembered. Fixed: after a solo match the result and review pages showed "change players", which led out of solo
+- Files added or changed: `pen_picker_screen.gd`, `card_screen.gd`, `pen_tile.gd`, `local_group.gd`, `pen_collection.gd`, `pen_data.gd`, `result_sheet.gd`, `match_review.gd`, tests, Pen Picker, Status
+- Tested on: this Linux machine (1,998 checks pass)
+- Compared with reference: yes, differences: our words, bars on each pen, the pens go four to a row on a wide screen
+- Left to do or known problems: the phone check; the coloured bands are small when two players have the same pen
+
+### Local Players built, 31 December 2026
+- By: Claude
+- Finished: Local opens "Who's at the desk?": 2 to 6 players with names and faces, remembered next time. Faces show on the desk, pause card, result and review. "Change players" is on the pause card and the result sheet
+- Files added or changed: `local_players_screen.gd`, `local_group.gd`, `player_tile.gd`, `match_setup.gd`, `palette.gd`, `player_card.gd`, `pause_menu.gd`, `saved_match_screen.gd`, `match_desk_screen.gd`, `result_sheet.gd`, `match_review.gd`, tests, Local Players, Status
+- Tested on: this Linux machine (1,937 checks pass). Installed on the Galaxy, not yet tried there
+- Compared with reference: yes, differences: our words, no tilted cards or stripes, player 1 is dark blue, not black
+- Left to do or known problems: the phone check (keyboard, Tamil and Hindi fonts); Pen Picker is next
+
+### Player Card built, 31 December 2026
+- By: Claude
+- Finished: the card with a name, a face and a live portrait; it stays above the keyboard. The first-flick card now says to pull all the way back to reach the other pen
+- Files added or changed: `player_card.gd`, `faces.gd`, `face_button.gd`, `test_player_card.gd`, `name_check.gd`, `match_desk_screen.gd`, Player Card, Status, File Register
+- Tested on: this Linux machine (1,821 checks pass, 84 new)
+- Compared with reference: yes, differences: our own words, plain portrait background, two faces until the lead approves the style
+- Left to do or known problems: nothing opens the card yet (Local Players is next); then the phone check with a real keyboard and Tamil and Hindi names
+
+### Foundation closed: Flick and Aim, Pen Physics, Test Plan, 31 December 2026
+- By: Claude, on the lead's word
+- Finished: all 11 Foundation pages are done. The lead reports the lock and call test complete. A tool with pretend beginners, and all seven pens measured again
+- Files added or changed: `game/tests/tools/beginner_shots.gd`, Flick and Aim, Pen Physics, Test Plan, Android Release, Decisions and Doubts, File Register, Status
+- Tested on: this Linux machine (1,737 checks and 1,000 stress shots pass, longest rest 3.19 s) and the Galaxy F17 (the lead won a solo match, about 51 to 60 fps, no errors)
+- Compared with reference: does not apply
+- Left to do or known problems: no new player has tried the game; that check is on Android Release. Pretend beginners mostly fail by pulling too softly to reach the other pen. The Vivo's 37 to 41 fps is on Phone Performance
+
+### Foundation: four pages closed, Classroom closer to the reference, 30 December 2026
+- By: Claude
+- Finished: Look and Feel, Turn and Round Flow, Desk and Pens are done; their last items already had proof. Classroom: the bags are soft backpacks turned toward the camera, the floor tiles are about half the old size and even in colour, the wall is a deeper green, the side desks' legs are thicker. The build script has a `--preview` bake
+- Files added or changed: `blender/build_classroom.py`, `blender/classroom.blend`, `game/room/` (model, textures, lightmaps), Classroom, Desk, Pens, Flick and Aim, Pen Physics, Turn and Round Flow, Status
+- Tested on: this Linux machine (1,737 checks and 1,000 stress shots pass) and the Vivo V2355 (looks right; Classroom closed)
+- Compared with reference: yes, side by side at 1039 x 914. Differences: our board is slightly bigger; our side desks have a shelf and foot bars
+- Left to do or known problems: the Vivo plays at 37 to 40 fps when hot, with the old room too (see Phone Performance); the lead confirmed the Game Rules, now done; new players for Flick and Aim, Pen Physics and Test Plan
+
 ### Phone: full heat run passes, battery saver, app switch, 29 December 2026
 - By: Claude
 - Finished: the 20-minute heat run with full-strength self-play from a cool phone stayed at thermal status 0 (chip at most 42.4 °C, 56 to 60 fps, 7 matches), so the heat check is ticked. A battery saver switch in the home menu draws every screen at 30 pictures a second for older phones (checked on the phone: 30 fps on, 60 off; left off). The home menu now measures itself again when a row's words wrap (the new row was cut off at first). Switching to another app in the middle of play and back keeps the game running and pauses the match. The lead will make the signing key at the very end and do the remaining checks by hand later

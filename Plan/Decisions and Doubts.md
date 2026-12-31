@@ -9,7 +9,7 @@ Back to [[Start Here]]. When a question is answered, write the answer and date h
 
 | Question | Suggested answer | Needed before |
 |---|---|---|
-| Approve the store text, privacy policy, data safety and age rating drafts on [[Store Listing]], and say where the privacy policy will live on the web | Approve as written; a free page we own (for example on the project's GitHub Pages) once the support address exists | the first upload |
+| Approve the store text, privacy policy, terms, data safety and age rating drafts on [[Store Listing]], and say where the privacy policy will live on the web | Approve as written; a free page we own (for example on the project's GitHub Pages) once the support address exists | the first upload |
 | Which backend: Supabase plus our own Godot match server, or Nakama? (comparison and monthly costs on [[Backend]]) | Supabase plus our own Godot match server: about $5 to $45 a month at 100 players, $70 to $170 at 10,000; free plan while testing | anything online |
 | Players are school children: start online play without accounts (a made-up name and a code) and add sign-in later, to keep parent consent (DPDP Act) and Play Families rules simple? | Yes | [[Sign In]] |
 | May Claude play the first solo rivals on the reference site to compare? It puts a made-up name on the site's public board | Yes, with a made-up name, watching only, nothing taken | closing [[Solo Championship]] |
@@ -28,6 +28,12 @@ Back to [[Start Here]]. When a question is answered, write the answer and date h
 
 | Decision | Date |
 |---|---|
+| Players with the same pen get a wide sleeve in their colour on it; players with different pens do not, so the pens keep their looks. The thin band alone was a few pixels on the phone | 31 December 2026 |
+| Faces are cut-paper heads (style A of three), not half-body portraits in uniform, which looked too much like the reference site. The picker's pink background became pale blue-green for the same reason (the lead chose the style, 31 December 2026) | 31 December 2026 |
+| Player colours 3 to 6 are now teal, blue, dark brown and purple, so colour-blind players can tell any two apart. Whoever has not picked a pen gets a free one: player 1 the pen chosen in the Pen Box. In local play everybody may use every pen, but the prize pen only once it is won | 31 December 2026 |
+| Player Card refuses rude names like Solo Entry does, but takes any other text: the names stay on this phone. On a phone the keyboard opens only when the name is tapped, so it does not cover the faces | 31 December 2026 |
+| Foundation is closed without the new-player checks; they are done before the first release instead, on [[Android Release]]. No hidden-name pen test: the pens stay as they are (the lead, 31 December 2026) | 31 December 2026 |
+| Game Rules are final: if every pen still in falls on one shot, replay the round; a pen balancing for 2 seconds is in; no flick limit; with 3 to 6 players the last pen on the desk wins and players who are out wait (the lead, 30 December 2026) | 30 December 2026 |
 | The release signing key is made at the very end, just before the first upload (the lead, 29 December 2026) | 29 December 2026 |
 | Weak phones get a battery saver switch (30 pictures a second everywhere) rather than a lower 3D resolution, which measured slower on the test phone | 29 December 2026 |
 | Checks by hand (five new players, a phone call or screen lock during a shot) wait for the lead; Claude tests on the connected phone itself (the lead, 29 December 2026) | 29 December 2026 |
@@ -43,6 +49,10 @@ Back to [[Start Here]]. When a question is answered, write the answer and date h
 | A solo match is kept in its own file (never in place of a local match); left half way it waits on the ladder to carry on or give up (a loss); a match never kept is called off. No replaying a round in solo | 28 December 2026 |
 | Points per rival live in one file (`data/solo/solo_rules.tres`), no longer in each rival's file; Backbench Babu pays 35 so each rival pays more than the one before | 28 December 2026 |
 | The certificate's Save picture writes a PNG on the phone; sharing straight from it waits for the Android share sheet | 28 December 2026 |
+| Save picture also puts a copy in the phone's gallery (Android's MediaStore, no permission), because players cannot open the game's own folder. The copy stays after the game is uninstalled, and the privacy text says so | 31 December 2026 |
+| The lead left the logo and the loading screen to Claude ("do it yourself"): our own logo is drawn and used everywhere; the loading screen stays as it is. Still the lead's own: publishing, the signing key, a public name on another site, the support email | 31 December 2026 |
+| The lead approved everything on [[Store Listing]]: privacy policy, terms, store text, data safety and age rating answers. Publishing is a separate yes | 31 December 2026 |
+| The signing key is made now, not at the very end (the lead said yes). The policy pages will live on GitHub Pages | 31 December 2026 |
 | The solo name stays on the phone and nobody else sees it until online play exists; the sheet says so. Changing a name once, and names on a board, come with [[Sign In]] and [[Backend]] | 28 December 2026 |
 | Names: 2 to 16 characters, letters of any script (Tamil, Hindi and others), numbers, spaces and . _ -, at least one letter, no links, no rude words (a short list of our own in English and Indian languages written in English letters) | 28 December 2026 |
 | Until the ladder page exists, I'M IN goes straight to a match against the first rival, the player opening | 28 December 2026 |

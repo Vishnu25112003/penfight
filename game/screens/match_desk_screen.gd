@@ -27,6 +27,7 @@ var setup: MatchSetup
 var desk: MatchDesk
 var aim: FlickAim
 var portraits: Array[Portrait] = []
+var _moods: Array[Dictionary] = []      # each seat's pictures: mood -> Texture2D
 var left_column: VBoxContainer
 var right_column: VBoxContainer
 var menu_button: IconButton
@@ -123,6 +124,11 @@ func _build_hud() -> void:
 		pt.custom_minimum_size = Vector2(124, 142) if small else Vector2(150, 172)
 		pt.player_name = setup.names[p]
 		pt.color = setup.colors[p]
+		var moods := {}
+		for m: StringName in [Faces.NORMAL, Faces.HAPPY, Faces.UPSET]:
+			moods[m] = setup.face(p, m)
+		_moods.append(moods)
+		pt.face = moods[Faces.NORMAL]
 		# Even seats on the left, odd seats on the right, like players round a desk.
 		(left_column if p % 2 == 0 else right_column).add_child(pt)
 		portraits.append(pt)
@@ -241,8 +247,9 @@ func _refresh() -> void:
 ## A new round: the OUT stamps and the crossed scores go; MATCH POINT if someone is one away.
 func _new_round_marks() -> void:
 	_crossed.clear()
-	for pt in portraits:
-		pt.out = false
+	for p in portraits.size():
+		portraits[p].out = false
+		_show_mood(p, Faces.NORMAL)
 	var close := desk.match_point_players()
 	if not close.is_empty():
 		var names: Array[String] = []
@@ -251,8 +258,14 @@ func _new_round_marks() -> void:
 		moments.match_point(names)
 
 
+## The faces are loaded when the match opens, so a knockout never waits for a picture.
+func _show_mood(player: int, mood: StringName) -> void:
+	portraits[player].face = _moods[player][mood]
+
+
 func _on_pen_knocked(player: int) -> void:
 	portraits[player].out = true
+	_show_mood(player, Faces.UPSET)
 	moments.knockout()
 
 
@@ -272,6 +285,7 @@ func _on_round_over(entry: Dictionary) -> void:
 			if p != winner:
 				_crossed.append(p)
 				portraits[p].out = true
+			_show_mood(p, Faces.HAPPY if p == winner else Faces.UPSET)
 		if desk.rules.match_winner() < 0:
 			var now: Array[int] = desk.rules.round_wins.duplicate()
 			var before: Array[int] = now.duplicate()
@@ -389,10 +403,7 @@ func _place_result() -> void:
 
 ## Same players and pens; the next player along opens round 1.
 func rematch_setup() -> MatchSetup:
-	var next := MatchSetup.new()
-	next.names = setup.names.duplicate()
-	next.colors = setup.colors.duplicate()
-	next.pen_ids = setup.pen_ids.duplicate()
+	var next := setup.same_players()
 	next.opener = (desk.rules.first_opener + 1) % setup.player_count()
 	return next
 
@@ -442,7 +453,7 @@ func _exit_tree() -> void:
 func _show_first_card() -> void:
 	var first := setup.names[desk.rules.current_player]
 	_show_card("%s goes first" % first,
-		"Touch your pen, pull back away from where you want it to go, and let go. The longer the pull, the harder the flick.",
+		"Touch your pen, pull back away from where you want it to go, and let go. The longer the pull, the harder the flick: pull all the way back to reach the other pen.",
 		"Got it", _first_card_done, "", Callable())
 
 
@@ -466,6 +477,7 @@ func _show_menu() -> void:
 	menu.replay_pressed.connect(_menu_replay)
 	menu.sound_pressed.connect(_menu_sound)
 	menu.leave_pressed.connect(_menu_leave)
+	menu.players_pressed.connect(_menu_players)
 	pause_menu = menu
 	_open_card(menu, menu.back_button)
 	_keep()
@@ -499,6 +511,13 @@ func _menu_leave() -> void:
 		App.show_screen(&"solo_ladder")
 		return
 	App.show_screen(App.HOME if App.has_screen(App.HOME) else &"saved_match")
+
+
+## "change players": the match stays kept until a new one starts, so back still finds it.
+func _menu_players() -> void:
+	_keep()
+	_unpause()
+	App.show_screen(&"local_players")
 
 
 ## Android's back button: opens the pause menu, or closes it; after the match, home.

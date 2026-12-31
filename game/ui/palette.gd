@@ -40,5 +40,7 @@ const TEXT_BUTTON := 56
 const TEXT_HEADING := 80
 const TEXT_BIG := 160
 
-## Player colours in seat order (Look and Feel: Player 2 is team red, Player 3 green).
-const PLAYER_COLORS: Array[Color] = [NIGHT_INK, TEAM_RED, GREEN_INK, TEAM_BLUE, TIN_INK, Color("#6B3FA0")]
+## Player colours in seat order: night ink, team red, teal green, blue, dark brown, purple.
+## Chosen so that any two also differ for players with any kind of colour blindness
+## (test_local_players.gd checks it), and each reads as text on a white card.
+const PLAYER_COLORS: Array[Color] = [NIGHT_INK, TEAM_RED, Color("#007F74"), Color("#1A48F0"), Color("#4A2410"), Color("#9C4FC0")]

@@ -22,6 +22,7 @@ const ROWS := [
 	["MOVING", &"vibration", "vibration", "a light buzz as you pull back"],
 	["MOVING", &"battery_saver", "battery saver", "fewer pictures, longer battery"],
 	["", &"privacy", "privacy", ""],
+	["", &"terms", "terms", ""],
 	["", &"support", "support", ""],
 ]
 
@@ -38,9 +39,10 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP      # a tap outside the panel closes it
 	panel = MenuPaper.new()
 	panel.name = "Panel"
+	panel.mouse_filter = Control.MOUSE_FILTER_STOP   # a tap on the paper is not a tap outside
 	add_child(panel)
 	# Short screens (landscape): the list scrolls inside the paper.
-	scroll = ScrollContainer.new()
+	scroll = TouchScroll.new()
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	panel.add_child(scroll)
 	box = VBoxContainer.new()
@@ -52,6 +54,8 @@ func _ready() -> void:
 		var key: StringName = r[1]
 		var is_switch := Settings.DEFAULTS.has(key)
 		if not is_switch and not App.has_screen(key):
+			continue
+		if key in [&"privacy", &"terms"] and not LegalScreen.may_show(key):
 			continue
 		if r[0] != section:
 			section = r[0]

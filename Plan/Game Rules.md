@@ -64,5 +64,5 @@ One rule covers every case. After the pens stop, everyone whose pen fell is out.
 
 **Rotation details:** in round r (counted from 0, and a replay keeps its number), player 1 + r opens, and player p starts at spot (p + r) mod players. Where each spot is on the desk belongs to [[Match Desk]].
 
-- [ ] Lead confirms these three choices, and the 3-to-6-player reading above, in [[Decisions and Doubts]]
+- [x] Lead confirms these three choices, and the 3-to-6-player reading above, in [[Decisions and Doubts]] (confirmed 30 Dec 2026)
 - [x] Each rule in the table has a test. See [[Test Plan]]

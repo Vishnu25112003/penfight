@@ -72,7 +72,7 @@ func test_menu_opens_and_closes() -> bool:
 	t.check(menu != null, "≡ opens the menu")
 	t.check(screen.is_still(), "the open menu is a still screen")
 	t.check_eq(menu.switches.keys(), [&"room", &"game", &"crowd", &"reduce_motion", &"vibration", &"battery_saver"], "sound in three groups, reduce motion, vibration, battery saver")
-	t.check(menu.links.is_empty(), "no links to pages not built (class ranking, feedback, privacy, support)")
+	t.check_eq(menu.links.keys(), [&"privacy", &"terms"], "links to the pages that exist (not yet class ranking, feedback, support)")
 	var pr := Rect2(menu.panel.global_position, menu.panel.size)
 	t.check(Rect2(Vector2.ZERO, Vector2(m.vp.size)).encloses(pr), "the panel is on screen %s" % pr)
 	t.check(m.vp.gui_get_focus_owner() == menu.switches[&"room"], "the first switch has focus")
@@ -137,4 +137,38 @@ func test_menu_fits_every_screen() -> bool:
 func test_vibration_switch_reaches_the_aim() -> bool:
 	var src := FileAccess.get_file_as_string("res://match/flick_aim.gd")
 	t.check(src.contains("Settings.is_on(&\"vibration\")"), "the aim asks the vibration switch before buzzing")
+	return true
+
+
+## A finger on the screen, as the phone sends it.
+func _touch(vp: SubViewport, at: Vector2) -> void:
+	for down in [true, false]:
+		var e := InputEventScreenTouch.new()
+		e.position = at
+		e.pressed = down
+		vp.push_input(e)
+		await t.process_frame
+
+
+func test_a_touch_on_the_paper_keeps_the_menu() -> bool:
+	var m := _home(Vector2i(1080, 2340))
+	var screen: HomeScreen = m.screen
+	await t.process_frame
+	screen.open_menu()
+	for i in 240:
+		await t.process_frame
+	for key: StringName in screen.menu.switches:
+		await _touch(m.vp, (screen.menu.switches[key] as Control).get_global_rect().get_center())
+		t.check(screen.menu != null, "a touch on the %s switch does not close the menu" % key)
+		if screen.menu == null:
+			break
+	if screen.menu:
+		await _touch(m.vp, Vector2(40, 2300))
+	t.check(screen.menu == null, "a touch outside does")
+	screen.ask_quit()
+	for i in 60:
+		await t.process_frame
+	await _touch(m.vp, screen.menu_button.get_global_rect().get_center())
+	t.check(screen.menu == null and screen.quit_card == null, "the menu button cannot be reached behind Leave the game; a tap there stays")
+	m.vp.free()
 	return true

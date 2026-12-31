@@ -22,23 +22,23 @@ The site offers 6 pens in local play. Two players may choose the same pen, and c
 
 ## To-do
 
-- [ ] Build the overview card
-- [ ] Name the screen `screens/pen_picker.tscn`: the [[Result Screen]] link appears by itself once it exists
-- [ ] Build the pen grid from the files in data/pens
-- [ ] Show weight, grip and slide as three small bars (our addition)
-- [ ] Give each player's pen coloured bands on the desk
-- [ ] Remember each player's last pen
+- [x] Build the overview card
+- [x] Name the screen `screens/pen_picker.tscn`: the [[Result Screen]] link appears by itself once it exists
+- [x] Build the pen grid from the files in data/pens (six pens; the prize pen joins once it is won)
+- [x] Show weight, grip and slide as three small bars (our addition)
+- [x] Give each player's pen coloured bands on the desk
+- [x] Remember each player's last pen
 
 ## Done when
 
-- [ ] A new pen file appears in the grid with no code change
-- [ ] Two identical pens are easy to tell apart during a match
+- [x] A new pen file appears in the grid with no code change
+- [x] Two identical pens are easy to tell apart during a match (31 Dec 2026: the bands were too small on the Galaxy, so shared pens get a wide sleeve in the player's colour)
 
 ## Close this page
 
-- [ ] Checked against the reference image or the live site
-- [ ] Works on a real phone
-- [ ] New files added to [[File Register]]
-- [ ] Doubts and answers added to [[Decisions and Doubts]]
-- [ ] Entry written in [[Record]]
-- [ ] [[Status]] changed to **done**
+- [x] Checked against the reference image or the live site
+- [x] Works on a real phone (Galaxy, 31 Dec 2026)
+- [x] New files added to [[File Register]]
+- [x] Doubts and answers added to [[Decisions and Doubts]]
+- [x] Entry written in [[Record]]
+- [x] [[Status]] changed to **done**

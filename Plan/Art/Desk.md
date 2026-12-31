@@ -45,4 +45,4 @@ The playing surface and the most-seen object.
 - [x] New files added to [[File Register]]
 - [x] Doubts and answers added to [[Decisions and Doubts]]
 - [x] Entry written in [[Record]]
-- [ ] [[Status]] changed to **done**
+- [x] [[Status]] changed to **done** (30 Dec 2026)

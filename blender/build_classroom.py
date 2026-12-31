@@ -3,6 +3,7 @@
 # game/room/classroom.glb.
 #
 #   blender -b --python blender/build_classroom.py
+#   blender -b --python blender/build_classroom.py -- --preview   # grainy bake, for trying shapes
 #
 # Units: 1 Blender unit = 1 Godot unit = 10 cm. Positions below are written in
 # Godot axes (x right, y up, z toward the camera) and converted with g2b().
@@ -11,6 +12,7 @@
 import math
 import os
 import random
+import sys
 
 import bmesh
 import bpy
@@ -27,9 +29,11 @@ WALL_Z = -12.24         # back wall, measured from the reference picture
 ROOM_X = 17.0           # side walls at x = -17 and 17: just outside the reference framing
 BACK_Z = 14.0           # the wall behind the camera, seen when it walks round
 WALL_TOP = 16.0
-TILE = 3.0              # 30 cm floor tiles
+TILE = 1.55             # floor tile size, matched by eye to the reference picture
+TILES_PER_IMAGE = 8
 AO_SIZE = 2048
 SEED = 20261225
+PREVIEW = "--preview" in sys.argv
 
 os.makedirs(TEX_DIR, exist_ok=True)
 rng = np.random.default_rng(SEED)
@@ -89,31 +93,31 @@ def save_png(name, rgb):
 
 
 def make_tiles():
-    # 4 x 4 tiles per texture. Pale cream with dark gaps, each tile a little different.
-    size, n = 1024, 4
+    # 8 x 8 tiles per texture. Even, pale stone with dark gaps.
+    size, n = 1024, TILES_PER_IMAGE
     cell = size // n
-    base = hex_rgb("#a99f87")
+    base = hex_rgb("#989083")
     mott = fractal(size, 16, 5, rng)
     out = np.zeros((size, size, 3))
     for ty in range(n):
         for tx in range(n):
-            shade = 1.0 + rng.uniform(-0.06, 0.05)
-            tint = base * shade + rng.uniform(-0.015, 0.015, 3)
+            shade = 1.0 + rng.uniform(-0.03, 0.03)
+            tint = base * shade + rng.uniform(-0.004, 0.004, 3)
             out[ty * cell:(ty + 1) * cell, tx * cell:(tx + 1) * cell] = tint
     out *= (0.92 + 0.12 * mott)[:, :, None]
     # Gaps: dark grout lines, 2% of a tile, soft edge.
     yy, xx = np.mgrid[0:size, 0:size]
     d = np.minimum(np.minimum(xx % cell, cell - 1 - xx % cell), np.minimum(yy % cell, cell - 1 - yy % cell))
     grout = np.clip(1.0 - (d - 1.5) / 2.0, 0, 1)[:, :, None]
-    out = out * (1 - grout) + hex_rgb("#5b554a") * grout
+    out = out * (1 - grout) + hex_rgb("#4a4438") * grout
     # Slight bevel darkening near the edges.
-    out *= (1 - 0.06 * np.clip(1 - (d - 5) / 10.0, 0, 1))[:, :, None]
+    out *= (1 - 0.06 * np.clip(1 - (d - 3) / 6.0, 0, 1))[:, :, None]
     return save_png("tiles", out)
 
 
 def make_wall():
     size = 1024
-    base = hex_rgb("#6e7c50")
+    base = hex_rgb("#4b5f4d")
     n = fractal(size, 6, 6, rng)
     fine = fractal(size, 64, 3, rng)
     out = base[None, None, :] * (0.86 + 0.22 * n + 0.06 * fine)[:, :, None]
@@ -255,7 +259,7 @@ def subdivide(ob, cuts):
     bmesh.ops.subdivide_edges(bm, edges=bm.edges[:], cuts=cuts, use_grid_fill=True)
     bm.to_mesh(ob.data)
     bm.free()
-    world_uv(ob, TILE * 4)
+    world_uv(ob, TILE * TILES_PER_IMAGE)
 
 
 def add_cylinder(name, a, b, radius, mat, verts=8):
@@ -290,7 +294,7 @@ def side_desk(name, cx, cz, mats, flip):
     parts.append(add_box(name + "_shelf", (cx, top_y - 1.9, cz - 0.3), (w - 0.6, 0.18, d - 1.0), wood, 0.02, 6.0))
     parts.append(add_box(name + "_shelf_back", (cx, top_y - 1.25, cz - d / 2 + 0.55), (w - 0.6, 1.3, 0.12), wood, 0.02, 6.0))
     # Frame: four legs, slightly splayed toward the floor, side rails and a foot bar.
-    t = 0.13
+    t = 0.17
     sx = w / 2 - 0.45
     for side in (-1, 1):
         x_top = cx + side * sx
@@ -306,21 +310,59 @@ def side_desk(name, cx, cz, mats, flip):
     return parts
 
 
-def bag(name, hang_x, top_y, cz, mat, pocket_mat, strap_mat, facing):
-    """A school bag hanging on the aisle side of a desk. facing = -1 when it hangs on
-    the left of its desk (seen from the aisle side on the right of the room)."""
-    w, h, t = 2.6, 3.4, 1.3          # along z, height, thickness along x
-    x = hang_x + facing * t / 2
-    y = top_y - 0.6 - h / 2
-    parts = [add_box(name + "_body", (x, y, cz), (t, h, w), mat, 0.32, 2.0)]
-    parts.append(add_box(name + "_pocket", (x + facing * (t / 2 + 0.2), y - 0.6, cz), (0.5, 1.6, 2.0), pocket_mat, 0.18, 2.0))
-    parts.append(add_box(name + "_flap", (x + facing * (t / 2 + 0.24), y + 0.25, cz), (0.45, 0.4, 2.05), mat, 0.1, 2.0))
-    parts.append(add_box(name + "_buckle", (x + facing * (t / 2 + 0.48), y + 0.05, cz), (0.06, 0.25, 0.25), strap_mat, 0.02, 2.0))
-    # Top handle, hooked on the desk edge.
-    parts.append(add_box(name + "_handle", (x - facing * 0.25, top_y - 0.45, cz), (0.14, 0.75, 0.8), strap_mat, 0.05, 2.0))
-    # Shoulder straps on the back.
-    for dz in (-0.8, 0.8):
-        parts.append(add_box(name + "_strap", (x - facing * (t / 2 + 0.08), y + 0.2, cz + dz), (0.16, h * 0.85, 0.45), strap_mat, 0.05, 2.0))
+def soft_shape(name, place, centre, size, mat, power=4.0, cuts=7, taper=0.0, sag=0.0):
+    """A stuffed-cloth shape: a cube rounded to a superellipsoid (higher power = boxier).
+    taper narrows the top, sag pushes the lower front out. centre and size are in the
+    bag's own axes (x across, y up, z out of the front); place() turns them to Godot."""
+    bm = bmesh.new()
+    bmesh.ops.create_cube(bm, size=2.0)
+    bmesh.ops.subdivide_edges(bm, edges=bm.edges[:], cuts=cuts, use_grid_fill=True)
+    for v in bm.verts:
+        x, y, z = v.co
+        k = (abs(x) ** power + abs(y) ** power + abs(z) ** power) ** (-1.0 / power)
+        x, y, z = x * k, y * k, z * k
+        x *= 1.0 - taper * ((y + 1.0) / 2.0) ** 2
+        if z > 0:
+            z *= 1.0 + sag * (1.0 - y) / 2.0
+        v.co = g2b(*place(centre[0] + x * size[0] / 2, centre[1] + y * size[1] / 2, centre[2] + z * size[2] / 2))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+    me = bpy.data.meshes.new(name)
+    bm.to_mesh(me)
+    bm.free()
+    ob = bpy.data.objects.new(name, me)
+    ROOM.objects.link(ob)
+    me.materials.append(mat)
+    world_uv(ob, 2.0)
+    for p in me.polygons:
+        p.use_smooth = True
+    return ob
+
+
+def bag(name, hang_x, top_y, cz, mat, pocket_mat, strap_mat, buckle_mat, yaw, lean):
+    """A soft school backpack hanging by its loop from the aisle side of a desk. yaw turns
+    its front toward the camera, lean tips the front up (both in degrees)."""
+    cy, sy = math.cos(math.radians(yaw)), math.sin(math.radians(yaw))
+    cl, sl = math.cos(math.radians(lean)), math.sin(math.radians(lean))
+    ox, oy, oz = hang_x - 1.45, top_y - 2.45, cz
+
+    def place(x, y, z):
+        y, z = y * cl + z * sl, z * cl - y * sl
+        return (ox + x * cy + z * sy, oy + y, oz - x * sy + z * cy)
+
+    def part(kind, centre, size, m, **kw):
+        return soft_shape(name + "_" + kind, place, centre, size, m, **kw)
+
+    parts = [part("body", (0, 0, 0), (2.7, 3.7, 1.4), mat, power=3.6, cuts=9, taper=0.26, sag=0.3)]
+    # Hood over the top, front pocket with its own flap, and a pocket on each side.
+    parts.append(part("hood", (0, 1.0, 0.16), (2.3, 1.35, 1.45), mat, power=3.2, taper=0.2))
+    parts.append(part("pocket", (0, -0.75, 0.82), (1.75, 1.6, 0.75), pocket_mat, power=4.0, sag=0.25))
+    parts.append(part("flap", (0, -0.2, 0.95), (1.85, 0.7, 0.7), mat, power=4.0, cuts=5))
+    for side in (-1, 1):
+        parts.append(part("side", (side * 1.3, -0.7, 0.05), (0.7, 1.7, 0.95), pocket_mat, power=3.2, cuts=5, taper=0.2))
+        parts.append(part("strap", (side * 0.72, 0.1, -0.74), (0.4, 3.0, 0.2), strap_mat, cuts=3))
+        parts.append(part("loop", (side * 0.34, 1.98, -0.25), (0.16, 0.7, 0.2), strap_mat, cuts=2))
+    parts.append(part("loop_top", (0, 2.27, -0.25), (0.8, 0.17, 0.2), strap_mat, cuts=2))
+    parts.append(part("buckle", (0, -0.45, 1.33), (0.24, 0.24, 0.12), buckle_mat, power=2.0, cuts=3))
     return parts
 
 
@@ -331,7 +373,7 @@ def build():
     bpy.context.scene.collection.children.link(ROOM)
 
     tiles, wall_img, wood_img, board_img = make_tiles(), make_wall(), make_wood(), make_board()
-    blue_img, red_img = make_fabric("bag_blue", "#2a3d73"), make_fabric("bag_red", "#6e2426")
+    blue_img, red_img = make_fabric("bag_blue", "#1b2a4a"), make_fabric("bag_red", "#45191c")
 
     m_floor = material("floor_tiles", image=tiles, rough=0.82)
     m_wall = material("wall_paint", image=wall_img, rough=0.95)
@@ -345,13 +387,15 @@ def build():
     m_blue = material("bag_blue", image=blue_img, rough=0.9)
     m_red = material("bag_red", image=red_img, rough=0.9)
     m_strap = material("bag_strap", colour="#1c1d24", rough=0.85)
-    m_blue_dark = material("bag_blue_pocket", colour="#1d2c58", rough=0.9)
-    m_red_dark = material("bag_red_pocket", colour="#561a1c", rough=0.9)
+    m_blue_dark = material("bag_blue_pocket", colour="#142038", rough=0.9)
+    m_red_dark = material("bag_red_pocket", colour="#341216", rough=0.9)
+
+    m_buckle = material("bag_buckle", colour="#8d8468", rough=0.5)
 
     statics = []
     # Floor and back wall. The floor is subdivided a little so it can be planar mapped.
     floor = add_plane("floor", [(-24, FLOOR_Y, 14), (24, FLOOR_Y, 14), (24, FLOOR_Y, WALL_Z), (-24, FLOOR_Y, WALL_Z)],
-                      m_floor, TILE * 4)
+                      m_floor, TILE * TILES_PER_IMAGE)
     wall = add_plane("wall", [(-24, FLOOR_Y, WALL_Z), (24, FLOOR_Y, WALL_Z), (24, 16, WALL_Z), (-24, 16, WALL_Z)],
                      m_wall, 12.0)
     statics += [floor, wall]
@@ -378,8 +422,8 @@ def build():
         for row, cz in ((1, -9.6), (2, -3.8)):
             statics += side_desk("desk_%s_%d" % (side, row), sx * 12.3, cz, (m_wood, m_metal), sx < 0)
     # Bags hang on the aisle side of the right-hand desks.
-    statics += bag("bag_blue", 8.8, 0.0, -9.0, m_blue, m_blue_dark, m_strap, -1)
-    statics += bag("bag_red", 8.8, 0.0, -3.3, m_red, m_red_dark, m_strap, -1)
+    statics += bag("bag_blue", 8.8, 0.0, -9.0, m_blue, m_blue_dark, m_strap, m_buckle, -38, 24)
+    statics += bag("bag_red", 8.8, 0.0, -3.3, m_red, m_red_dark, m_strap, m_buckle, -28, 20)
 
     sides = room_sides(m_wall)
     bpy.context.view_layer.update()
@@ -445,7 +489,7 @@ def room_sides(m_wall):
 
 # ------------------------------------------------------------------ AO bake
 
-def _pack_uv2(objs):
+def _pack_uv2(objs, smooth=False):
     bpy.ops.object.select_all(action="DESELECT")
     for o in objs:
         o.select_set(True)
@@ -453,7 +497,11 @@ def _pack_uv2(objs):
     bpy.context.view_layer.objects.active = objs[0]
     bpy.ops.object.mode_set(mode="EDIT")
     bpy.ops.mesh.select_all(action="SELECT")
-    bpy.ops.uv.lightmap_pack(PREF_CONTEXT="ALL_FACES", PREF_PACK_IN_ONE=True, PREF_MARGIN_DIV=0.3)
+    if smooth:
+        # Curved cloth: keep neighbouring faces together, so the baked light has no seams.
+        bpy.ops.uv.smart_project(angle_limit=math.radians(66), island_margin=0.003)
+    else:
+        bpy.ops.uv.lightmap_pack(PREF_CONTEXT="ALL_FACES", PREF_PACK_IN_ONE=True, PREF_MARGIN_DIV=0.3)
     bpy.ops.object.mode_set(mode="OBJECT")
 
 
@@ -470,7 +518,7 @@ def add_uv2(objs, floor, wall, sides=()):
             g = (v.x, v.z, -v.y)
             uv[li].uv = ((g[au] - u0) / (u1 - u0), (g[av] - v0) / (v1 - v0) if av != 2 else (v1 - g[av]) / (v1 - v0))
     props = [o for o in objs if o not in (floor, wall) and o not in sides]
-    _pack_uv2(props)
+    _pack_uv2(props, smooth=True)
     if sides:
         _pack_uv2(list(sides))
     for o in objs:
@@ -584,14 +632,15 @@ def bake_light(groups, desks):
     sc.render.bake.target = "IMAGE_TEXTURES"
     os.makedirs(LIGHT_DIR, exist_ok=True)
     for gname, objs, size, per_desk in groups:
+        size = size // 4 if PREVIEW else size
         for dname in (desks if per_desk else ["standard"]):
             for k, casters in desks.items():
                 for o in casters:
                     o.hide_render = k != dname
             print("BAKE", gname, dname, len(objs), "objects at", size, flush=True)
             targets, cleanup = _bake_proxy(objs)
-            ao = _bake("AO", targets, size, 96)
-            shadow = _bake("SHADOW", targets, size, 48)
+            ao = _bake("AO", targets, size, 8 if PREVIEW else 96)
+            shadow = _bake("SHADOW", targets, size, 4 if PREVIEW else 48)
             cleanup()
             rgb = np.ones((size, size, 4), dtype=np.float32)
             rgb[:, :, 0] = 0.25 + 0.75 * ao           # soften toward white

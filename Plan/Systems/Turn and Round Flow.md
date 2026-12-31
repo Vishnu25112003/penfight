@@ -56,8 +56,8 @@ It keeps flicks, times and the reason for each round, for the result pages.
 ## Close this page
 
 - [x] Checked against the reference image or the live site
-- [ ] Works on a real phone
+- [x] Works on a real phone (Galaxy F17: 7 whole matches in the heat run, 29 Dec 2026)
 - [x] New files added to [[File Register]]
 - [x] Doubts and answers added to [[Decisions and Doubts]]
 - [x] Entry written in [[Record]]
-- [ ] [[Status]] changed to **done** (now **review**: the phone check waits for the first Android build)
+- [x] [[Status]] changed to **done** (30 Dec 2026)

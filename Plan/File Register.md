@@ -32,6 +32,7 @@ Every file in the project. Back to [[Start Here]]. Add a row whenever a file is 
 | [[iPhone Release]] | Release |
 | [[Class Ranking]] | Screens |
 | [[Corridor Rooms]] | Screens |
+| [[New Player Test]] | Release |
 | [[Friend Desk]] | Screens |
 | [[Home Menu]] | Screens |
 | [[Home Screen]] | Screens |
@@ -121,6 +122,18 @@ For looking at only. Never copy these into the game.
 | `game/tests/shot_sim.gd` | random shots with pass-through and rest checks | [[Pen Physics]] | Claude | 25 Dec 2026 |
 | `game/tests/pen_stress.gd` | the 1,000-shot test | [[Pen Physics]] | Claude | 25 Dec 2026 |
 | `game/tests/tools/measure_pens.gd` | prints slide, turn and rest time for each pen | [[Pen Physics]] | Claude | 25 Dec 2026 |
+| `game/screens/pen_picker_screen.gd`, `pen_picker.tscn` | everybody's pens, and the pens for one player | [[Pen Picker]] | Claude | 31 Dec 2026 |
+| `game/screens/card_screen.gd` | the white card in the darkened room, shared by the local set-up pages | [[Local Players]] | Claude | 31 Dec 2026 |
+| `game/ui/pen_tile.gd` | a pen as a button, with weight, grip and slide | [[Pen Picker]] | Claude | 31 Dec 2026 |
+| `game/tests/suites/test_pen_picker.gd` | pens from the files, remembered pens, picking, sizes | [[Pen Picker]] | Claude | 31 Dec 2026 |
+| `game/screens/local_players_screen.gd`, `local_players.tscn` | who is playing: seats, add, change, take off | [[Local Players]] | Claude | 31 Dec 2026 |
+| `game/match/local_group.gd` | the remembered group, and the match it plays | [[Local Players]] | Claude | 31 Dec 2026 |
+| `game/ui/player_tile.gd` | a portrait as a button, and the dashed add card | [[Local Players]] | Claude | 31 Dec 2026 |
+| `game/tests/suites/test_local_players.gd` | group, setup, screen, sizes, colours for colour-blind players | [[Local Players]] | Claude | 31 Dec 2026 |
+| `game/screens/player_card.gd` | the name and face card for one player; opened by Local Players | [[Player Card]] | Claude | 31 Dec 2026 |
+| `game/ui/faces.gd`, `game/ui/face_button.gd` | the faces a player can pick, and one face in the strip | [[Player Card]] | Claude | 31 Dec 2026 |
+| `game/tests/suites/test_player_card.gd` | names, faces and the keyboard for Player Card | [[Player Card]] | Claude | 31 Dec 2026 |
+| `game/tests/tools/beginner_shots.gd` | pretend beginners: how many move the rival's pen within three tries, for a given aiming error and pull | [[Flick and Aim]] | Claude | 31 Dec 2026 |
 | `game/tests/tools/replay_shot.gd` | replays one stress-test shot frame by frame | [[Pen Physics]] | Claude | 25 Dec 2026 |
 | `game/fonts/anton_regular.ttf`, `patrick_hand_regular.ttf`, `archivo_variable.ttf` | the three fonts, from the Google Fonts repository | [[Look and Feel]] | Claude | 25 Dec 2026 |
 | `game/fonts/*_ofl.txt` | the fonts' licences; they must ship with the game | [[Look and Feel]] | Claude | 25 Dec 2026 |
@@ -171,7 +184,10 @@ For looking at only. Never copy these into the game.
 | `game/tests/suites/test_pause_menu.gd` | Pause Menu tests (card, freeze and resume, play this round again, sound, leave and carry on, mid-shot leave, losing focus, online, saved card, broken file) | [[Pause Menu]] | Claude | 26 Dec 2026 |
 | `sound_src/make_sounds.py` | makes every game sound (numpy and scipy, fixed seed) into `game/sound/` | [[Sound]] | Claude | 26 Dec 2026 |
 | `game/debug/perf_probe.gd` | phone performance probe (debug builds only): switches parts of the scene off in turn and logs graphics time and slow frames per phase | [[Phone Performance]] | Claude | 28 Dec 2026 |
-| `game/ui/logo.gd` | the logo in one file: the words in Anton and the Needle until the lead's logo; `PICTURE` swaps it everywhere | [[Paper and Icons]] | Claude | 28 Dec 2026 |
+| `game/ui/logo.gd` | shows the logo everywhere; `PICTURE` swaps it | [[Paper and Icons]] | Claude | 28 Dec 2026 |
+| `game/screens/legal_screen.gd`, `privacy.tscn`, `terms.tscn`, `game/legal/privacy.txt`, `terms.txt` | the privacy policy and terms inside the game; the words come from Store Listing through `make_pages.py` | [[Info Pages]] | Claude | 31 Dec 2026 |
+| `tools/release/make_pages.py` | makes the privacy and terms web pages from the drafts on Store Listing; needs `--email` and `--date` | [[Info Pages]] | Claude | 31 Dec 2026 |
+| `game/art/logo/logo.png`, `tools/logo/make_logo.py` | the logo and the script that draws it: `uv run --with fonttools tools/logo/make_logo.py` | [[Paper and Icons]] | Claude | 31 Dec 2026 |
 | `game/ui/icons.gd` | every menu icon drawn in code (modes, menu, camera, arrows, crown, podium, trophy) | [[Paper and Icons]] | Claude | 28 Dec 2026 |
 | `game/ui/icon_view.gd` | one icon as a Control | [[Paper and Icons]] | Claude | 28 Dec 2026 |
 | `game/ui/stamp.gd` | rubber stamp drawing (tilted word in a box) | [[Paper and Icons]] | Claude | 28 Dec 2026 |
@@ -204,10 +220,10 @@ For looking at only. Never copy these into the game.
 | `Plan/Reference Images/pen box screen ours.png` | our Pen Box screen at 1280 x 800, to compare with `pen box.jpg` | [[Pen Box]] | Claude | 28 Dec 2026 |
 | `game/room/pen_box/pen_box.glb` | the tin: Base, Foam, Lid (with LidLogo) and Slot1 to Slot7 (from `blender/build_pen_box.py`) | [[Pen Box Model]] | Claude | 28 Dec 2026 |
 | `game/room/pen_box/tin_base_color.png`, `tin_lid_color.png`, `tin_base_rough.png`, `tin_lid_rough.png` | the tin's baked paint, wear, rust and shading, and roughness | [[Pen Box Model]] | Claude | 28 Dec 2026 |
-| `game/room/pen_box/lid_logo.png` | the print inside the lid; replace it (1024 x 704) for the lead's logo | [[Pen Box Model]] | Claude | 28 Dec 2026 |
+| `game/room/pen_box/lid_logo.png` | the print inside the lid; replace it (1024 x 704) for another print | [[Pen Box Model]] | Claude | 28 Dec 2026 |
 | `game/room/pen_box/pen_box_closed.png` | the small closed tin for the home screen corner (512, cut out) | [[Pen Box Model]] | Claude | 28 Dec 2026 |
 | `game/room/pen_box/pen_box.tscn`, `pen_box_model.gd` | PenBoxModel: our materials on the tin, lid open and close, slot positions | [[Pen Box Model]] | Claude | 28 Dec 2026 |
-| `tools/pen_box/make_lid_logo.py` | draws `lid_logo.png` (Anton words and our picture, two inks, a little worn): `uv run --with pillow --with numpy tools/pen_box/make_lid_logo.py` | [[Pen Box Model]] | Claude | 28 Dec 2026 |
+| `tools/pen_box/make_lid_logo.py` | draws `lid_logo.png` (our logo and picture, two inks, a little worn): `uv run --with pillow --with numpy --with fonttools tools/pen_box/make_lid_logo.py` | [[Pen Box Model]] | Claude | 28 Dec 2026 |
 | `game/tests/suites/test_pen_box_model.gd` | pen box tests (parts and materials, pens fit the slots, lid opens and shuts, reduce motion, pictures) | [[Pen Box Model]] | Claude | 28 Dec 2026 |
 | `Plan/Reference Images/pen box ours.png` | our tin open on the desk with the seven pens, half open, and the small closed tin, to compare with `pen box.jpg` | [[Pen Box Model]] | Claude | 28 Dec 2026 |
 | `game/match/rival_model.gd` | RivalModel: quick guess of what a flick does (slide table per pen measured on the real physics, push, glancing hits, close-range jumps) | [[Rivals]] | Claude | 28 Dec 2026 |
@@ -216,8 +232,11 @@ For looking at only. Never copy these into the game.
 | `game/data/rivals/*.tres` | the 11 rivals, Lunchbox Lata (1) to Champion Chitra (11); replaced `data/rivals/.gitkeep` | [[Rivals]] | Claude | 28 Dec 2026 |
 | `game/tests/suites/test_rivals.gd` | rival tests (11 rivals, slide table against the physics, knock-off guesses, choices, no freezing, a rival's turn, saving) | [[Rivals]] | Claude | 28 Dec 2026 |
 | `game/tests/suites/test_rival_ladder.gd` | the champion beats the first rival; with `PF_LADDER=n`, every rival against a middling reference player to measure the ladder | [[Rivals]] | Claude | 28 Dec 2026 |
-| `tools/faces/make_faces.py` | draws the faces from our own vector shapes (skin, hair, expression, glasses, prop) and writes 512 PNGs | [[Faces]] | Claude | 28 Dec 2026 |
-| `game/art/faces/style_test_a.png`, `style_test_b.png` | the two style-test faces for the lead | [[Faces]] | Claude | 28 Dec 2026 |
+| `tools/faces/make_faces.py` | draws the silhouette; also the old style test, which the lead turned down (preview only) | [[Faces]] | Claude | 28 Dec 2026 |
+| `game/art/faces/player_01` to `player_12`, and one per rival id, each `_normal`, `_happy`, `_upset` `.png` | the 23 cut-paper faces in 3 moods (69 pictures); they replaced the two style-test faces | [[Faces]] | Codex | 31 Dec 2026 |
+| `tools/faces/style_options/` | the three styles the lead chose from (A cut paper, B ink doodle, C pixel), `draw.py`, and `cut_paper/` with the full set and its script `roster.py` | [[Faces]] | Codex | 31 Dec 2026 |
+| `game/ui/touch_scroll.gd` | TouchScroll: a scrolling list a finger can swipe from anywhere, also from on top of a button; use it instead of ScrollContainer | [[Player Card]] | Claude | 31 Dec 2026 |
+| `game/tests/suites/test_faces.gd` | every face in every mood, rivals' own faces, moods on the desk and at the end | [[Faces]] | Claude | 31 Dec 2026 |
 | `game/art/faces/silhouette.png` | no-face silhouette with a question mark, tinted per player | [[Faces]] | Claude | 28 Dec 2026 |
 | `Plan/Reference Images/faces style test.png` | the style test sheet for the lead (expressions, 60 px, silhouette) | [[Faces]] | Claude | 28 Dec 2026 |
 | `game/autoload/save_file.gd` | every save goes through here: JSON with a version, write then rename, one backup, fallback, value-check helpers | [[Save]] | Claude | 28 Dec 2026 |

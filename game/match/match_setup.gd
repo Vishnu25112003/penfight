@@ -7,6 +7,8 @@ extends RefCounted
 var names: PackedStringArray = []
 var colors: Array[Color] = []
 var pen_ids: Array[StringName] = []
+## Each seat's face (Faces.texture), &"" for the silhouette. Empty means nobody has one.
+var faces: Array[StringName] = []
 ## Who flicks first in round 1, or -1 to pick at random when the match starts.
 var opener := -1
 ## Online matches do not freeze when paused and cannot replay a round (Pause Menu).
@@ -40,6 +42,30 @@ func is_valid() -> bool:
 	return GameRules.is_valid_player_count(n) and colors.size() == n and pen_ids.size() == n
 
 
+## A seat's picture: a rival's own face, or the one the player picked. Null for the silhouette.
+func face(player: int, mood := Faces.NORMAL) -> Texture2D:
+	if is_rival(player):
+		return Faces.texture(rivals[player], mood)
+	return Faces.texture(faces[player], mood) if player >= 0 and player < faces.size() else null
+
+
+## The face for the end of a match: the winner happy, the others upset.
+func end_face(player: int, winner: int) -> Texture2D:
+	if winner < 0:
+		return face(player)
+	return face(player, Faces.HAPPY if player == winner else Faces.UPSET)
+
+
+## The same people with the same pens, for another match.
+func same_players() -> MatchSetup:
+	var next := MatchSetup.new()
+	next.names = names.duplicate()
+	next.colors = colors.duplicate()
+	next.pen_ids = pen_ids.duplicate()
+	next.faces = faces.duplicate()
+	return next
+
+
 func is_rival(player: int) -> bool:
 	return player >= 0 and player < rivals.size() and rivals[player] != &""
 
@@ -58,6 +84,7 @@ func to_dict() -> Dictionary:
 		names = Array(names),
 		colors = colors.map(func(c: Color) -> String: return c.to_html(false)),
 		pen_ids = pen_ids.map(func(id: StringName) -> String: return String(id)),
+		faces = faces.map(func(id: StringName) -> String: return String(id)),
 		opener = opener,
 		online = online,
 		rivals = rivals.map(func(id: StringName) -> String: return String(id)),
@@ -76,6 +103,8 @@ static func from_dict(d: Dictionary) -> MatchSetup:
 		s.colors.append(Color.html(String(c)))
 	for id in d.get("pen_ids", []):
 		s.pen_ids.append(StringName(id))
+	for id in d.get("faces", []):
+		s.faces.append(StringName(id))
 	for id in d.get("rivals", []):
 		s.rivals.append(StringName(id))
 	s.opener = int(d.get("opener", -1))
@@ -112,10 +141,11 @@ static func check_dict(d: Dictionary) -> bool:
 			return false
 	if not SaveFile.is_int(d, "opener", -1, n - 1):
 		return false
-	var rv: Variant = d.get("rivals", [])
-	if not rv is Array or not (rv.is_empty() or rv.size() == n):
-		return false
-	for v: Variant in rv:
-		if not v is String or (v != "" and ok_id.search(v) == null):
+	for key in ["rivals", "faces"]:                # matches kept before faces existed have none
+		var ids: Variant = d.get(key, [])
+		if not ids is Array or not (ids.is_empty() or ids.size() == n):
 			return false
+		for v: Variant in ids:
+			if not v is String or (v != "" and ok_id.search(v) == null):
+				return false
 	return d.get("online", false) is bool and d.get("solo", false) is bool

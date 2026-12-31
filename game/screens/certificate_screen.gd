@@ -2,8 +2,9 @@ class_name CertificateScreen
 extends Control
 ## The champion's certificate (Plan/Screens/Solo Championship.md): a framed sheet with the
 ## player's name, the date they took the title, their points and the Triangle Crown.
-## "Save picture" writes it as a PNG (user://certificate.png) to share; sharing straight
-## from the phone comes with the Android share sheet.
+## "Save picture" writes it as a PNG in the game's own folder and, on a phone, puts a copy in
+## the gallery, because players cannot open the game's folder there; sharing straight
+## from the game comes with the Android share sheet.
 
 const SHEET := Vector2(1000, 1300)
 const PICTURE_PATH := "user://certificate.png"
@@ -98,11 +99,29 @@ func picture() -> Image:
 
 func save_picture() -> void:
 	var img: Image = await picture()
-	if img != null and not img.is_empty() and img.save_png(PICTURE_PATH) == OK:
-		saved_label.text = "Saved. Share it from your phone's files."
-		Sound.play(&"paper")
-	else:
+	if img == null or img.is_empty() or img.save_png(PICTURE_PATH) != OK:
 		saved_label.text = "Could not save the picture."
+		return
+	saved_label.text = saved_words(_add_to_gallery(ProjectSettings.globalize_path(PICTURE_PATH)))
+	Sound.play(&"paper")
+
+
+## Puts a copy of the picture in the phone's gallery through Android's own MediaStore, which
+## needs no permission on Android 10 and later (a plain file in Pictures is refused).
+## False when it could not: not on Android, or an older one.
+static func _add_to_gallery(file: String) -> bool:
+	if not (OS.has_feature("android") and Engine.has_singleton("AndroidRuntime")):
+		return false
+	var activity: Variant = Engine.get_singleton("AndroidRuntime").getActivity()
+	var media: Variant = JavaClassWrapper.wrap("android.provider.MediaStore$Images$Media")
+	if activity == null or media == null:
+		return false
+	var added: Variant = media.insertImage(activity.getContentResolver(), file, "Pen Fighters certificate", "Class Champion")
+	return added != null and String(added) != ""
+
+
+static func saved_words(in_gallery: bool) -> String:
+	return "Saved in your phone's gallery." if in_gallery else "Saved in the game's folder."
 
 
 func back() -> void:
