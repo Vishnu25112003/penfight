@@ -92,7 +92,7 @@ In the lab, the boxes at the bottom choose pens A and B. The third box chooses w
 
 - [x] 1,000 automatic random shots: no pen passes through another or through the desk
 - [x] Every shot comes to rest within 6 seconds
-- [ ] Testers can tell the pens apart without seeing names
+- [ ] Testers can tell the pens apart without seeing names (moved to [[Android Release]], 31 Dec 2026: the lead closed this page without it; not tried with real people. The lead accepts the pens as they are. Measured slide for a pull of 2.0 at the middle: Needle 3.38, Top Heavy 2.04, First Bench 1.85, Gel Gundu 1.62, Triangle Crown 1.50 (does not roll, stops in 0.27 s), Steel Sir 1.40, Rubber Dada 1.07. Closest pair in how they move: Gel Gundu and Steel Sir)
 - [x] The lead plays ten rounds and approves the feel (approved on the test phone in the physics lab, 26 Dec 2026)
 
 ## Close this page
@@ -102,4 +102,4 @@ In the lab, the boxes at the bottom choose pens A and B. The third box chooses w
 - [x] New files added to [[File Register]]
 - [x] Doubts and answers added to [[Decisions and Doubts]]
 - [x] Entry written in [[Record]]
-- [ ] [[Status]] changed to **done** (now **review**: feel approved; waiting for testers to tell the pens apart)
+- [x] [[Status]] changed to **done** (31 Dec 2026, closed by the lead)

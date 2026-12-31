@@ -19,6 +19,14 @@ What was done, newest first. Back to [[Start Here]]. Add one entry each time a p
 
 ## Entries
 
+### Foundation closed: Flick and Aim, Pen Physics, Test Plan, 31 December 2026
+- By: Claude, on the lead's word
+- Finished: all 11 Foundation pages are done. The lead reports the lock and call test complete. A tool with pretend beginners, and all seven pens measured again
+- Files added or changed: `game/tests/tools/beginner_shots.gd`, Flick and Aim, Pen Physics, Test Plan, Android Release, Decisions and Doubts, File Register, Status
+- Tested on: this Linux machine (1,737 checks and 1,000 stress shots pass, longest rest 3.19 s) and the Galaxy F17 (the lead won a solo match, about 51 to 60 fps, no errors)
+- Compared with reference: does not apply
+- Left to do or known problems: no new player has tried the game; that check is on Android Release. Pretend beginners mostly fail by pulling too softly to reach the other pen. The Vivo's 37 to 41 fps is on Phone Performance
+
 ### Foundation: four pages closed, Classroom closer to the reference, 30 December 2026
 - By: Claude
 - Finished: Look and Feel, Turn and Round Flow, Desk and Pens are done; their last items already had proof. Classroom: the bags are soft backpacks turned toward the camera, the floor tiles are about half the old size and even in colour, the wall is a deeper green, the side desks' legs are thicker. The build script has a `--preview` bake
