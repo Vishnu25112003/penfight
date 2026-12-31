@@ -33,8 +33,8 @@ Write all text ourselves.
 
 ## Close this page
 
-- [ ] Checked against the reference image or the live site
-- [ ] Works on a real phone
+- [x] Checked against the reference image or the live site (no reference picture; the site keeps these on web pages, ours are our own words)
+- [x] Works on a real phone (Galaxy, 31 Dec 2026: How to Play, Credits, Privacy and Terms open, scroll and go back; the mail link waits for the support address)
 - [x] New files added to [[File Register]]
 - [x] Doubts and answers added to [[Decisions and Doubts]]
 - [x] Entry written in [[Record]]
