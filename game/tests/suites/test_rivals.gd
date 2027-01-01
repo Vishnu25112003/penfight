@@ -160,9 +160,9 @@ func test_thinking_never_freezes() -> bool:
 	var worst := 0
 	while not b.done():
 		var t0 := Time.get_ticks_usec()
-		b.step(8)
+		b.think(MatchDesk.RIVAL_THINK_USEC)
 		worst = maxi(worst, Time.get_ticks_usec() - t0)
-	t.check(worst < 6000, "one step of thinking takes %.1f ms (under 6 ms, so frames keep coming)" % (worst / 1000.0))
+	t.check(worst < 6000, "one frame of thinking takes %.1f ms (under 6 ms, so frames keep coming)" % (worst / 1000.0))
 	return true
 
 

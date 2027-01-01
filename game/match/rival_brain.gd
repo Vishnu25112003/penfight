@@ -47,6 +47,15 @@ func step(count := 8) -> bool:
 	return done()
 
 
+## Scores shots for about `usec` microseconds (at least one), so a slow phone thinks over more
+## frames instead of dropping them. Returns true when every shot has been scored.
+func think(usec: int) -> bool:
+	var end := Time.get_ticks_usec() + usec
+	while not step(1) and Time.get_ticks_usec() < end:
+		pass
+	return done()
+
+
 ## The chosen shot with the rival's aiming error added: {dir: Vector2, pull: float}.
 func chosen() -> Dictionary:
 	while not done():

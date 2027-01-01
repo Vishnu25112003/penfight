@@ -19,6 +19,14 @@ What was done, newest first. Back to [[Start Here]]. Add one entry each time a p
 
 ## Entries
 
+### Vivo speed and the Windows machine, 1 January 2027
+- By: Claude
+- Finished: the Vivo plays at about 60 fps instead of 38 (automatic 70 % 3D resolution); a rival's thinking never takes more than a few ms a frame; privacy and terms keep their paragraphs in a build made on Windows; phone and release scripts run on Windows; new signing key
+- Files added or changed: `auto_resolution.gd`, `main.gd`, `settings.gd`, `match_desk.gd`, `rival_brain.gd`, `legal_screen.gd`, tests, `tools/phone/`, `tools/release/build_aab.sh`, `.gitattributes`, plan pages
+- Tested on: this Windows machine (all 35 suites pass, run in parts) and the Vivo V2355 (5 minutes of self-play on a hot phone: 57.8 fps on average after the change)
+- Compared with reference: no, nothing new to see
+- Left to do or known problems: a check on the Galaxy with this build; short dips at the end of a round or match on the Vivo; a bundle signed with the new key. Whole 6-player matches played by the test took 120 to 477 flicks, as the last pens often fall together and the round is replayed: long for real players, worth watching with the new players
+
 ### Privacy and terms in the game, 31 December 2026
 - By: Claude
 - Finished: both pages inside the game, offline, from the drafts; a sheet for the five new players ([[New Player Test]]); two sentences in the terms reworded

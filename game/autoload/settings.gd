@@ -13,6 +13,7 @@ const DEFAULTS := {
 	&"reduce_motion": false,
 	&"vibration": true,
 	&"battery_saver": false,   # draw 30 frames a second everywhere (App.frame_cap)
+	&"low_resolution": false,  # set by AutoResolution on phones that need it; no switch in the menu
 }
 const BUS_OF := {&"room": &"Room", &"game": &"Game", &"crowd": &"Crowd"}
 

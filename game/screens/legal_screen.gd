@@ -16,7 +16,8 @@ var mail_link: LinkButton
 
 static func words(which: StringName) -> String:
 	var path := DIR + String(which) + ".txt"
-	return FileAccess.get_file_as_string(path) if FileAccess.file_exists(path) else ""
+	# A copy checked out or written on Windows has \r\n, which hides the blank lines between paragraphs.
+	return FileAccess.get_file_as_string(path).replace("\r\n", "\n") if FileAccess.file_exists(path) else ""
 
 
 ## True when the e-mail and date are filled in.

@@ -63,6 +63,8 @@ var _rival: RivalBrain
 var _rival_wait := 0.0
 ## About a second to think: long enough to read as thinking, short enough not to bore.
 const RIVAL_THINK := 1.0
+## Most thinking in one frame, so 60 fps has time left for the rest.
+const RIVAL_THINK_USEC := 3000
 
 
 ## Starts the match. world must hold Room (with Camera) and Desk/Desk, as main.tscn does.
@@ -362,7 +364,7 @@ func _process(delta: float) -> void:
 				_start_round()
 
 
-## A rival's turn: once nothing blocks play, think a few shots each frame for about a
+## A rival's turn: once nothing blocks play, think a little each frame for about a
 ## second, then flick, the same way a finger does (through aim.flicked).
 func _rival_turn(delta: float) -> void:
 	if rules.state != MatchRules.State.AIM or not is_rival(rules.current_player):
@@ -376,7 +378,7 @@ func _rival_turn(delta: float) -> void:
 			states.append(RivalModel.pen_state(pens[p]) if rules.in_play[p] else null)
 		var size := PenPhysics.DESK_SIZE_WIDE if desk.wide else PenPhysics.DESK_SIZE
 		_rival = RivalBrain.new(rivals[player], states, player, size)
-	_rival.step(8)
+	_rival.think(RIVAL_THINK_USEC)
 	_rival_wait -= delta
 	if _rival_wait > 0.0 or not _rival.done():
 		return

@@ -260,6 +260,8 @@ For looking at only. Never copy these into the game.
 | `game/screens/loading_screen.gd` | loading screen: torn strip, pen as progress bar, loads `main.tscn` in the background, Try again, fades into the game | [[Loading Screen]] | Claude | 28 Dec 2026 |
 | `game/tests/suites/test_loading_screen.gd` | loading screen tests (words, layout, pen follows loading, error and Try again, boot splash colour, main scene) | [[Loading Screen]] | Claude | 28 Dec 2026 |
 | `game/platform/display_rate.gd` | asks Android for the screen rate that matches the frame cap (60 Hz), through Godot's AndroidRuntime bridge | [[Phone Performance]] | Claude | 28 Dec 2026 |
+| `game/platform/auto_resolution.gd` | draws the 3D room at 70 % on phones that stay slow, kept and remembered only when it helps | [[Phone Performance]] | Claude | 1 Jan 2027 |
+| `game/tests/suites/test_auto_resolution.gd` | automatic resolution tests (fast phone, short slow spell, helps, does not help, remembered) | [[Phone Performance]] | Claude | 1 Jan 2027 |
 | `game/debug/auto_play.gd` | plays the game by itself for the heat check (debug builds only, started by `user://autoplay.cfg`) | [[Phone Performance]] | Claude | 28 Dec 2026 |
 | `game/tests/suites/test_perf_probe.gd` | probe tests (config read, no probe without the file), 60 Hz mode choice, worker threads | [[Phone Performance]] | Claude | 28 Dec 2026 |
 | `tools/phone/common.sh` | shared phone settings: finds the phone by `adb mdns services`, starts the game | [[Phone Performance]] | Claude | 28 Dec 2026 |

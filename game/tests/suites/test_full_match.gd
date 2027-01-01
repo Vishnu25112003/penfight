@@ -8,8 +8,8 @@ extends RefCounted
 var t: SceneTree
 
 const PORTRAIT := Vector2i(1080, 2340)
-## Most flicks one match may take before it counts as stuck.
-const MAX_FLICKS := 400
+## Most flicks one match may take before it counts as stuck (6 players took 120 to 477, 1 Jan 2027).
+const MAX_FLICKS := 1000
 
 
 func _make(count: int) -> Dictionary:

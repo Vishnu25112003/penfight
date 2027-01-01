@@ -33,6 +33,9 @@ func _ready() -> void:
 			auto.configure(PerfProbe.read_config(AUTOPLAY_CONFIG))
 			add_child(auto)
 		_log_first_frame()
+	# Last, so an experiment that sets its own resolution (probe, autoplay) is left alone.
+	if OS.has_feature("mobile") and get_viewport().scaling_3d_scale == 1.0 and not FileAccess.file_exists(PROBE_CONFIG):
+		add_child(AutoResolution.new())
 
 
 ## Start time check: tools/phone/start_time.sh reads this line's log time against the launch.
