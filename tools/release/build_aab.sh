@@ -19,5 +19,5 @@ fi
 ARGS=(--headless --export-release "Android release" builds/pen_fighters.aab)
 # The Android build template (game/android/) is made from Godot's on the first build.
 [ -d android/build ] || ARGS=(--install-android-build-template "${ARGS[@]}")
-godot "${ARGS[@]}"
+"${GODOT:-godot}" "${ARGS[@]}"
 ls -l builds/pen_fighters.aab

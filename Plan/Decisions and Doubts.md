@@ -28,6 +28,10 @@ Back to [[Start Here]]. When a question is answered, write the answer and date h
 
 | Decision | Date |
 |---|---|
+| The support e-mail waits until just before the Google Play upload; the game comes first (the lead) | 1 January 2027 |
+| A new signing key replaces the one of 31 December 2026, which was never used (the lead) | 1 January 2027 |
+| Phones that stay under 45 fps draw the 3D room at 70 % by themselves, kept only when it helps. Not for every phone: the Galaxy was slower that way | 1 January 2027 |
+| A computer rival thinks for at most 3 ms a frame instead of 8 shots a frame, which took 10 ms on a slower computer | 1 January 2027 |
 | Players with the same pen get a wide sleeve in their colour on it; players with different pens do not, so the pens keep their looks. The thin band alone was a few pixels on the phone | 31 December 2026 |
 | Faces are cut-paper heads (style A of three), not half-body portraits in uniform, which looked too much like the reference site. The picker's pink background became pale blue-green for the same reason (the lead chose the style, 31 December 2026) | 31 December 2026 |
 | Player colours 3 to 6 are now teal, blue, dark brown and purple, so colour-blind players can tell any two apart. Whoever has not picked a pen gets a free one: player 1 the pen chosen in the Pen Box. In local play everybody may use every pen, but the prize pen only once it is won | 31 December 2026 |

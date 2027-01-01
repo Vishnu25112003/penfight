@@ -9,6 +9,8 @@ Do this page first, on every machine that will build the game. Back to [[Start H
 
 **Second machine (25 December 2026):** Godot 4.8 (checksum checked), Git LFS 3.8.1 and uv 0.14 were installed into `~/.local/bin` without sudo. OpenJDK 17, Node and ffmpeg were already there. Blender 5.3.1 was installed into `~/.local/opt` (checksum checked), with the MCP for Blender addon enabled. Android builds were first planned for the lead machine only; on 26 December 2026 debug builds were set up here too: export templates in `~/.local/share/godot/export_templates/4.8.stable/` (checksum checked), the Android SDK in `~/.local/share/godot/android-sdk` (command-line tools, platform-tools, build-tools 36.1.0, platform 36), OpenJDK 17 and a debug key in `~/.local/share/godot/keystores/`. The test phone connects by wireless debugging; use the SDK's `adb`, not `/usr/bin/adb`. There is no Vulkan driver, so Godot falls back to OpenGL here. See [[Decisions and Doubts]].
 
+**Third machine (Windows 11, 1 January 2027):** Godot 4.8 from winget; export templates, Android SDK, OpenJDK 17 and a debug key are in `%APPDATA%\Godot`. No Python and no Blender found on the PATH, so `probe.sh` and `make_pages.py` do not run here yet. In Git Bash set `GODOT` to the `..._console.exe` file, then the scripts in `tools/` and `game/tests/run_tests.sh` work.
+
 "Lead machine" is what was found on the lead's computer on 25 December 2026.
 
 | Tool | Version to use | Lead machine | Needed for |

@@ -9,6 +9,9 @@ MIN=${1:-20}
 EXTRA=${2:-}
 printf 'every=4\n%s\n' "$(echo "$EXTRA" | tr ' ' '\n')" | adb shell "run-as $PKG sh -c 'cat > files/autoplay.cfg'"
 adb logcat -c
+# Streamed, not read back each minute: the Vivo throws old lines away within seconds.
+"$ADB_BIN" -s "$PHONE" logcat -v time -s godot:V > /tmp/heat_log.txt &
+LOGCAT=$!; trap "kill $LOGCAT 2>/dev/null" EXIT; SEEN=0
 start_game
 END=$(( $(date +%s) + MIN * 60 ))
 : > /tmp/heat.log; : > /tmp/heat_perf.log
@@ -16,9 +19,9 @@ while [ "$(date +%s)" -lt "$END" ]; do
 	sleep 60
 	TS=$(adb shell dumpsys thermalservice)
 	TH=$(echo "$TS" | awk '/Thermal Status:/ {print $3; exit}')
-	AP=$(echo "$TS" | grep -m1 'mName=AP' | sed 's/.*mValue=\([0-9.]*\).*/\1/')
-	SK=$(echo "$TS" | grep -m1 'mName=SKIN' | sed 's/.*mValue=\([0-9.]*\).*/\1/')
-	LOG=$(adb logcat -d -s godot:V); adb logcat -c
+	AP=$(echo "$TS" | grep -m1 -E 'mName=(AP|CPU0)' | sed 's/.*mValue=\([0-9.]*\).*/\1/')
+	SK=$(echo "$TS" | grep -m1 -i 'mName=skin' | sed 's/.*mValue=\([0-9.]*\).*/\1/')
+	LOG=$(tail -n +$((SEEN + 1)) /tmp/heat_log.txt); SEEN=$((SEEN + $(echo "$LOG" | wc -l)))
 	echo "$LOG" | grep PERF >> /tmp/heat_perf.log
 	PERF=$(echo "$LOG" | grep PERF | tail -1 | sed 's/.*PERF //')
 	AUTO=$(echo "$LOG" | grep AUTOPLAY | tail -1 | sed 's/.*AUTOPLAY //')
